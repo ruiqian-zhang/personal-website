@@ -7,7 +7,7 @@ import { SocialIcon } from "./social-icon";
 import { MenuLettering } from "./menu-lettering";
 import { SearchButton } from "./site-search";
 
-const navigation = [["/", "About"], ["/resume/", "Resume"], ["/projects/", "Projects"], ["/blogs/", "Blogs"]] as const;
+const navigation = [["/", "About"], ["/resume/", "Resume"], ["/projects/", "Projects"]] as const;
 
 function MenuIcon() {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -110,8 +110,8 @@ export function SiteHeader() {
             </button>
           </div>
           <nav className="mobile-menu-nav" aria-label="Main navigation">
-            {navigation.map(([href, label]) => <Link key={href} href={href} aria-label={label} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
-              <MenuLettering label={label} corner={href === "/" ? "start" : href === "/blogs/" ? "end" : undefined} />
+            {navigation.map(([href, label], index) => <Link key={href} href={href} aria-label={label} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
+              <MenuLettering label={label} corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined} />
             </Link>)}
           </nav>
           <div className="mobile-menu-footer">

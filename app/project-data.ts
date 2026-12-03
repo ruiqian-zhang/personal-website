@@ -8,51 +8,79 @@ import schematic from "./generated-images/MePad_Schematic.webp";
 import placement from "./generated-images/MePad_PCB_Day2.webp";
 import routing from "./generated-images/MePad_PCB_Day3.webp";
 import revisedRouting from "./generated-images/MePad_PCB_Day4.webp";
-import website from "./generated-images/Website_Main.webp";
-import janeWong from "./generated-images/Website_Wongmjane.webp";
-import apple from "./generated-images/Website_Apple.webp";
+import cameraHubTop from "./generated-images/Camera_Hub_Top.webp";
+import cameraHubBottom from "./generated-images/Camera_Hub_Bottom.webp";
+import developmentBoardTop from "./generated-images/STC89C52RC_Top.webp";
+import developmentBoardBottom from "./generated-images/STC89C52RC_Bottom.webp";
+import smartLocker from "./generated-images/Smart_Locker.webp";
 import routingSmall from "./generated-images/MePad_PCB_Day3-420.webp";
 import routingLarge from "./generated-images/MePad_PCB_Day3-840.webp";
-import websiteSmall from "./generated-images/Website_Main-420.webp";
-import websiteLarge from "./generated-images/Website_Main-840.webp";
+import cameraHubSmall from "./generated-images/Camera_Hub_Top-420.webp";
+import cameraHubLarge from "./generated-images/Camera_Hub_Top-840.webp";
+import developmentBoardSmall from "./generated-images/STC89C52RC_Top-420.webp";
+import developmentBoardLarge from "./generated-images/STC89C52RC_Top-840.webp";
+import smartLockerSmall from "./generated-images/Smart_Locker-420.webp";
+import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
 
-export const projectImages = { tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, website, janeWong, apple };
+export const projectImages = { tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
 
-export const projects = [
-  {
+export const projectBySlug = {
+  toby: {
     slug: "toby",
-    title: "TOBY: Self-Balancing Rover",
+    title: "TOBY: Wheeled Bipedal Robot",
     description: "Electronics for a wheeled-legged robot prototype built at Cal Hacks 13.0.",
     caption: "A wheeled-legged robot prototype built at Cal Hacks.",
-    date: "2026-10-25",
-    dateLabel: "Oct 25, 2026",
-    status: "Prototype",
+    date: "2026-10",
+    dateLabel: "October 2026",
     image: tobySmall,
     image2x: tobyLarge,
     imageAlt: "TOBY wheeled-legged robot CAD rendering",
   },
-  {
+  "personal-smart-locker": {
+    slug: "personal-smart-locker",
+    title: "Personal Smart Locker",
+    description: "An ATmega328P locker powered by a 9 V battery, built for ECE 2804 Integrated Design Project at Virginia Tech.",
+    caption: "A keypad-controlled locker powered by a single 9 V battery.",
+    date: "2026-02",
+    dateLabel: "February 2026",
+    image: smartLockerSmall,
+    image2x: smartLockerLarge,
+    imageAlt: "Breadboard prototype with a keypad, servo, and 9 V battery",
+  },
+  mepad: {
     slug: "mepad",
     title: "MePad V1",
     description: "A custom programmable USB macro keypad, from layout and switch matrix to firmware and PCB design.",
     caption: "A programmable USB macro keypad.",
     date: "2026-01-03",
-    dateLabel: "Jan 3, 2026",
-    status: "In progress",
+    dateLabel: "January 3, 2026",
     image: routingSmall,
     image2x: routingLarge,
     imageAlt: "MePad PCB layout and routing",
   },
-  {
-    slug: "personal-website",
-    title: "Personal Website",
-    description: "The original version of my portfolio, built with HTML, CSS, and JavaScript.",
-    caption: "My original HTML, CSS, and JavaScript portfolio.",
-    date: "2025-09-20",
-    dateLabel: "Sep 20, 2025",
-    status: "In progress",
-    image: websiteSmall,
-    image2x: websiteLarge,
-    imageAlt: "Screenshot of the original personal website",
+  "robot-camera-array-usb-hub-pcb": {
+    slug: "robot-camera-array-usb-hub-pcb",
+    title: "Robot Camera Hub",
+    description: "A two-layer USB 2.0 hub PCB with four ports and onboard power regulation for an autonomous robot’s camera array.",
+    caption: "A four-port USB 2.0 hub for an autonomous robot’s cameras.",
+    date: "2025-03",
+    dateLabel: "March 2025",
+    image: cameraHubSmall,
+    image2x: cameraHubLarge,
+    imageAlt: "Top copper layer of the camera hub PCB, shown in red",
   },
-];
+  "microcontroller-development-board": {
+    slug: "microcontroller-development-board",
+    title: "Microcontroller Development Board",
+    description: "A custom 51-pin, two-layer development board for the STC89C52RC microcontroller.",
+    caption: "My first printed circuit board, designed and hand-soldered.",
+    date: "2025-02",
+    dateLabel: "February 2025",
+    endDate: { date: "2025-03", label: "March 2025" },
+    image: developmentBoardSmall,
+    image2x: developmentBoardLarge,
+    imageAlt: "Top copper layer of the microcontroller development board, shown in red",
+  },
+};
+
+export const projects = Object.values(projectBySlug);

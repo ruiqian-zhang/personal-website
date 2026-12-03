@@ -1,44 +1,50 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ProjectNavigation } from "../../project-navigation";
-import { projectImages } from "../../project-data";
+import { projectBySlug, projectImages } from "../../project-data";
+import { ProjectArticle, ProjectFigure } from "../project-article";
+
+const project = projectBySlug.toby;
 
 export const metadata: Metadata = {
-  title: "TOBY: Self-Balancing Rover",
-  description: "Electronics for a wheeled-legged robot prototype built at Cal Hacks 13.0.",
+  title: project.title,
+  description: project.description,
 };
 
 export default function Toby() {
   return (
-    <article className="project-detail">
-      <h1>TOBY: Self-Balancing Rover</h1>
-      <p className="project-detail-meta">Prototype · Started <time dateTime="2026-10">October 2026</time></p>
-      <div className="prose">
-        <p>TOBY is a wheeled-legged robot exploring efficient rolling and an adjustable stance for uneven terrain. I worked on the electronics in our four-person team.</p>
-      </div>
-      <a className="project-resource" href="https://devpost.com/software/toby-autonomous-bipedal-robot" target="_blank" rel="noopener noreferrer">Project story on Devpost</a>
-      <figure className="project-figure">
-        <Image src={projectImages.tobyCad} alt="TOBY CAD rendering showing its body, articulated legs, and two wheels" sizes="(max-width: 920px) 100vw, 856px" />
-        <figcaption>Fusion 360 concept rendering</figcaption>
-      </figure>
+    <ProjectArticle
+      project={project}
+      intro={
+        <p>At Cal Hacks 13.0, my team of four built a prototype with a wheel at the end of each articulated leg. The wheels let TOBY roll, while the legs can change its stance on uneven ground. I handled the electronics, including power distribution, motor drivers, and sensor integration.</p>
+      }
+      cover={{
+        image: projectImages.tobyCad,
+        alt: "TOBY CAD rendering showing its body, articulated legs, and two wheels",
+        caption: "Fusion 360 model showing the articulated legs and wheel mounts",
+      }}
+      resource={{
+        href: "https://devpost.com/software/toby-autonomous-bipedal-robot",
+        label: "Cal Hacks submission on Devpost",
+      }}
+    >
       <section className="project-section" aria-labelledby="toby-electronics">
-        <h2 id="toby-electronics">Electronics</h2>
+        <h2 id="toby-electronics">Power, motors, and feedback</h2>
         <div className="prose">
-          <p>The hardware combines an ESP32, SimpleFOC motor drivers, magnetic encoders, and an MPU-6050 IMU. An 11.1 V battery feeds separate 5 V logic and 6 V servo supplies.</p>
+          <p>An 11.1 V battery feeds two regulators, one supplying 5 V to the control electronics and the other supplying 6 V to the leg servos.</p>
+          <p>The ESP32 reads wheel position from magnetic encoders and drives the brushless wheel motors through SimpleFOC drivers. An MPU-6050 measures acceleration and angular velocity. Together, those sensors give a future balance controller feedback on wheel motion and body tilt.</p>
         </div>
+        <ProjectFigure
+          image={projectImages.tobyPrototype}
+          alt="TOBY hardware prototype with exposed wiring and electronics on a workbench"
+          caption="The hardware prototype on the workbench during Cal Hacks"
+        />
       </section>
-      <figure className="project-figure">
-        <Image src={projectImages.tobyPrototype} alt="TOBY hardware prototype with exposed wiring and electronics on a workbench" sizes="(max-width: 920px) 100vw, 856px" />
-        <figcaption>Hardware integration during the hackathon</figcaption>
-      </figure>
       <section className="project-section" aria-labelledby="toby-next">
-        <h2 id="toby-next">Lessons &amp; next steps</h2>
+        <h2 id="toby-next">What stopped the build</h2>
         <div className="prose">
-          <p>Packaging and a damaged servo communication board limited integration. The experience reinforced the need to plan circuitry before finalizing the enclosure and bring spare components.</p>
-          <p>Reliable actuation comes first, followed by feedback-based balancing. Simulation, reinforcement learning, and autonomous navigation remain future goals.</p>
+          <p>We started the enclosure CAD before the electronics layout was settled, and the body ended up too small for the electronics and wiring. During integration, the servo communication board shorted and damaged the leg servos. We ended the hackathon with a hardware prototype and self-balancing still to test.</p>
+          <p>For the next revision, I’d reserve space for the electronics and wiring before finalizing the enclosure and bring spare servo hardware. The first milestone is getting the legs and wheels moving reliably on their own. Then we can test closed-loop balancing on flat ground using the wheel encoders and IMU.</p>
         </div>
       </section>
-      <ProjectNavigation slug="toby" />
-    </article>
+    </ProjectArticle>
   );
 }

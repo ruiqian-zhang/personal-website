@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { projects } from "./project-data";
 
-export function ProjectList({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
+export function ProjectList({
+  headingLevel = 2,
+  items = projects,
+}: {
+  headingLevel?: 2 | 3;
+  items?: readonly (typeof projects)[number][];
+}) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <ul className="project-list">
-      {projects.map((project) => (
+      {items.map((project) => (
         <li key={project.slug}>
           <Link className="project-link" href={`/projects/${project.slug}/`}>
             <div className="project-thumbnail">

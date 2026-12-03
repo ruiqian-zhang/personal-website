@@ -10,7 +10,7 @@ const source = fs.readFileSync(new URL("../app/search-content.ts", import.meta.u
 vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS } }).outputText, { exports });
 const { searchContent, suggestedContent } = exports;
 const entries = [
-  { href: "/projects/toby/", page: "TOBY", title: "TOBY: Self-Balancing Rover", text: "An ESP32 and SimpleFOC drive the robot." },
+  { href: "/projects/toby/", page: "TOBY", title: "TOBY: Wheeled Bipedal Robot", text: "An ESP32 and SimpleFOC drive the robot." },
   { href: "/#about-heading", page: "About", title: "About Me", text: "Café hopping, robotics, and photography. 你好，我是张睿谦。" },
   { href: "/resume.pdf#page=1", page: "Resume", title: "Resume · PDF page 1", text: "C++ Altium Designer and KiCad. Experience with ESP32 hardware." },
 ];

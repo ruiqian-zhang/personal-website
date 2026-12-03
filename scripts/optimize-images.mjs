@@ -59,12 +59,14 @@ const assets = path.join(root, "app", "project-assets");
 for (const filename of [
   "MePad_Layout.jpg", "MePad_Matrix.jpg", "MePad_Schematic.png",
   "MePad_PCB_Day2.png", "MePad_PCB_Day3.png", "MePad_PCB_Day4.png",
-  "Website_Main.png", "Website_Wongmjane.png", "Website_Apple.png",
+  "Camera_Hub_Top.png", "Camera_Hub_Bottom.png",
+  "STC89C52RC_Top.png", "STC89C52RC_Bottom.png",
+  "Smart_Locker.jpg",
   "Toby_CAD.jpg", "Toby_Prototype.jpg",
 ]) {
   const name = path.parse(filename).name;
   await generate(path.join(assets, filename), `${name}.webp`, { lossless: filename.endsWith(".png") });
-  if (filename === "MePad_PCB_Day3.png" || filename === "Website_Main.png" || filename === "Toby_CAD.jpg") {
+  if (["MePad_PCB_Day3.png", "Camera_Hub_Top.png", "STC89C52RC_Top.png", "Smart_Locker.jpg", "Toby_CAD.jpg"].includes(filename)) {
     for (const width of [420, 840]) {
       await generate(path.join(assets, filename), `${name}-${width}.webp`, { width, ...(filename === "Toby_CAD.jpg" ? { height: Math.round(width * 9 / 16) } : {}) });
     }

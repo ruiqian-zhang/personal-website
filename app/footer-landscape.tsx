@@ -11,7 +11,3 @@ export function FooterLandscape() {
     </div>
   );
 }
-
-export function LandscapeCredit() {
-  return <p className="landscape-credit"><a href="https://github.com/LingDong-/shan-shui-inf" target="_blank" rel="noopener noreferrer">Shan, Shui</a> by Lingdong Huang</p>;
-}

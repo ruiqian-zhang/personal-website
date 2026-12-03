@@ -1,5 +1,5 @@
 import { SocialIcon } from "./social-icon";
-import { FooterLandscape, LandscapeCredit } from "./footer-landscape";
+import { FooterLandscape } from "./footer-landscape";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteSearch } from "./site-search";
@@ -59,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="footer-meta">
                 <ThemeToggle />
                 <span className="footer-copyright">© 2027 Ruiqian Zhang</span>
-                <LandscapeCredit />
               </div>
             </div>
           </div>

@@ -28,11 +28,14 @@ async page => {
     check(await dialog().evaluate(element => getComputedStyle(element).animationName) === 'none', 'Menu panel still animates');
     check(await dialog().getByRole('button', { name: 'Close navigation' }).innerText() === '', 'Close button has visible text');
     check(await dialog().locator('.menu-icon-line').count() === 2, 'Menu icon does not have two strokes');
-    const targets = await navigation().getByRole('link').evaluateAll(links => links.map(link => {
+    const menuLinks = navigation().getByRole('link');
+    const menuLabels = await menuLinks.evaluateAll(links => links.map(link => link.getAttribute('aria-label')));
+    check(menuLabels.join(',') === 'About,Resume,Projects', 'Unexpected mobile menu links');
+    const targets = await menuLinks.evaluateAll(links => links.map(link => {
       const rect = link.getBoundingClientRect();
       return { width: rect.width, height: rect.height };
     }));
-    check(targets.length === 4 && targets.every(r => r.width >= 44 && r.height >= 44), 'Menu links are too small');
+    check(targets.every(r => r.width >= 44 && r.height >= 44), 'Menu links are too small');
     await page.mouse.wheel(0, 600);
     check(await page.evaluate(() => scrollY) === scrollBefore, 'Background scrolled behind menu');
     await dialog().getByRole('link', { name: 'Ruiqian Zhang, home' }).focus();

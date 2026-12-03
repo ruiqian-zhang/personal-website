@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="footer-meta">
                 <div className="footer-preferences"><ThemeToggle /><LanguageSelect /></div>
-                <span className="footer-copyright">© 2027 Ruiqian Zhang</span>
+                <span className="footer-copyright"><Text>© 2027 Ruiqian Zhang</Text></span>
               </div>
             </div>
           </div>

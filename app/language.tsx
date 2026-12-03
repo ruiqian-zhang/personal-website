@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, createContext, isValidElement, useContext, useEffect, useState, type ReactNode } from "react";
+import { Children, createContext, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Image, { type ImageProps } from "next/image";
 import messages from "./translations.json";
@@ -43,13 +43,73 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 }
 export function LanguageSelect() {
   const { locale, choose } = useContext(Language);
-  return <label className="language-select">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-    <select aria-label={translate("Language", locale)} value={locale} onChange={event => choose(event.target.value as Locale)}>
-      {languageOrder.map(code => <option key={code} value={code} lang={code}>{languages[code]}</option>)}
-    </select>
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
-  </label>;
+  const [open, setOpen] = useState(false);
+  const [openBelow, setOpenBelow] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const label = translate("Language", locale);
+  const globe = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>;
+  const chevron = <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>;
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !menu.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+
+  return (
+    <>
+      <label className="language-select">
+        {globe}
+        <select aria-label={label} value={locale} onChange={event => choose(event.target.value as Locale)}>
+          {languageOrder.map(code => <option key={code} value={code} lang={code}>{languages[code]}</option>)}
+        </select>
+        {chevron}
+      </label>
+      <div className="language-menu" ref={menu} data-below={openBelow}
+        onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+        onKeyDown={event => {
+          if (event.key === "Escape" && open) {
+            event.preventDefault();
+            closeMenu();
+          }
+        }}
+      >
+        <button className="language-menu-trigger" type="button" ref={trigger} aria-label={label + ": " + languages[locale]}
+          aria-expanded={open} aria-controls="desktop-language-options" onClick={event => {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            setOpenBelow(bounds.top < Math.min(232, window.innerHeight * 0.55) && window.innerHeight - bounds.bottom > bounds.top);
+            setOpen(!open);
+          }}
+        >
+          {globe}<span lang={locale}>{languages[locale]}</span>{chevron}
+        </button>
+        <ul className="language-menu-options" id="desktop-language-options" aria-label={label} hidden={!open}>
+          {languageOrder.map(code => (
+            <li key={code}>
+              <button type="button" lang={code} aria-current={code === locale ? "true" : undefined} onClick={() => {
+                choose(code);
+                closeMenu();
+              }}>
+                {languages[code]}
+                {code === locale && <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
 }
 export function Text({ children }: { children: string }) {
   return useLanguage().t(children);
@@ -63,7 +123,7 @@ export function LinkedText({ id, children }: { id: string; children: ReactNode }
 export function LocalDate({ date, label }: { date: string; label: string }) {
   const { locale } = useLanguage();
   const formatted = locale === "en" ? label : new Intl.DateTimeFormat(locale, {
-    year: "numeric", month: "long", ...(date.length > 7 ? { day: "numeric" as const } : {}), timeZone: "UTC", calendar: "gregory"
+    year: "numeric", month: locale === "th" ? "short" : "long", ...(date.length > 7 ? { day: "numeric" as const } : {}), timeZone: "UTC", calendar: locale === "th" ? "buddhist" : "gregory"
   }).format(new Date(date));
   return <time dateTime={date}>{formatted}</time>;
 }

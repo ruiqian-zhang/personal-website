@@ -100,7 +100,7 @@ article { max-width: 660px; }
 @keyframes typewriter-caret { 50% { opacity: 0; } }
 .about-subtitle { color: var(--muted); font-size: 17px; line-height: 1.5; }
 .about-page h2 { font-size: 24px; margin-bottom: var(--space-2); }
-.about-projects, .about-experience { margin-top: var(--space-6); }
+.about-projects, .about-experience, .about-education { margin-top: var(--space-6); }
 .experience-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: clamp(16px, 4vw, 36px); row-gap: var(--space-3); list-style: none; margin: var(--space-3) 0 0; padding: 0; }
 .experience-list > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; row-gap: 3px; }
 .experience-list h3 { margin: 0; }
@@ -139,7 +139,9 @@ article { max-width: 660px; }
 .project-link:hover { opacity: 1; }
 .project-thumbnail { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: var(--hover); }
 .project-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 180ms ease-out; }
-.project-link:hover .project-thumbnail img { transform: scale(1.03); }
+.project-link:hover .project-thumbnail:where(:not([data-contain="true"])) img { transform: scale(1.03); }
+.project-thumbnail[data-contain="true"] { background: #fff; }
+.project-thumbnail[data-contain="true"] img { object-fit: contain; }
 .project-summary { width: 100%; }
 .project-summary h2, .project-summary h3 { margin-bottom: 4px; font-family: var(--font-heading); font-size: 23px; font-weight: 400; line-height: 1.3; }
 .project-summary p { color: var(--fg); font-size: 16px; line-height: 1.6; }
@@ -155,7 +157,7 @@ article { max-width: 660px; }
 .project-section h2 { margin-bottom: var(--space-2); }
 .project-navigation { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-top: var(--space-8); padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .project-navigation a { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: 14px; }
-.project-navigation a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.project-navigation a { text-decoration: underline; text-underline-offset: 3px; }
 .project-navigation svg { flex-shrink: 0; }
 .project-next { margin-left: auto; text-align: right; }
 .project-requirements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-4); padding-left: 20px; margin: var(--space-2) 0 0; }

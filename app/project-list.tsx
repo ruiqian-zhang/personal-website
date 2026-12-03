@@ -16,7 +16,7 @@ export function ProjectList({
       {items.map((project) => (
         <li key={project.slug}>
           <Link className="project-link" href={`/projects/${project.slug}/`}>
-            <div className="project-thumbnail">
+            <div className="project-thumbnail" data-contain={"containThumbnail" in project ? project.containThumbnail : undefined}>
               <LocalImage
                 src={project.image.src}
                 srcSet={`${project.image.src} ${project.image.width}w, ${project.image2x.src} ${project.image2x.width}w`}

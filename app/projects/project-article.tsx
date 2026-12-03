@@ -35,7 +35,7 @@ export function ProjectArticle({
   intro: ReactNode;
   cover: Figure;
   resource?: { href: string; label: string };
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <article className="project-detail">
@@ -55,7 +55,7 @@ export function ProjectArticle({
         )}
       </header>
       <ProjectFigure {...cover} eager />
-      <div className="project-body">{children}</div>
+      {children && <div className="project-body">{children}</div>}
       <ProjectNavigation slug={project.slug} />
     </article>
   );

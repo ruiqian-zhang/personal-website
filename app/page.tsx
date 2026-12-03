@@ -41,6 +41,20 @@ const selectedExperience = [
   },
 ];
 
+const education = [
+  {
+    title: "Electrical Engineering",
+    organization: "Virginia Polytechnic Institute and State University",
+    start: { date: "2024-08", label: "Aug 2024" },
+  },
+  {
+    title: "High School Diploma",
+    organization: "International Community School of Bangkok",
+    start: { date: "2021-01", label: "Jan 2021" },
+    end: { date: "2024-05", label: "May 2024" },
+  },
+];
+
 export default function About() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   return (
@@ -78,23 +92,28 @@ export default function About() {
         <h2 id="featured-projects-heading"><Text>{"Featured Projects"}</Text></h2>
         <ProjectList headingLevel={3} items={featuredProjects} />
       </section>
-      <section className="about-experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading"><Text>{"Experience"}</Text></h2>
-        <ul className="experience-list">
-          {selectedExperience.map(({ title, organization, start, end }) => (
-            <li key={organization}>
-              <p className="experience-dates">
-                <LocalDate date={start.date} label={start.label} />{" – "}
-                {end ? <LocalDate date={end.date} label={end.label} /> : <Text>Present</Text>}
-              </p>
-              <div>
-                <h3><Text>{title}</Text></h3>
-                <p className="experience-organization"><Text>{organization}</Text></p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {[
+        { id: "experience", heading: "Experience", entries: selectedExperience },
+        { id: "education", heading: "Education", entries: education },
+      ].map(({ id, heading, entries }) => (
+        <section key={id} className={`about-${id}`} aria-labelledby={`${id}-heading`}>
+          <h2 id={`${id}-heading`}><Text>{heading}</Text></h2>
+          <ul className="experience-list">
+            {entries.map(({ title, organization, start, end }) => (
+              <li key={organization}>
+                <p className="experience-dates">
+                  <LocalDate date={start.date} label={start.label} />{" – "}
+                  {end ? <LocalDate date={end.date} label={end.label} /> : <Text>Present</Text>}
+                </p>
+                <div>
+                  <h3><Text>{title}</Text></h3>
+                  <p className="experience-organization"><Text>{organization}</Text></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       {stickersEnabled && <AboutStickers />}
     </article>
   );

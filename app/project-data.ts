@@ -1,3 +1,6 @@
+import wirelessPowerCircuit from "./generated-images/Wireless_Power_Circuit.webp";
+import wirelessPowerSmall from "./generated-images/Wireless_Power_Circuit-420.webp";
+import wirelessPowerLarge from "./generated-images/Wireless_Power_Circuit-840.webp";
 import tobyCad from "./generated-images/Toby_CAD.webp";
 import tobyPrototype from "./generated-images/Toby_Prototype.webp";
 import tobySmall from "./generated-images/Toby_CAD-420.webp";
@@ -22,9 +25,21 @@ import developmentBoardLarge from "./generated-images/STC89C52RC_Top-840.webp";
 import smartLockerSmall from "./generated-images/Smart_Locker-420.webp";
 import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
 
-export const projectImages = { tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
+export const projectImages = { wirelessPowerCircuit, tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
 
 export const projectBySlug = {
+  "wireless-power-transfer": {
+    slug: "wireless-power-transfer",
+    title: "Series–Series Wireless Power Transfer",
+    description: "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.",
+    caption: "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.",
+    date: "2026-09",
+    dateLabel: "September 2026",
+    image: wirelessPowerSmall,
+    image2x: wirelessPowerLarge,
+    imageAlt: "Schematic showing a full-bridge inverter, two magnetically coupled coils, and a diode rectifier feeding a load",
+    containThumbnail: true,
+  },
   toby: {
     slug: "toby",
     title: "TOBY: Wheeled Bipedal Robot",

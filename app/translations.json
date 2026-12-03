@@ -1,4 +1,88 @@
 {
+  "Series–Series Wireless Power Transfer": [
+    "串联–串联补偿无线电能传输",
+    "串聯–串聯補償無線電力傳輸",
+    "直列–直列補償のワイヤレス電力伝送",
+    "직렬–직렬 보상 무선 전력 전송",
+    "การส่งกำลังไฟฟ้าไร้สายแบบชดเชยอนุกรมทั้งสองฝั่ง"
+  ],
+  "I use LTspice for the series–series circuit model and Ansys to characterize the PCB windings.": [
+    "我用 LTspice 建立串联–串联补偿电路模型，并用 Ansys 提取 PCB 绕组参数。",
+    "我用 LTspice 建立串聯–串聯補償電路模型，並用 Ansys 擷取 PCB 繞組參數。",
+    "LTspiceで直列–直列補償回路をモデル化し、AnsysでPCB巻線の特性を調べています。",
+    "LTspice로 직렬–직렬 보상 회로를 모델링하고, Ansys로 PCB 권선의 특성을 분석합니다.",
+    "ผมใช้ LTspice จำลองวงจรชดเชยอนุกรมทั้งสองฝั่ง และใช้ Ansys วิเคราะห์ขดลวดบน PCB"
+  ],
+  "Dr. Liyan Zhu": [
+    "竹立岩博士",
+    "竹立岩博士",
+    "Dr. Liyan Zhu",
+    "Dr. Liyan Zhu",
+    "Dr. Liyan Zhu"
+  ],
+  "wirelessPowerMentor": [
+    "研究导师：{link}",
+    "研究導師：{link}",
+    "研究指導：{link}",
+    "연구 지도: {link}",
+    "อาจารย์ที่ปรึกษา {link}"
+  ],
+  "At Virginia Tech’s Center for Power Electronics Systems (CPES), I’m modeling a wireless auxiliary supply for gate drivers and sensors in high-voltage converters. I’m comparing PCB winding and relay-coil layouts in simulation to see how they affect coupling, losses, and delivered power.": [
+    "我在弗吉尼亚理工大学电力电子系统研究中心（CPES）为高压变换器中的栅极驱动和传感器建立无线辅助电源模型。我通过仿真比较不同的 PCB 绕组和中继线圈布局，了解它们如何影响耦合、损耗和传输功率。",
+    "我在維吉尼亞理工大學電力電子系統研究中心（CPES）為高壓轉換器的閘極驅動器與感測器建立無線輔助電源模型。我透過模擬比較不同的 PCB 繞組與中繼線圈配置，了解它們對耦合、損耗和傳輸功率的影響。",
+    "バージニア工科大学のパワーエレクトロニクス研究センター（CPES）で、高電圧電力変換器のゲートドライバーやセンサーに給電するワイヤレス補助電源をモデル化しています。PCB巻線と中継コイルの配置をシミュレーションで比較し、結合、損失、伝送電力への影響を調べています。",
+    "버지니아 공대 전력전자시스템 연구센터(CPES)에서 고전압 전력 변환기의 게이트 드라이버와 센서에 전력을 공급할 무선 보조 전원을 모델링하고 있습니다. PCB 권선과 중계 코일의 배치를 시뮬레이션으로 비교해 결합, 손실, 전달 전력에 미치는 영향을 살펴봅니다.",
+    "ผมกำลังจำลองแหล่งจ่ายไฟเสริมแบบไร้สายให้เกตไดรเวอร์และเซนเซอร์ในวงจรแปลงไฟแรงดันสูงที่ CPES ของ Virginia Tech ผมเปรียบเทียบลายขดลวดบน PCB และตำแหน่งคอยล์ทวน เพื่อดูผลต่อการคัปปลิง การสูญเสีย และกำลังไฟที่ส่งได้"
+  ],
+  "Baseline resonant wireless power transfer circuit": [
+    "谐振式无线电能传输的基础电路",
+    "諧振式無線電力傳輸的基礎電路",
+    "共振型ワイヤレス電力伝送の基本回路",
+    "공진형 무선 전력 전송 기본 회로",
+    "วงจรพื้นฐานสำหรับส่งกำลังไฟฟ้าแบบไร้สายด้วยเรโซแนนซ์"
+  ],
+  "Schematic showing a full-bridge inverter, two magnetically coupled coils, and a diode rectifier feeding a load": [
+    "电路图：全桥逆变器、两个磁耦合线圈，以及向负载供电的二极管整流器",
+    "電路圖：全橋逆變器、兩個磁耦合線圈，以及供電給負載的二極體整流器",
+    "フルブリッジインバーター、磁気結合した2つのコイル、負荷につながるダイオード整流器の回路図",
+    "풀브리지 인버터와 자기 결합 코일 두 개, 부하에 전력을 공급하는 다이오드 정류기 회로도",
+    "แผนผังฟูลบริดจ์อินเวอร์เตอร์ คอยล์คู่ที่คัปปลิงกัน และวงจรเรียงกระแสไดโอดที่จ่ายไฟให้โหลด"
+  ],
+  "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.": [
+    "在 CPES 开展的无线辅助电源研究，为栅极驱动和传感器供电。项目进行中。",
+    "在 CPES 進行的無線輔助電源研究，為閘極驅動器與感測器供電。計畫進行中。",
+    "ゲートドライバーとセンサー向けのワイヤレス補助電源をCPESで研究中です。",
+    "게이트 드라이버와 센서용 무선 보조 전원을 CPES에서 연구하고 있습니다.",
+    "งานวิจัยที่ CPES กำลังศึกษาแหล่งจ่ายไฟเสริมแบบไร้สายสำหรับเกตไดรเวอร์และเซนเซอร์"
+  ],
+  "International Community School of Bangkok": [
+    "International Community School of Bangkok",
+    "International Community School of Bangkok",
+    "International Community School of Bangkok",
+    "International Community School of Bangkok",
+    "โรงเรียนประชาคมนานาชาติ (ICS)"
+  ],
+  "Education": [
+    "教育经历",
+    "學歷",
+    "学歴",
+    "학력",
+    "การศึกษา"
+  ],
+  "Electrical Engineering": [
+    "电气工程",
+    "電機工程",
+    "電気工学",
+    "전기공학",
+    "วิศวกรรมไฟฟ้า"
+  ],
+  "High School Diploma": [
+    "高中毕业证书",
+    "高中畢業證書",
+    "高等学校卒業",
+    "고등학교 졸업",
+    "ประกาศนียบัตรมัธยมปลาย"
+  ],
   "Open PDF (opens in a new tab)": [
     "打开 PDF（在新标签页中打开）",
     "開啟 PDF（在新分頁開啟）",
@@ -125,6 +209,13 @@
     "안녕하세요, 장예겸입니다.",
     "สวัสดีครับ ผมชื่อเรม่า"
   ],
+  "Virginia Polytechnic Institute and State University": [
+    "弗吉尼亚理工大学",
+    "維吉尼亞理工大學",
+    "バージニア工科大学",
+    "버지니아 공과대학교",
+    "มหาวิทยาลัยเวอร์จิเนียเทค"
+  ],
   "Virginia Tech": [
     "弗吉尼亚理工大学",
     "維吉尼亞理工大學",
@@ -154,8 +245,8 @@
     "นักวิจัยระดับปริญญาตรี"
   ],
   "Center for Power Electronic Systems, Virginia Tech": [
-    "弗吉尼亚理工大学电力电子系统中心",
-    "維吉尼亞理工大學電力電子系統中心",
+    "弗吉尼亚理工大学电力电子系统研究中心（CPES）",
+    "維吉尼亞理工大學電力電子系統研究中心（CPES）",
     "バージニア工科大学 パワーエレクトロニクス研究センター（CPES）",
     "버지니아 공대 전력전자시스템 연구센터",
     "Center for Power Electronic Systems, Virginia Tech"
@@ -182,10 +273,10 @@
     "วิศวกรด้านไฟฟ้าและระบบฝังตัว"
   ],
   "RoboGrinder at Virginia Tech": [
-    "弗吉尼亚理工大学 RoboGrinder 战队",
-    "維吉尼亞理工大學 RoboGrinder 團隊",
-    "バージニア工科大学のRoboGrinder",
-    "버지니아 공대 RoboGrinder 팀",
+    "弗吉尼亚理工大学 RoboGrinder RoboMaster 战队",
+    "維吉尼亞理工大學 RoboGrinder RoboMaster 戰隊",
+    "バージニア工科大学のRoboMasterチーム「RoboGrinder」",
+    "버지니아 공대 로보마스터 팀 RoboGrinder",
     "RoboGrinder at Virginia Tech"
   ],
   "Electrical Hardware Engineer": [
@@ -1029,17 +1120,17 @@
     "ผมทำเฟิร์มแวร์คีย์บอร์ดรุ่นแรกด้วย kbfirmware.com"
   ],
   "My first PCB was a training project with RoboGrinder at Virginia Tech. I designed and built a custom 51-pin development board around the STC89C52RC microcontroller.": [
-    "我的第一块 PCB 是参加弗吉尼亚理工大学 RoboGrinder 战队培训时做的。我围绕 STC89C52RC 单片机设计并制作了一块 51 引脚开发板。",
-    "我的第一塊 PCB 是參加維吉尼亞理工大學 RoboGrinder 團隊培訓時做的。我以 STC89C52RC 微控制器為核心，設計並製作了一塊 51 腳開發板。",
-    "初めての基板製作は、バージニア工科大学のRoboGrinderでの研修課題でした。STC89C52RCマイコンを使った51ピンの開発ボードを自分で設計し、組み立てました。",
-    "처음 만든 PCB는 버지니아 공대 RoboGrinder 팀에서 교육 과제로 제작한 보드입니다. STC89C52RC 마이크로컨트롤러를 중심으로 51핀 개발 보드를 직접 설계하고 조립했습니다.",
+    "我的第一块 PCB 是参加弗吉尼亚理工大学 RoboGrinder RoboMaster 战队培训时做的。我围绕 STC89C52RC 单片机设计并制作了一块 51 引脚开发板。",
+    "我的第一塊 PCB 是參加維吉尼亞理工大學 RoboGrinder RoboMaster 戰隊培訓時做的。我以 STC89C52RC 微控制器為核心，設計並製作了一塊 51 腳開發板。",
+    "初めての基板製作は、バージニア工科大学のRoboMasterチーム「RoboGrinder」での研修課題でした。STC89C52RCマイコンを使った51ピンの開発ボードを自分で設計し、組み立てました。",
+    "처음 만든 PCB는 버지니아 공대 로보마스터 팀 RoboGrinder에서 교육 과제로 제작한 보드입니다. STC89C52RC 마이크로컨트롤러를 중심으로 51핀 개발 보드를 직접 설계하고 조립했습니다.",
     "PCB แผ่นแรกของผมเป็นงานฝึกกับ RoboGrinder at Virginia Tech ผมออกแบบและประกอบบอร์ดพัฒนา 51 ขาที่ใช้ไมโครคอนโทรลเลอร์ STC89C52RC"
   ],
   "I designed a USB hub to simplify camera wiring and improve power distribution on an autonomous robot for RoboGrinder at Virginia Tech.": [
-    "我为弗吉尼亚理工大学 RoboGrinder 战队的自主机器人设计了一个 USB 集线器，让多台相机的布线更简单，供电也更集中。",
-    "我為維吉尼亞理工大學 RoboGrinder 團隊的自主機器人設計了一個 USB 集線器，簡化多台相機的接線，也讓供電更集中。",
-    "バージニア工科大学のRoboGrinderの自律ロボット用に、複数のカメラの配線と電源分配をまとめるUSBハブを設計しました。",
-    "버지니아 공대 RoboGrinder 팀의 자율 로봇을 위해 카메라 배선을 단순화하고 전원을 분배하는 USB 허브를 설계했습니다.",
+    "我为弗吉尼亚理工大学 RoboGrinder RoboMaster 战队的自主机器人设计了一个 USB 集线器，让多台相机的布线更简单，供电也更集中。",
+    "我為維吉尼亞理工大學 RoboGrinder RoboMaster 戰隊的自主機器人設計了一個 USB 集線器，簡化多台相機的接線，也讓供電更集中。",
+    "バージニア工科大学のRoboMasterチーム「RoboGrinder」の自律ロボット用に、複数のカメラの配線と電源分配をまとめるUSBハブを設計しました。",
+    "버지니아 공대 로보마스터 팀 RoboGrinder의 자율 로봇을 위해 카메라 배선을 단순화하고 전원을 분배하는 USB 허브를 설계했습니다.",
     "ผมออกแบบฮับ USB ให้หุ่นยนต์อัตโนมัติของ RoboGrinder at Virginia Tech เพื่อรวมสายกล้องและจ่ายไฟจากจุดเดียว"
   ]
 }

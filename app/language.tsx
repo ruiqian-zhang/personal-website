@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, createContext, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, createContext, isValidElement, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Image, { type ImageProps } from "next/image";
 import messages from "./translations.json";
@@ -8,7 +8,7 @@ import messages from "./translations.json";
 const languages = { en: "English", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", ja: "日本語", ko: "한국어", th: "ไทย" };
 type Locale = keyof typeof languages;
 const languageOrder = Object.keys(languages) as Locale[];
-const Language = createContext({ locale: "en" as Locale, choose: (_: Locale) => {} });
+const Language = createContext({ locale: "en" as Locale, choose: (_locale: Locale, _anchor: HTMLElement) => {} });
 const catalog: Record<string, string[]> = messages;
 
 export function translate(value: string, locale: Locale) {
@@ -21,21 +21,31 @@ export function useLanguage() {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
   const path = usePathname();
+  const scrollAnchor = useRef<{ element: HTMLElement; top: number } | null>(null);
   useEffect(() => {
     try {
       const saved = localStorage.getItem("rhema-language");
       if (languageOrder.includes(saved as Locale)) setLocale(saved as Locale);
     } catch { /* Use English when storage is unavailable. */ }
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = locale;
+
+    const anchor = scrollAnchor.current;
+    scrollAnchor.current = null;
+    if (anchor?.element.isConnected && anchor.element.getClientRects().length) {
+      const offset = anchor.element.getBoundingClientRect().top - anchor.top;
+      window.scrollBy({ top: offset, behavior: "instant" });
+    }
     const heading = document.querySelector("main h1");
     if (heading && path !== "/") {
       const name = heading.textContent?.trim();
       if (name) document.title = name + " · Ruiqian Zhang";
     }
   }, [locale, path]);
-  function choose(next: Locale) {
+  function choose(next: Locale, element: HTMLElement) {
+    if (next === locale) return;
+    scrollAnchor.current = { element, top: element.getBoundingClientRect().top };
     setLocale(next);
     try { localStorage.setItem("rhema-language", next); } catch { /* The selection still applies to this visit. */ }
   }
@@ -62,14 +72,14 @@ export function LanguageSelect() {
 
   function closeMenu() {
     setOpen(false);
-    trigger.current?.focus();
+    trigger.current?.focus({ preventScroll: true });
   }
 
   return (
     <>
       <label className="language-select">
         {globe}
-        <select aria-label={label} value={locale} onChange={event => choose(event.target.value as Locale)}>
+        <select aria-label={label} value={locale} onChange={event => choose(event.currentTarget.value as Locale, event.currentTarget)}>
           {languageOrder.map(code => <option key={code} value={code} lang={code}>{languages[code]}</option>)}
         </select>
         {chevron}
@@ -98,7 +108,7 @@ export function LanguageSelect() {
           {languageOrder.map(code => (
             <li key={code}>
               <button type="button" lang={code} aria-current={code === locale ? "true" : undefined} onClick={() => {
-                choose(code);
+                if (trigger.current) choose(code, trigger.current);
                 closeMenu();
               }}>
                 {languages[code]}

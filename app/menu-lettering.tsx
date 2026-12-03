@@ -23,9 +23,15 @@ function InkLine({ length, seed, transform }: { length: number; seed: number; tr
   </g>;
 }
 
-export function MenuLettering({ label, language, columns, corner }: { label: string; language: string; columns: number; corner?: "start" | "end" }) {
+export function MenuLettering({ label, language, columns, corner, showBlankCell = false }: {
+  label: string;
+  language: string;
+  columns: number;
+  corner?: "start" | "end";
+  showBlankCell?: boolean;
+}) {
   const letters = Array.from(language === "en" ? label.toUpperCase() : label);
-  const inkColumns = language.startsWith("zh-") ? columns : letters.length;
+  const inkColumns = language.startsWith("zh-") ? columns : Math.min(columns, letters.length + (showBlankCell ? 1 : 0));
   const width = inkColumns * 40;
   const fadeUpperRight = corner !== "end";
   const fadeId = `menu-upper-right-${label.toLowerCase()}`;

@@ -17,7 +17,14 @@ const featuredProjects = [
   projectBySlug.mepad,
 ];
 
-const selectedExperience = [
+type TimelineEntry = {
+  title: string;
+  organization: string;
+  start: { date: string; label: string };
+  end?: { date: string; label: string };
+};
+
+const selectedExperience: TimelineEntry[] = [
   {
     title: "Undergraduate Researcher",
     organization: "Center for Power Electronic Systems, Virginia Tech",
@@ -41,17 +48,11 @@ const selectedExperience = [
   },
 ];
 
-const education = [
+const education: TimelineEntry[] = [
   {
     title: "Electrical Engineering",
     organization: "Virginia Polytechnic Institute and State University",
     start: { date: "2024-08", label: "Aug 2024" },
-  },
-  {
-    title: "High School Diploma",
-    organization: "International Community School of Bangkok",
-    start: { date: "2021-01", label: "Jan 2021" },
-    end: { date: "2024-05", label: "May 2024" },
   },
 ];
 

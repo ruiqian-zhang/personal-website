@@ -1,5 +1,8 @@
 "use client";
 
+import { useLanguage } from "./language";
+
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -17,6 +20,7 @@ function MenuIcon() {
 }
 
 export function SiteHeader() {
+  const { locale, t } = useLanguage();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -91,31 +95,31 @@ export function SiteHeader() {
         <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`} width="40" height="40" alt="" aria-hidden="true" />
       </Link>
       <SearchButton className="mobile-search-trigger" />
-      <button ref={toggleRef} type="button" className="menu-toggle" data-open={menuOpen} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-haspopup="dialog" aria-label="Open navigation" onClick={() => setMenuOpen(true)}>
+      <button ref={toggleRef} type="button" className="menu-toggle" data-open={menuOpen} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-haspopup="dialog" aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}>
         <MenuIcon />
       </button>
       <div className="header-right">
-        <nav aria-label="Main navigation">
-          {navigation.map(([href, label]) => <Link key={href} href={href} aria-current={currentSection(href)}>{label}</Link>)}
+        <nav aria-label={t("Main navigation")}>
+          {navigation.map(([href, label]) => <Link key={href} href={href} aria-current={currentSection(href)}>{t(label)}</Link>)}
         </nav>
       </div>
-      <dialog ref={dialogRef} id="mobile-navigation" className="mobile-menu" aria-label="Site navigation" onKeyDown={keepFocusInside} onCancel={event => { event.preventDefault(); closeMenu(); }} onClose={event => { if (!event.currentTarget.open) setMenuOpen(false); }}>
+      <dialog ref={dialogRef} id="mobile-navigation" className="mobile-menu" aria-label={t("Main navigation")} onKeyDown={keepFocusInside} onCancel={event => { event.preventDefault(); closeMenu(); }} onClose={event => { if (!event.currentTarget.open) setMenuOpen(false); }}>
         <div className="mobile-menu-inner">
           <div className="mobile-menu-header">
             <Link href="/" className="wordmark" aria-label="Ruiqian Zhang, home" onNavigate={() => navigateFromMenu("/")}>
               <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`} width="40" height="40" alt="" aria-hidden="true" />
             </Link>
-            <button ref={closeRef} type="button" className="menu-toggle" data-open={menuOpen} aria-label="Close navigation" onClick={closeMenu}>
+            <button ref={closeRef} type="button" className="menu-toggle" data-open={menuOpen} aria-label={t("Close navigation")} onClick={closeMenu}>
               <MenuIcon />
             </button>
           </div>
-          <nav className="mobile-menu-nav" aria-label="Main navigation">
-            {navigation.map(([href, label], index) => <Link key={href} href={href} aria-label={label} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
-              <MenuLettering label={label} corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined} />
+          <nav className="mobile-menu-nav" aria-label={t("Main navigation")}>
+            {navigation.map(([href, label], index) => <Link key={href} href={href} aria-label={t(label)} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
+              {locale !== "en" ? <span>{t(label)}</span> : <MenuLettering label={label} corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined} />}
             </Link>)}
           </nav>
           <div className="mobile-menu-footer">
-            <nav className="social-links" aria-label="Social links">
+            <nav className="social-links" aria-label={t("Social links")}>
               <a href="mailto:rhema@vt.edu" aria-label="Email rhema@vt.edu" title="Email"><SocialIcon name="email" /></a>
               <a href="https://x.com/rhemazhang" target="_blank" rel="noopener noreferrer" aria-label="Rhema Zhang on X" title="X"><SocialIcon name="x" /></a>
               <a href="https://github.com/ruiqian-zhang" target="_blank" rel="noopener noreferrer" aria-label="Ruiqian Zhang on GitHub" title="GitHub"><SocialIcon name="github" /></a>

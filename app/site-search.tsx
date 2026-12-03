@@ -1,12 +1,16 @@
 "use client";
 
+import { useLanguage, translate, localizeSearchText } from "./language";
+
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { searchContent, suggestedContent, type SearchEntry } from "./search-content";
 
 export function SearchButton({ className = "" }: { className?: string }) {
-  return <button type="button" className={`search-trigger ${className}`} aria-label="Search website" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={() => window.dispatchEvent(new Event("site-search-open"))}>
+  const { t } = useLanguage();
+  return <button type="button" className={`search-trigger ${className}`} aria-label={t("Search website")} aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={() => window.dispatchEvent(new Event("site-search-open"))}>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
     <span className="search-shortcut" aria-hidden="true">⌘ / Ctrl K</span>
   </button>;
@@ -20,6 +24,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 export function SiteSearch() {
+  const { locale, t } = useLanguage();
   const pathname = usePathname();
   const previousPath = useRef(pathname);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -31,7 +36,13 @@ export function SiteSearch() {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [active, setActive] = useState(0);
   const hasQuery = Boolean(query.trim());
-  const results = hasQuery ? searchContent(entries, query) : suggestedContent(entries);
+  const localizedEntries = useMemo(() => locale === "en" ? entries : entries.map(entry => ({
+    ...entry,
+    title: translate(entry.title, locale),
+    page: translate(entry.page, locale),
+    text: entry.page === "Resume" ? entry.text : localizeSearchText(entry.text, locale),
+  })), [entries, locale]);
+  const results = hasQuery ? searchContent(localizedEntries, query) : suggestedContent(localizedEntries);
   const noResults = hasQuery && status === "ready" && results.length === 0;
 
   function close() {
@@ -108,14 +119,14 @@ export function SiteSearch() {
   return <dialog ref={dialog} className="site-search" aria-labelledby="site-search-title" onKeyDown={keys} onCancel={event => { event.preventDefault(); close(); }} onClose={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) close(); }}>
     <div className="search-panel" data-expanded={hasQuery} data-empty={noResults} data-suggestions={!hasQuery}>
       <div className="search-header">
-        <h2 id="site-search-title">Quick access <span className="search-keycaps" aria-label="Control plus K"><kbd>Ctrl</kbd><span aria-hidden="true">+</span><kbd>K</kbd></span></h2>
-        <button type="button" className="search-close" aria-label="Close search" onClick={close}>×</button>
+        <h2 id="site-search-title">{t("Quick access")} <span className="search-keycaps" aria-label="Control plus K"><kbd>Ctrl</kbd><span aria-hidden="true">+</span><kbd>K</kbd></span></h2>
+        <button type="button" className="search-close" aria-label={t("Close search")} onClick={close}>×</button>
       </div>
-      <label className="sr-only" htmlFor="site-search-input">Search all website content</label>
-      <input ref={input} id="site-search-input" type="search" role="combobox" autoComplete="off" spellCheck={false} aria-autocomplete="list" aria-expanded={status === "ready" && results.length > 0} aria-controls="site-search-results" aria-activedescendant={status === "ready" && results[active] ? `search-result-${active}` : undefined} placeholder="Search projects, skills, resume…" value={query} onChange={event => { setQuery(event.target.value); setActive(0); }} />
-      {(hasQuery || status === "error") && <p className={`search-status${noResults ? " search-empty" : ""}`} role="status" aria-live="polite">{status === "error" ? "Search couldn’t load. Close and reopen to retry." : status === "loading" ? "Loading search…" : results.length ? `${results.length} ${results.length === 1 ? "result" : "results"}` : <><strong>No results found</strong><span>Try different keywords</span></>}</p>}
-      {!hasQuery && status === "ready" && results.length > 0 && <p className="search-suggestions-label">Suggested</p>}
-      <div ref={resultsList} id="site-search-results" className="search-results" role="listbox" aria-label="Search results" aria-busy={status === "loading"}>
+      <label className="sr-only" htmlFor="site-search-input">{t("Search website")}</label>
+      <input ref={input} id="site-search-input" type="search" role="combobox" autoComplete="off" spellCheck={false} aria-autocomplete="list" aria-expanded={status === "ready" && results.length > 0} aria-controls="site-search-results" aria-activedescendant={status === "ready" && results[active] ? `search-result-${active}` : undefined} placeholder={t("Search projects, skills, resume…")} value={query} onChange={event => { setQuery(event.target.value); setActive(0); }} />
+      {(hasQuery || status === "error") && <p className={`search-status${noResults ? " search-empty" : ""}`} role="status" aria-live="polite">{status === "error" ? t("Search couldn’t load. Close and reopen to retry.") : status === "loading" ? t("Loading search…") : results.length && locale !== "en" ? results.length + " " + t("Results") : results.length ? `${results.length} ${results.length === 1 ? "result" : "results"}` : <><strong>{t("No results found")}</strong><span>{t("Try different keywords")}</span></>}</p>}
+      {!hasQuery && status === "ready" && results.length > 0 && <p className="search-suggestions-label">{t("Suggested")}</p>}
+      <div ref={resultsList} id="site-search-results" className="search-results" role="listbox" aria-label={t("Search results")} aria-busy={status === "loading"}>
         {status === "ready" && results.map((result, index) => {
           const pdf = result.href.split("#")[0].endsWith(".pdf");
           const ResultLink = pdf ? "a" : Link;

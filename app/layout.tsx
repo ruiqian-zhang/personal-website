@@ -1,3 +1,4 @@
+import { Text, LanguageProvider, LanguageSelect } from "./language";
 import { SocialIcon } from "./social-icon";
 import { FooterLandscape } from "./footer-landscape";
 import type { Metadata } from "next";
@@ -29,8 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={kyoto.variable} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
-      <body>
-        <a className="skip-link" href="#main">Skip to content</a>
+      <body><LanguageProvider>
+        <a className="skip-link" href="#main"><Text>{"Skip to content"}</Text></a>
         <div className="site-shell">
           <SiteHeader />
           <main id="main"><PageTransition>{children}</PageTransition></main>
@@ -57,13 +58,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </nav>
               </div>
               <div className="footer-meta">
-                <ThemeToggle />
+                <div className="footer-preferences"><ThemeToggle /><LanguageSelect /></div>
                 <span className="footer-copyright">© 2027 Ruiqian Zhang</span>
               </div>
             </div>
           </div>
         </footer>
-      </body>
+      </LanguageProvider></body>
     </html>
   );
 }

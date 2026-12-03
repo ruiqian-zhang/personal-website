@@ -412,3 +412,23 @@ html:has(.site-search[open]) { overflow: hidden; }
 .search-suggestions-label { flex-shrink: 0; padding: 18px 12px 8px; color: var(--muted); font-size: 12px; }
 .search-panel[data-suggestions="true"] .search-results { flex: 0 1 auto; }
 .search-panel[data-suggestions="true"] .search-result { justify-content: center; min-height: 44px; padding-block: 10px; }
+
+.footer-preferences { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.language-select { position: relative; display: inline-flex; align-items: center; border-radius: 999px; background: var(--hover); color: var(--fg); }
+.language-select svg { position: absolute; pointer-events: none; }
+.language-select svg:first-child { left: 10px; }
+.language-select svg:last-child { right: 9px; }
+.language-select select { appearance: none; background: transparent; color: inherit; border: 0; border-radius: inherit; font: inherit; padding: 4px 26px 4px 30px; min-height: 28px; cursor: pointer; }
+.language-select option { color: var(--fg); background: var(--bg); }
+@media (max-width: 600px) { .language-select select { min-height: 44px; } }
+
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    .language-select select, .language-select select::picker(select) { appearance: base-select; }
+    .language-select select::picker-icon { display: none; }
+    .language-select select::picker(select) { margin-block: 5px; min-width: 10rem; padding: 4px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); background: var(--bg); }
+    .language-select option { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 4px; }
+    .language-select option:hover, .language-select option:focus-visible { background: var(--hover); }
+    .language-select option::checkmark { order: 1; }
+  }
+}

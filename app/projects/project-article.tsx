@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import { FigureImage, Text, LocalDate } from "../language";
+import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { ProjectNavigation } from "../project-navigation";
 
@@ -11,8 +12,8 @@ type Figure = {
 export function ProjectFigure({ image, alt, caption, eager = false }: Figure & { eager?: boolean }) {
   return (
     <figure className="project-figure">
-      <Image src={image} alt={alt} loading={eager ? "eager" : "lazy"} />
-      <figcaption>{caption}</figcaption>
+      <FigureImage src={image} alt={alt} loading={eager ? "eager" : "lazy"} />
+      <figcaption>{typeof caption === "string" ? <Text>{caption}</Text> : caption}</figcaption>
     </figure>
   );
 }
@@ -39,17 +40,17 @@ export function ProjectArticle({
   return (
     <article className="project-detail">
       <header className="project-detail-header">
-        <h1>{project.title}</h1>
+        <h1><Text>{project.title}</Text></h1>
         {project.date && project.dateLabel && (
           <p className="project-detail-meta">
-            <time dateTime={project.date}>{project.dateLabel}</time>
-            {project.endDate && <> – <time dateTime={project.endDate.date}>{project.endDate.label}</time></>}
+            <LocalDate date={project.date} label={project.dateLabel} />
+            {project.endDate && <> – <LocalDate date={project.endDate.date} label={project.endDate.label} /></>}
           </p>
         )}
         <div className="prose project-intro">{intro}</div>
         {resource && (
           <a className="project-resource" href={resource.href} target="_blank" rel="noopener noreferrer">
-            {resource.label}
+            <Text>{resource.label}</Text>
           </a>
         )}
       </header>

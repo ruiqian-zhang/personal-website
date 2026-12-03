@@ -1,3 +1,4 @@
+import { Text } from "../../language";
 import type { Metadata } from "next";
 import { projectBySlug, projectImages } from "../../project-data";
 import { ProjectArticle, ProjectFigure } from "../project-article";
@@ -14,7 +15,7 @@ export default function Toby() {
     <ProjectArticle
       project={project}
       intro={
-        <p>At Cal Hacks 13.0, my team of four built a prototype with a wheel at the end of each articulated leg. The wheels let TOBY roll, while the legs can change its stance on uneven ground. I handled the electronics, including power distribution, motor drivers, and sensor integration.</p>
+        <p><Text>{"At Cal Hacks 13.0, my team of four built a prototype with a wheel at the end of each articulated leg. The wheels let TOBY roll, while the legs can change its stance on uneven ground. I handled the electronics, including power distribution, motor drivers, and sensor integration."}</Text></p>
       }
       cover={{
         image: projectImages.tobyCad,
@@ -27,10 +28,10 @@ export default function Toby() {
       }}
     >
       <section className="project-section" aria-labelledby="toby-electronics">
-        <h2 id="toby-electronics">Power, motors, and feedback</h2>
+        <h2 id="toby-electronics"><Text>{"Power, motors, and feedback"}</Text></h2>
         <div className="prose">
-          <p>An 11.1 V battery feeds two regulators, one supplying 5 V to the control electronics and the other supplying 6 V to the leg servos.</p>
-          <p>The ESP32 reads wheel position from magnetic encoders and drives the brushless wheel motors through SimpleFOC drivers. An MPU-6050 measures acceleration and angular velocity. Together, those sensors give a future balance controller feedback on wheel motion and body tilt.</p>
+          <p><Text>{"An 11.1 V battery feeds two regulators, one supplying 5 V to the control electronics and the other supplying 6 V to the leg servos."}</Text></p>
+          <p><Text>{"The ESP32 reads wheel position from magnetic encoders and drives the brushless wheel motors through SimpleFOC drivers. An MPU-6050 measures acceleration and angular velocity. Together, those sensors give a future balance controller feedback on wheel motion and body tilt."}</Text></p>
         </div>
         <ProjectFigure
           image={projectImages.tobyPrototype}
@@ -39,10 +40,10 @@ export default function Toby() {
         />
       </section>
       <section className="project-section" aria-labelledby="toby-next">
-        <h2 id="toby-next">What stopped the build</h2>
+        <h2 id="toby-next"><Text>{"What stopped the build"}</Text></h2>
         <div className="prose">
-          <p>We started the enclosure CAD before the electronics layout was settled, and the body ended up too small for the electronics and wiring. During integration, the servo communication board shorted and damaged the leg servos. We ended the hackathon with a hardware prototype and self-balancing still to test.</p>
-          <p>For the next revision, I’d reserve space for the electronics and wiring before finalizing the enclosure and bring spare servo hardware. The first milestone is getting the legs and wheels moving reliably on their own. Then we can test closed-loop balancing on flat ground using the wheel encoders and IMU.</p>
+          <p><Text>{"We started the enclosure CAD before the electronics layout was settled, and the body ended up too small for the electronics and wiring. During integration, the servo communication board shorted and damaged the leg servos. We ended the hackathon with a hardware prototype and self-balancing still to test."}</Text></p>
+          <p><Text>{"For the next revision, I’d reserve space for the electronics and wiring before finalizing the enclosure and bring spare servo hardware. The first milestone is getting the legs and wheels moving reliably on their own. Then we can test closed-loop balancing on flat ground using the wheel encoders and IMU."}</Text></p>
         </div>
       </section>
     </ProjectArticle>

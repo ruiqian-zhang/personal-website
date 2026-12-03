@@ -1,5 +1,8 @@
 "use client";
 
+import { useLanguage } from "./language";
+
+
 import { useEffect, useState } from "react";
 import { advanceTypewriter, greetings, type TypewriterState } from "./typewriter-state";
 
@@ -9,10 +12,12 @@ function GreetingLines({ text, language }: { text: string; language: string }) {
 }
 
 export function TypewriterGreeting() {
+  const { locale, t } = useLanguage();
   const [text, setText] = useState("");
   const [language, setLanguage] = useState<string>("en");
 
   useEffect(() => {
+    if (locale !== "en") return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: ReturnType<typeof setTimeout> | undefined;
     let state: TypewriterState;
@@ -43,7 +48,9 @@ export function TypewriterGreeting() {
       clearTimeout(timer);
       reducedMotion.removeEventListener("change", restart);
     };
-  }, []);
+  }, [locale]);
+
+  if (locale !== "en") return <h1 className="typewriter-heading">{t("Hi, I’m Rhema Zhang.")}</h1>;
 
   return (
     <h1 className="typewriter-heading">

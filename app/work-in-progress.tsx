@@ -1,8 +1,12 @@
+"use client";
+
+import { Text, useLanguage } from "./language";
 export function WorkInProgress() {
+  const { t } = useLanguage();
   return (
 <div className="blog-placeholder">
         <svg className="blog-cat" viewBox="0 0 320 220" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-labelledby="cat-title">
-          <title id="cat-title">A hand-drawn cat playing with a ball of yarn</title>
+          <title id="cat-title">{t("A hand-drawn cat playing with a ball of yarn")}</title>
           {/* A loose, slightly uneven outline keeps the drawing simple. */}
           <path d="M78 159C48 164 41 143 49 126C55 113 67 120 62 130C56 142 65 148 81 143" />
           <path d="M83 151C72 121 85 99 111 99C126 99 140 110 148 128" />
@@ -17,7 +21,7 @@ export function WorkInProgress() {
           <path d="M245 143C259 143 275 155 280 171M240 152C253 151 270 164 274 179M250 137C245 153 251 174 262 182M267 137C258 147 254 162 257 177M280 144C269 149 265 158 265 166" />
           <path d="M243 174C226 184 210 179 214 168C219 155 237 164 229 175C218 190 180 179 172 187" />
         </svg>
-        <p>Work in progress</p>
+        <p><Text>{"Work in progress"}</Text></p>
       </div>
   );
 }

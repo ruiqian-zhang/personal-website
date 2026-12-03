@@ -23,6 +23,7 @@ function headerHarness() {
   const source = fs.readFileSync(new URL('../app/site-header.tsx', import.meta.url), 'utf8');
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   vm.runInNewContext(compiled, { exports, process: { env: {} }, require: name => {
+    if (name === './language') return { useLanguage: () => ({ locale: 'en', t: value => value }) };
     if (name === 'react') return react;
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
     if (name === 'next/navigation') return { usePathname: () => pathname };

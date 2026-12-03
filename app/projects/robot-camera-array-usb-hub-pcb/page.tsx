@@ -1,3 +1,4 @@
+import { Text, LinkedText } from "../../language";
 import type { Metadata } from "next";
 import { projectBySlug, projectImages } from "../../project-data";
 import { ProjectArticle, ProjectFigure } from "../project-article";
@@ -14,7 +15,7 @@ export default function RobotCameraArrayUsbHubPcb() {
     <ProjectArticle
       project={project}
       intro={
-        <p>I designed a USB hub to simplify camera wiring and improve power distribution on an autonomous robot for <a href="https://robogrinder.org/">RoboGrinder at Virginia Tech</a>.</p>
+        <p><LinkedText id="hubIntro">I designed a USB hub to simplify camera wiring and improve power distribution on an autonomous robot for <a href="https://robogrinder.org/"><Text>{"RoboGrinder at Virginia Tech"}</Text></a>.</LinkedText></p>
       }
       cover={{
         image: projectImages.cameraHubTop,
@@ -23,8 +24,8 @@ export default function RobotCameraArrayUsbHubPcb() {
       }}
     >
       <section className="project-section" aria-labelledby="board-layout">
-        <h2 id="board-layout">Board layout</h2>
-        <p>I laid out the two-layer board in EasyEDA with four USB 2.0 ports and onboard power regulation. The hub combined the cameras’ separate cable connections into a single interface to the robot.</p>
+        <h2 id="board-layout"><Text>{"Board layout"}</Text></h2>
+        <p><Text>{"I laid out the two-layer board in EasyEDA with four USB 2.0 ports and onboard power regulation. The hub combined the cameras’ separate cable connections into a single interface to the robot."}</Text></p>
         <ProjectFigure
           image={projectImages.cameraHubBottom}
           alt="EasyEDA view of the hub’s blue bottom copper layer, with VBUS traces visible"

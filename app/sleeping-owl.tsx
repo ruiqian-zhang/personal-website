@@ -1,7 +1,12 @@
+"use client";
+
+import { useLanguage } from "./language";
+
 export function SleepingOwl() {
+  const { t } = useLanguage();
   return (
     <svg className="empty-page-drawing" viewBox="0 0 320 220" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-labelledby="sleeping-owl-title">
-      <title id="sleeping-owl-title">A hand-drawn snoozing owl perched on a tree branch</title>
+      <title id="sleeping-owl-title">{t("A hand-drawn snoozing owl perched on a tree branch")}</title>
       <path d="M106 100C100 78 106 56 122 47L119 33L137 41C150 36 169 37 181 43L198 35L195 53C208 66 212 84 205 103" />
       <path d="M108 91C98 111 102 140 116 154C135 173 172 174 192 156C208 142 214 114 205 94" />
       <path d="M155 65C142 49 119 55 116 75C110 96 133 111 156 123C177 111 201 96 198 77C197 57 173 50 155 65Z" />

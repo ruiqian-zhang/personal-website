@@ -1,3 +1,4 @@
+import { Text, LocalImage } from "./language";
 import Link from "next/link";
 import { projects } from "./project-data";
 
@@ -16,7 +17,7 @@ export function ProjectList({
         <li key={project.slug}>
           <Link className="project-link" href={`/projects/${project.slug}/`}>
             <div className="project-thumbnail">
-              <img
+              <LocalImage
                 src={project.image.src}
                 srcSet={`${project.image.src} ${project.image.width}w, ${project.image2x.src} ${project.image2x.width}w`}
                 sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 920px) calc(50vw - 48px), 420px"
@@ -28,8 +29,8 @@ export function ProjectList({
               />
             </div>
             <div className="project-summary">
-              <Heading>{project.title}</Heading>
-              <p>{project.caption}</p>
+              <Heading><Text>{project.title}</Text></Heading>
+              <p><Text>{project.caption}</Text></p>
             </div>
           </Link>
         </li>

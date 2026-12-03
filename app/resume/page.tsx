@@ -6,7 +6,7 @@ export default function Resume() {
   const resumeUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/Ruiqian_Zhang_Resume.pdf`;
 
   return (
-    <article className="resume-page">
+    <article className="resume-page" lang="en">
       <header className="resume-header">
         <h1>Resume</h1>
         <div className="resume-actions">

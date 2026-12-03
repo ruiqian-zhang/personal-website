@@ -258,6 +258,11 @@ article { max-width: 660px; }
   .mobile-menu-nav a[aria-current] { font-weight: 400; text-decoration: none; }
   .mobile-menu-title { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--letter-cell); flex-shrink: 0; }
   .mobile-menu-letter { position: relative; display: grid; place-items: center; width: var(--letter-cell); height: var(--letter-cell); }
+  .mobile-menu-title:not(:lang(en)) { font-size: calc(var(--letter-cell) * .74); }
+  .mobile-menu-title:lang(zh-Hans) { font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+  .mobile-menu-title:lang(zh-Hant) { font-family: "Noto Serif CJK TC", "Songti TC", PMingLiU, serif; }
+  .mobile-menu-title:lang(ja) { font-family: "Noto Serif CJK JP", "Yu Mincho", "Hiragino Mincho ProN", serif; }
+  .mobile-menu-title:lang(ko) { font-family: "Noto Serif CJK KR", "AppleMyungjo", Batang, serif; }
   .menu-ink-grid { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--fg); fill: currentColor; opacity: .58; pointer-events: none; }
   .mobile-menu-nav a[aria-current] .menu-ink-grid { opacity: .85; }
   .mobile-menu-nav svg { flex-shrink: 0; }
@@ -418,7 +423,7 @@ html:has(.site-search[open]) { overflow: hidden; }
 .language-select svg { position: absolute; pointer-events: none; }
 .language-select svg:first-child { left: 10px; }
 .language-select svg:last-child { right: 9px; }
-.language-select select { appearance: none; background: transparent; color: inherit; border: 0; border-radius: inherit; font: inherit; padding: 4px 26px 4px 30px; min-height: 28px; cursor: pointer; }
+.language-select select { appearance: none; background: transparent; color: inherit; border: 0; border-radius: inherit; font: inherit; font-size: max(16px, 1em); padding: 4px 26px 4px 30px; min-height: 28px; cursor: pointer; }
 .language-select option { color: var(--fg); background: var(--bg); }
 
 @supports (appearance: base-select) {

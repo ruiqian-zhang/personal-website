@@ -21,6 +21,7 @@ function MenuIcon() {
 
 export function SiteHeader() {
   const { locale, t } = useLanguage();
+  const menuColumns = Math.max(...navigation.map(([, label]) => Array.from(t(label)).length));
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -115,7 +116,7 @@ export function SiteHeader() {
           </div>
           <nav className="mobile-menu-nav" aria-label={t("Main navigation")}>
             {navigation.map(([href, label], index) => <Link key={href} href={href} aria-label={t(label)} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
-              {locale !== "en" ? <span>{t(label)}</span> : <MenuLettering label={label} corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined} />}
+              {locale === "th" ? <span>{t(label)}</span> : <MenuLettering label={t(label)} language={locale} columns={menuColumns} corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined} />}
             </Link>)}
           </nav>
           <div className="mobile-menu-footer">

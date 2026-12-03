@@ -3,7 +3,7 @@ import { LinkedText, Text } from "../../language";
 import { projectBySlug, projectImages } from "../../project-data";
 import { ProjectArticle } from "../project-article";
 
-const project = projectBySlug["wireless-power-transfer"];
+const project = projectBySlug["wireless-power"];
 
 export const metadata: Metadata = {
   title: project.title,

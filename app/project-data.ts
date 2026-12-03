@@ -16,8 +16,8 @@ import cameraHubBottom from "./generated-images/Camera_Hub_Bottom.webp";
 import developmentBoardTop from "./generated-images/STC89C52RC_Top.webp";
 import developmentBoardBottom from "./generated-images/STC89C52RC_Bottom.webp";
 import smartLocker from "./generated-images/Smart_Locker.webp";
-import routingSmall from "./generated-images/MePad_PCB_Day3-420.webp";
-import routingLarge from "./generated-images/MePad_PCB_Day3-840.webp";
+import revisedRoutingSmall from "./generated-images/MePad_PCB_Day4-420.webp";
+import revisedRoutingLarge from "./generated-images/MePad_PCB_Day4-840.webp";
 import cameraHubSmall from "./generated-images/Camera_Hub_Top-420.webp";
 import cameraHubLarge from "./generated-images/Camera_Hub_Top-840.webp";
 import developmentBoardSmall from "./generated-images/STC89C52RC_Top-420.webp";
@@ -28,8 +28,8 @@ import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
 export const projectImages = { wirelessPowerCircuit, tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
 
 export const projectBySlug = {
-  "wireless-power-transfer": {
-    slug: "wireless-power-transfer",
+  "wireless-power": {
+    slug: "wireless-power",
     title: "Series–Series Wireless Power Transfer",
     description: "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.",
     caption: "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.",
@@ -51,8 +51,8 @@ export const projectBySlug = {
     image2x: tobyLarge,
     imageAlt: "TOBY wheeled-legged robot CAD rendering",
   },
-  "personal-smart-locker": {
-    slug: "personal-smart-locker",
+  locker: {
+    slug: "locker",
     title: "Personal Smart Locker",
     description: "An ATmega328P locker powered by a 9 V battery, built for ECE 2804 Integrated Design Project at Virginia Tech.",
     caption: "A keypad-controlled locker powered by a single 9 V battery.",
@@ -69,12 +69,12 @@ export const projectBySlug = {
     caption: "A programmable USB macro keypad.",
     date: "2026-01-03",
     dateLabel: "January 3, 2026",
-    image: routingSmall,
-    image2x: routingLarge,
-    imageAlt: "MePad PCB layout and routing",
+    image: revisedRoutingSmall,
+    image2x: revisedRoutingLarge,
+    imageAlt: "Updated PCB layout with changed microcontroller placement and traces",
   },
-  "robot-camera-array-usb-hub-pcb": {
-    slug: "robot-camera-array-usb-hub-pcb",
+  "camera-hub": {
+    slug: "camera-hub",
     title: "Robot Camera Hub",
     description: "A two-layer USB 2.0 hub PCB with four ports and onboard power regulation for an autonomous robot’s camera array.",
     caption: "A four-port USB 2.0 hub for an autonomous robot’s cameras.",
@@ -84,8 +84,8 @@ export const projectBySlug = {
     image2x: cameraHubLarge,
     imageAlt: "Top copper layer of the camera hub PCB, shown in red",
   },
-  "microcontroller-development-board": {
-    slug: "microcontroller-development-board",
+  "dev-board": {
+    slug: "dev-board",
     title: "Microcontroller Development Board",
     description: "A custom 51-pin, two-layer development board for the STC89C52RC microcontroller.",
     caption: "My first printed circuit board, designed and hand-soldered.",

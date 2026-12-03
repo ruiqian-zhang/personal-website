@@ -66,7 +66,7 @@ for (const filename of [
 ]) {
   const name = path.parse(filename).name;
   await generate(path.join(assets, filename), `${name}.webp`, { lossless: filename.endsWith(".png") });
-  if (["Wireless_Power_Circuit.png", "MePad_PCB_Day3.png", "Camera_Hub_Top.png", "STC89C52RC_Top.png", "Smart_Locker.jpg", "Toby_CAD.jpg"].includes(filename)) {
+  if (["Wireless_Power_Circuit.png", "MePad_PCB_Day4.png", "Camera_Hub_Top.png", "STC89C52RC_Top.png", "Smart_Locker.jpg", "Toby_CAD.jpg"].includes(filename)) {
     for (const width of [420, 840]) {
       await generate(path.join(assets, filename), `${name}-${width}.webp`, { width, ...(filename === "Toby_CAD.jpg" ? { height: Math.round(width * 9 / 16) } : {}) });
     }

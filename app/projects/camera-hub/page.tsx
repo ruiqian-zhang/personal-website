@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { projectBySlug, projectImages } from "../../project-data";
 import { ProjectArticle, ProjectFigure } from "../project-article";
 
-const project = projectBySlug["robot-camera-array-usb-hub-pcb"];
+const project = projectBySlug["camera-hub"];
 
 export const metadata: Metadata = {
   title: project.title,

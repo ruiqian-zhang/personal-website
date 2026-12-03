@@ -1,4 +1,4 @@
-import { Text } from "../../language";
+import { LinkedText, Text } from "../../language";
 import type { Metadata } from "next";
 import { projectBySlug, projectImages } from "../../project-data";
 import { ProjectArticle, ProjectFigure } from "../project-article";
@@ -15,7 +15,10 @@ export default function Toby() {
     <ProjectArticle
       project={project}
       intro={
-        <p><Text>{"At Cal Hacks 13.0, my team of four built a prototype with a wheel at the end of each articulated leg. The wheels let TOBY roll, while the legs can change its stance on uneven ground. I handled the electronics, including power distribution, motor drivers, and sensor integration."}</Text></p>
+        <p>
+          <Text>{"At Cal Hacks 13.0, my team of four built a prototype with a wheel at the end of each articulated leg. The wheels let TOBY roll, while the legs can change its stance on uneven ground. I handled the electronics, including power distribution, motor drivers, and sensor integration."}</Text>{" "}
+          <LinkedText id="tobyInspiration">TOBY is inspired by <a href="https://www.mondorobotics.com/pages/beni-camera-robot">Beni</a> from Mondo Robotics.</LinkedText>
+        </p>
       }
       cover={{
         image: projectImages.tobyCad,

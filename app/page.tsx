@@ -12,8 +12,8 @@ import { ProfilePhotoFrame } from "./profile-photo-frame";
 const stickersEnabled = false;
 const featuredProjects = [
   projectBySlug.toby,
-  projectBySlug["personal-smart-locker"],
-  projectBySlug["robot-camera-array-usb-hub-pcb"],
+  projectBySlug.locker,
+  projectBySlug["camera-hub"],
   projectBySlug.mepad,
 ];
 
@@ -29,7 +29,7 @@ const selectedExperience = [
     start: { date: "2026-09", label: "Sep 2026" },
   },
   {
-    title: "Electrical and Embedded Engineer",
+    title: "Electrical Hardware Engineer",
     organization: "RoboGrinder at Virginia Tech",
     start: { date: "2024-09", label: "Sep 2024" },
   },

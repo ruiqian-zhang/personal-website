@@ -167,13 +167,6 @@
     "이력서",
     "เรซูเม่"
   ],
-  "Blogs": [
-    "博客",
-    "部落格",
-    "ブログ",
-    "블로그",
-    "บล็อก"
-  ],
   "Featured Projects": [
     "精选项目",
     "精選作品",
@@ -196,8 +189,8 @@
     "ปัจจุบัน"
   ],
   "Electrical Engineering, Class of 2028": [
-    "电气工程专业，预计 2028 年毕业",
-    "電機工程學系，預計 2028 年畢業",
+    "电气工程专业，预计2028春毕业",
+    "電機工程學系，預計2028春畢業",
     "電気工学専攻、2028年卒業予定",
     "전기공학 전공, 2028년 졸업 예정",
     "วท.บ. วิศวกรรมไฟฟ้า คาดว่าจบปี 2571"
@@ -265,13 +258,6 @@
     "버지니아 공대 IEEE 전력·에너지 학회 학생 지회",
     "IEEE Power & Energy Society Student Chapter at Virginia Tech"
   ],
-  "Electrical and Embedded Engineer": [
-    "电气与嵌入式工程师",
-    "電機與嵌入式系統工程師",
-    "電気・組み込みシステム担当",
-    "전기·임베디드 엔지니어",
-    "วิศวกรด้านไฟฟ้าและระบบฝังตัว"
-  ],
   "RoboGrinder at Virginia Tech": [
     "弗吉尼亚理工大学 RoboGrinder RoboMaster 战队",
     "維吉尼亞理工大學 RoboGrinder RoboMaster 戰隊",
@@ -293,6 +279,13 @@
     "버지니아 공대 로봇 경진 동아리",
     "Competitive Robotics Organization at Virginia Tech"
   ],
+  "tobyInspiration": [
+    "TOBY 的设计灵感来自 Mondo Robotics 的 {link}。",
+    "TOBY 的設計靈感來自 Mondo Robotics 的 {link}。",
+    "TOBY は Mondo Robotics の {link} に着想を得ました。",
+    "TOBY는 Mondo Robotics의 {link}에서 영감을 받았습니다.",
+    "TOBY ได้แรงบันดาลใจจาก {link} ของ Mondo Robotics"
+  ],
   "TOBY: Wheeled Bipedal Robot": [
     "TOBY：双足轮腿机器人",
     "TOBY：雙足輪腿機器人",
@@ -306,6 +299,13 @@
     "暗証番号式スマートロッカー",
     "개인용 스마트 로커",
     "ล็อกเกอร์ส่วนตัวแบบกดรหัส"
+  ],
+  "MePad V1": [
+    "MePad键盘 V1",
+    "MePad鍵盤 V1",
+    "MePad V1",
+    "MePad V1",
+    "MePad V1"
   ],
   "Robot Camera Hub": [
     "机器人相机集线器",
@@ -362,13 +362,6 @@
     "プロジェクト一覧",
     "전체 프로젝트",
     "พอร์ตโฟลิโอทั้งหมด"
-  ],
-  "Work in progress": [
-    "还在整理中",
-    "整理中",
-    "準備中です",
-    "준비 중입니다",
-    "กำลังเตรียมเนื้อหา"
   ],
   "Page not found": [
     "找不到这个页面",
@@ -552,13 +545,6 @@
     "다음에는 기판과 배선 공간을 먼저 확보하고 외장을 확정하려고 합니다. 예비 서보 부품도 챙길 생각입니다. 다리와 바퀴가 각각 안정적으로 움직이면 엔코더와 관성측정장치(IMU)로 평지에서 폐루프 균형 제어를 시험할 계획입니다.",
     "รุ่นหน้าผมจะเผื่อที่ให้บอร์ดกับสายไฟก่อนปิดแบบตัวถัง และเตรียมเซอร์โวสำรองไว้ พอขากับล้อขยับได้เสถียรแยกกันแล้ว ค่อยใช้เอ็นโคเดอร์ล้อกับ IMU ทดสอบการทรงตัวแบบวงปิดบนพื้นราบ"
   ],
-  "A teammate and I designed and built a keypad-controlled locker for ECE 2804 Integrated Design Project at Virginia Tech. The prototype runs on an ATmega328P microcontroller powered by a single 9 V battery.": [
-    "在弗吉尼亚理工大学的 ECE 2804 综合设计课上，我和一位队友做了一个键盘密码储物柜。原型用 ATmega328P 单片机控制，一节 9 V 电池就能供电。",
-    "在維吉尼亞理工大學的 ECE 2804 整合設計課上，我和一位隊友做了一個按鍵密碼置物櫃。原型採用 ATmega328P 微控制器，一顆 9 V 電池就能供電。",
-    "バージニア工科大学のECE 2804（統合設計プロジェクト）で、チームメイトとテンキー式ロッカーを設計・製作しました。試作機はATmega328Pを搭載し、9 V電池1本で動きます。",
-    "버지니아 공대 ECE 2804 통합설계 수업에서 팀원 한 명과 키패드로 여는 로커을 설계하고 만들었습니다. 시제품은 ATmega328P를 사용하며 9V 건전지 하나로 작동합니다.",
-    "ผมกับเพื่อนออกแบบและสร้างล็อกเกอร์แบบกดรหัสในวิชา ECE 2804 Integrated Design Project ที่ Virginia Tech ตัวต้นแบบใช้ไมโครคอนโทรลเลอร์ ATmega328P และถ่าน 9 โวลต์ก้อนเดียว"
-  ],
   "Breadboard prototype with its keypad, servo, and power supply": [
     "面包板上的原型，接有键盘、舵机和电源",
     "麵包板上的原型，接有按鍵板、伺服馬達和電源",
@@ -566,19 +552,215 @@
     "키패드와 서보, 전원을 연결한 브레드보드 시제품",
     "วงจรต้นแบบบนเบรดบอร์ด พร้อมแป้นกด เซอร์โว และแหล่งจ่ายไฟ"
   ],
-  "Keypad and lock control": [
-    "键盘输入与门锁控制",
-    "按鍵輸入與門鎖控制",
-    "キー入力と施錠制御",
-    "키패드 입력과 잠금 제어",
-    "การอ่านปุ่มและควบคุมกลอน"
+  "Keshav Desai and I built this keypad-controlled locker for Virginia Tech’s ECE 2804 Integrated Design Project. The prototype drew about 70 µA in standby, which puts its estimated battery life at 357 days in power-down mode on a 600 mAh 9 V battery. Our target was three months.": [
+    "我和 Keshav Desai 为弗吉尼亚理工大学 ECE 2804 综合设计课制作了这个键盘控制的储物柜。原型的待机电流约为 70 µA。使用一节 600 mAh、9 V 的电池，掉电模式下的续航估计为 357 天，原定目标为三个月。",
+    "我和 Keshav Desai 為維吉尼亞理工大學 ECE 2804 整合設計課製作了這個按鍵板控制的置物櫃。原型的待機電流約為 70 µA。使用一顆 600 mAh、9 V 的電池，在掉電模式下估計可維持 357 天，原定目標為三個月。",
+    "Keshav Desai と私は、バージニア工科大学の ECE 2804 統合設計プロジェクトでこのテンキー式ロッカーを製作しました。待機電流は約 70 µA で、600 mAh の 9 V 電池を使ったパワーダウン時の推定電池寿命は 357 日です。当初の目標は 3 か月でした。",
+    "Keshav Desai와 저는 버지니아 공대 ECE 2804 통합 설계 프로젝트에서 이 키패드식 사물함을 만들었습니다. 시제품의 대기 전류는 약 70 µA였습니다. 600 mAh 9 V 배터리로 파워다운 모드에서 약 357일을 사용할 것으로 추산했습니다. 목표는 3개월이었습니다.",
+    "ผมกับ Keshav Desai สร้างล็อกเกอร์ควบคุมด้วยแป้นกดนี้ในวิชา ECE 2804 ของ Virginia Tech ต้นแบบกินกระแสขณะสแตนด์บายประมาณ 70 µA เมื่อใช้ถ่าน 9 V ความจุ 600 mAh จึงประเมินว่าอยู่ในโหมดประหยัดพลังงานได้ 357 วัน จากเป้าหมาย 3 เดือน"
   ],
-  "I developed non-blocking keypad scanning, pulse-width modulation (PWM) for the servo, and a finite-state machine for the locking logic. I also implemented salted SHA-256 password hashing, persistent storage, and servo obstruction detection.": [
-    "我写了非阻塞式键盘扫描程序，用脉宽调制（PWM）驱动舵机，并用有限状态机控制上锁和解锁。我还实现了加盐的 SHA-256 密码哈希、断电后仍能保留数据的存储，以及舵机遇阻检测。",
-    "我寫了非阻塞式按鍵掃描程式，用脈波寬度調變（PWM）驅動伺服馬達，並用有限狀態機控制上鎖與解鎖。我也實作了加鹽的 SHA-256 密碼雜湊、斷電後仍保留資料的儲存機制，以及伺服馬達的遇阻偵測。",
-    "キー入力のノンブロッキングスキャン、PWMによるサーボ駆動、有限状態機械による施錠制御を実装しました。暗証番号にはソルト付きSHA-256を使い、データの永続化と、サーボが何かに引っかかったときの検知にも対応しました。",
-    "다른 작업을 멈추지 않고 키패드를 스캔하도록 구현하고, PWM으로 서보를 구동했습니다. 잠금 동작은 유한 상태 기계로 제어합니다. 비밀번호에는 솔트를 더해 SHA-256 해시를 적용했고, 전원이 꺼져도 데이터를 보관하는 기능과 서보 걸림 감지도 구현했습니다.",
-    "ผมเขียนโค้ดสแกนคีย์แพดแบบไม่บล็อก ใช้ PWM ขับเซอร์โว และใช้ FSM ควบคุมการล็อก ผมใช้ SHA-256 แบบเติมซอลต์เพื่อแฮชรหัสผ่าน เก็บข้อมูลไว้ได้แม้ปิดเครื่อง และตรวจจับเมื่อเซอร์โวติดขัด"
+  "Why one keypad input became two": [
+    "为什么键盘输入从一路变成两路",
+    "為什麼按鍵板輸入從一路變成兩路",
+    "テンキー入力を 1 本から 2 本に増やした理由",
+    "키패드 입력을 하나에서 두 개로 늘린 이유",
+    "ทำไมแป้นกดจึงเปลี่ยนจากอินพุตเดียวเป็นสองอินพุต"
+  ],
+  "The 12-key matrix normally uses seven I/O pins, and we had a budget of four. We first used a resistor network to give each key a distinct voltage on a single analog input. Twelve voltages on one input left too little margin between neighboring readings. I split the keypad into two groups of six, measured each key’s voltage, and used those readings to set the firmware thresholds.": [
+    "12 键矩阵通常占用七个 I/O 引脚，我们最多能用四个。最初我们用电阻网络在同一个模拟输入上为每个按键产生不同电压，但相邻电压间距太小。我把按键分为两组六键，测量每个键的电压，再据此设置固件阈值。",
+    "12 鍵矩陣通常需要七個 I/O 腳位，我們最多能用四個。最初我們用電阻網路在同一個類比輸入上為各鍵產生不同電壓，但相鄰電壓的間距太小。我把按鍵分為兩組，每組六鍵，量測各鍵電壓後設定韌體門檻。",
+    "12 キーのマトリクスは通常 7 本の I/O ピンを使いますが、使えるのは最大 4 本でした。最初は抵抗回路で各キーに異なる電圧を割り当て、1 本のアナログ入力で読み取りましたが、隣り合う電圧の差が小さすぎました。そこで 6 キーずつ 2 組に分け、実測した電圧からファームウェアのしきい値を決めました。",
+    "12키 매트릭스에는 보통 I/O 핀 7개가 필요하지만 최대 4개만 쓸 수 있었습니다. 처음에는 저항망으로 키마다 다른 전압을 만들어 아날로그 입력 하나로 읽었지만, 인접한 전압 간격이 너무 좁았습니다. 키를 6개씩 두 그룹으로 나누고 각 전압을 측정해 펌웨어의 판정값을 정했습니다.",
+    "แป้นกด 12 ปุ่มแบบเมทริกซ์มักใช้ขา I/O 7 ขา แต่เราใช้ได้สูงสุด 4 ขา เราเริ่มจากใช้เครือข่ายตัวต้านทานให้แต่ละปุ่มมีแรงดันต่างกันบนอินพุตแอนะล็อกเดียว แต่ค่าแรงดันที่อยู่ติดกันแยกได้ยาก ผมจึงแบ่งปุ่มเป็นสองกลุ่ม กลุ่มละหกปุ่ม แล้ววัดแรงดันแต่ละปุ่มเพื่อกำหนดเกณฑ์ในเฟิร์มแวร์"
+  ],
+  "The contacts also bounced when pressed and released. We sampled every 5 ms and required a stable reading for 50 ms on press and 25 ms on release. Tracking those intervals in a state machine let the main loop keep running while the contacts settled.": [
+    "按下和松开时也会出现触点抖动。我们每 5 ms 采样一次，按下时要求读数稳定 50 ms，松开时要求稳定 25 ms。状态机记录这些时间，让主循环在触点稳定之前也能继续运行。",
+    "按下和放開時也會發生接點彈跳。我們每 5 ms 取樣一次，按下時要求讀值穩定 50 ms，放開時要求穩定 25 ms。狀態機追蹤這些時間，讓主迴圈在接點穩定之前也能繼續運作。",
+    "キーを押すときと離すときには、接点のチャタリングも起きました。5 ms ごとにサンプリングし、押下は 50 ms、解放は 25 ms の安定を確認しました。この時間を状態機械で管理し、接点が落ち着くまでの間もメインループを動かし続けました。",
+    "키를 누르거나 뗄 때 접점이 튀었습니다. 5 ms마다 값을 읽고 누를 때는 50 ms, 뗄 때는 25 ms 동안 값이 안정적인지 확인했습니다. 상태 머신에서 이 시간을 추적해 접점이 안정되는 동안에도 메인 루프가 계속 실행되도록 했습니다.",
+    "หน้าสัมผัสเด้งทั้งตอนกดและปล่อย เราสุ่มอ่านทุก 5 ms และรอให้ค่านิ่ง 50 ms ตอนกด กับ 25 ms ตอนปล่อย สเตตแมชชีนคอยจับเวลา ทำให้ลูปหลักทำงานต่อได้ระหว่างรอหน้าสัมผัสนิ่ง"
+  ],
+  "Taking the servo timing out of the main loop": [
+    "把舵机定时移出主循环",
+    "將伺服馬達的計時移出主迴圈",
+    "サーボのタイミング制御をメインループから分離",
+    "서보 타이밍을 메인 루프에서 분리",
+    "แยกการจับเวลาเซอร์โวออกจากลูปหลัก"
+  ],
+  "We first tested keypad entry, unlocking, and relocking on an Arduino Uno. That version timed servo pulses in software. The final firmware used the ATmega328P’s Timer1 to generate a steady 50 Hz signal while the main loop handled keypad input and monitored motor current. On the oscilloscope, the unlock and lock pulses measured 1.008 ms and 2.002 ms against targets of 1 ms and 2 ms.": [
+    "我们先在 Arduino Uno 上测试按键输入、解锁和重新上锁。该版本用软件控制舵机脉冲的时序。最终固件改用 ATmega328P 的 Timer1 产生稳定的 50 Hz 信号，主循环则处理按键并监测电机电流。示波器测得解锁和上锁脉宽分别为 1.008 ms 和 2.002 ms，目标值为 1 ms 和 2 ms。",
+    "我們先在 Arduino Uno 上測試按鍵輸入、解鎖和重新上鎖。該版本以軟體控制伺服脈衝的時序。最終韌體改用 ATmega328P 的 Timer1 產生穩定的 50 Hz 訊號，主迴圈則處理按鍵並監測馬達電流。示波器量得解鎖及上鎖脈寬為 1.008 ms 和 2.002 ms，目標值為 1 ms 和 2 ms。",
+    "まず Arduino Uno でキー入力、解錠、再施錠を試し、ソフトウェアでサーボパルスのタイミングを制御しました。最終版では ATmega328P の Timer1 で安定した 50 Hz の信号を生成し、メインループではキー入力とモーター電流を監視しました。オシロスコープで測った解錠と施錠のパルス幅は 1.008 ms と 2.002 ms で、目標は 1 ms と 2 ms でした。",
+    "Arduino Uno에서 키 입력, 잠금 해제, 재잠금을 먼저 시험했습니다. 이 버전은 소프트웨어로 서보 펄스의 타이밍을 제어했습니다. 최종 펌웨어는 ATmega328P의 Timer1으로 안정적인 50 Hz 신호를 생성했고, 메인 루프는 키 입력을 처리하고 모터 전류를 감시했습니다. 오실로스코프로 측정한 잠금 해제 및 잠금 펄스 폭은 1.008 ms와 2.002 ms로, 목표는 각각 1 ms와 2 ms였습니다.",
+    "เราเริ่มจากทดสอบการรับปุ่ม การปลดล็อก และการล็อกซ้ำบน Arduino Uno รุ่นนั้นจับเวลาพัลส์เซอร์โวด้วยซอฟต์แวร์ เฟิร์มแวร์สุดท้ายใช้ Timer1 ของ ATmega328P สร้างสัญญาณ 50 Hz คงที่ ส่วนลูปหลักรับปุ่มและตรวจวัดกระแสมอเตอร์ ออสซิลโลสโคปวัดพัลส์ปลดล็อกและล็อกได้ 1.008 ms และ 2.002 ms เทียบกับเป้าหมาย 1 ms และ 2 ms"
+  ],
+  "A shunt resistor let us distinguish a jam from normal movement by looking at how long the current stayed high. We ignored the startup surge, then checked for sustained overcurrent. During the full-system test, a manually blocked servo returned to its previous position within one second.": [
+    "通过分流电阻，我们根据电流持续偏高的时间来区分卡阻和正常动作。我们跳过启动时的浪涌，再检查是否持续过流。整机测试中，手动挡住的舵机在一秒内回到原位。",
+    "透過分流電阻，我們依電流持續偏高的時間區分卡住和正常動作。我們略過啟動時的突波，再檢查是否持續過電流。整機測試中，手動擋住的伺服馬達在一秒內回到原位。",
+    "シャント抵抗で電流が高い状態の長さを測り、通常動作と引っ掛かりを判別しました。起動直後の突入電流を除き、過電流が続くかを確認しました。全体試験では、手で妨げたサーボが 1 秒以内に元の位置へ戻りました。",
+    "션트 저항을 통해 전류가 높게 유지되는 시간을 보고 걸림과 정상 동작을 구분했습니다. 시동 전류는 제외하고 과전류가 지속되는지 확인했습니다. 전체 시스템 시험에서 손으로 움직임을 막은 서보는 1초 이내에 이전 위치로 돌아갔습니다.",
+    "เราใช้ตัวต้านทานชันต์วัดว่ากระแสสูงอยู่นานเท่าไรเพื่อแยกการติดขัดจากการเคลื่อนที่ปกติ เราข้ามกระแสกระชากตอนเริ่มแล้วตรวจว่ากระแสเกินต่อเนื่องหรือไม่ ในการทดสอบทั้งระบบ เซอร์โวที่ถูกขวางด้วยมือกลับสู่ตำแหน่งเดิมภายในหนึ่งวินาที"
+  ],
+  "Oscilloscope trace with a brief burst on the left and a sustained rise followed by smaller spikes on the right": [
+    "示波器波形，左侧为短暂电流脉冲，右侧为持续上升后出现几个较小尖峰",
+    "示波器波形，左側為短暫電流脈衝，右側為持續上升後出現較小尖峰",
+    "左に短い電流パルス、右に持続する電流上昇とそれに続く小さなピークを示す波形",
+    "왼쪽에 짧은 전류 급등, 오른쪽에 지속적인 상승과 뒤따르는 작은 피크가 있는 오실로스코프 파형",
+    "กราฟออสซิลโลสโคป ด้านซ้ายมีกระแสพุ่งสั้น ๆ ด้านขวามีกระแสสูงต่อเนื่องตามด้วยยอดเล็ก ๆ"
+  ],
+  "A normal move produced a brief burst of current. A blocked move drew sustained current before the servo reversed.": [
+    "正常动作时电流短暂升高。卡阻时电流持续偏高，随后舵机反转。",
+    "正常動作時電流短暫升高。卡住時電流持續偏高，接著伺服馬達反轉。",
+    "通常動作では電流が一時的に上昇し、引っ掛かったときはサーボが反転するまで高い電流が続きました。",
+    "정상 동작에서는 전류가 잠깐 높아졌고, 걸림이 생기면 서보가 반대로 움직이기 전까지 높은 전류가 지속됐습니다.",
+    "เมื่อเคลื่อนที่ปกติ กระแสพุ่งช่วงสั้น ๆ เมื่อติดขัด กระแสสูงต่อเนื่องก่อนเซอร์โวหมุนกลับ"
+  ],
+  "Saving power on a shared 5 V rail": [
+    "在共用的 5 V 电源上降低功耗",
+    "降低共用 5 V 電源的耗電",
+    "共通の 5 V 電源で消費電力を抑える",
+    "공유 5 V 전원에서 소비 전력 줄이기",
+    "ลดการใช้พลังงานบนรางไฟ 5 V ที่ใช้ร่วมกัน"
+  ],
+  "I moved the circuit from the Uno to a standalone ATmega328P and verified the regulated 5 V supply, keypad readings, and servo waveform before retesting the complete lock on a single 9 V battery. The microcontroller went into power-down mode after 10 seconds of inactivity, and a MOSFET cut servo power between moves.": [
+    "我将电路从 Uno 移到独立的 ATmega328P，验证了稳压后的 5 V 电源、键盘读数和舵机波形，再用一节 9 V 电池重测整机。闲置 10 秒后，微控制器进入掉电模式，MOSFET 在舵机不动作时切断其供电。",
+    "我把電路從 Uno 移到獨立的 ATmega328P，確認穩壓後的 5 V 電源、按鍵板讀值與伺服波形，再用一顆 9 V 電池重測整機。閒置 10 秒後，微控制器進入掉電模式，MOSFET 在伺服馬達不動作時切斷供電。",
+    "回路を Uno から単体の ATmega328P に移し、安定化した 5 V 電源、テンキーの読み取り、サーボ波形を確認してから、9 V 電池 1 本で全体を再試験しました。操作が 10 秒間なければマイコンはパワーダウンし、サーボが動いていない間は MOSFET が電源を遮断しました。",
+    "회로를 Uno에서 단독 ATmega328P로 옮겼습니다. 안정화된 5 V 전원, 키패드 측정값, 서보 파형을 확인한 뒤 9 V 배터리 하나로 전체를 다시 시험했습니다. 10초 동안 입력이 없으면 마이크로컨트롤러가 파워다운 모드로 전환됐고, 서보가 움직이지 않을 때 MOSFET이 서보 전원을 차단했습니다.",
+    "ผมย้ายวงจรจาก Uno ไปใช้ ATmega328P แบบสแตนด์อโลน ตรวจไฟ 5 V ที่ผ่านตัวควบคุมแรงดัน ค่าแป้นกด และรูปคลื่นเซอร์โว แล้วทดสอบทั้งระบบอีกครั้งด้วยถ่าน 9 V ก้อนเดียว เมื่อไม่มีการใช้งาน 10 วินาที ไมโครคอนโทรลเลอร์เข้าโหมดประหยัดพลังงาน และ MOSFET ตัดไฟเซอร์โวระหว่างที่ไม่ได้เคลื่อนที่"
+  ],
+  "Switching the servo on disturbed the shared 5 V rail and made keypad readings inconsistent. I added a 100 µF capacitor to supply charge during startup and a 100 nF capacitor to filter faster switching noise. That stabilized the keypad readings during servo switching.": [
+    "舵机接通电源时会扰动共用的 5 V 电源，造成键盘读数不一致。我加了一个 100 µF 电容在启动时补充电荷，再用一个 100 nF 电容滤除高频开关噪声，使舵机通断时的按键读数稳定下来。",
+    "伺服馬達通電時會干擾共用的 5 V 電源，造成按鍵板讀值不一致。我加了一顆 100 µF 電容在啟動時補充電荷，再用一顆 100 nF 電容濾除高頻切換雜訊，使伺服馬達切換時的讀值穩定。",
+    "サーボの電源を入れると共通の 5 V 電源が乱れ、テンキーの読み取りが不安定になりました。そこで起動時の電荷を補う 100 µF のコンデンサと、高周波のスイッチングノイズを抑える 100 nF のコンデンサを追加し、読み取りを安定させました。",
+    "서보 전원을 켤 때 공유 5 V 전원이 흔들려 키패드 측정값이 불안정했습니다. 시동 때 전하를 공급하는 100 µF 커패시터와 고주파 스위칭 노이즈를 거르는 100 nF 커패시터를 추가해 측정값을 안정시켰습니다.",
+    "ตอนเปิดเซอร์โว แรงดันบนรางไฟ 5 V ที่ใช้ร่วมกันแกว่งจนค่าแป้นกดไม่นิ่ง ผมเพิ่มตัวเก็บประจุ 100 µF เพื่อจ่ายประจุตอนเริ่ม และ 100 nF เพื่อกรองสัญญาณรบกวนความถี่สูง ทำให้ค่าแป้นกดนิ่งขึ้นขณะสวิตช์เซอร์โว"
+  ],
+  "Digital multimeter displaying 0.07 mA DC": [
+    "数字万用表显示直流电流 0.07 mA",
+    "數位電錶顯示直流電流 0.07 mA",
+    "直流電流 0.07 mA を表示するデジタルマルチメーター",
+    "직류 0.07 mA를 표시하는 디지털 멀티미터",
+    "มัลติมิเตอร์ดิจิทัลแสดงกระแสตรง 0.07 mA"
+  ],
+  "The whole circuit drew about 0.07 mA (70 µA) in power-down mode.": [
+    "掉电模式下，整个电路的电流约为 0.07 mA（70 µA）。",
+    "整個電路在掉電模式下的電流約為 0.07 mA（70 µA）。",
+    "パワーダウン時の回路全体の電流は約 0.07 mA（70 µA）でした。",
+    "파워다운 모드에서 전체 회로는 약 0.07 mA(70 µA)를 소비했습니다.",
+    "ทั้งวงจรกินกระแสประมาณ 0.07 mA (70 µA) ในโหมดประหยัดพลังงาน"
+  ],
+  "Breadboard close-up showing a cylindrical electrolytic capacitor and a small yellow ceramic capacitor": [
+    "面包板特写，可见圆柱形电解电容和黄色小陶瓷电容",
+    "麵包板特寫，可見圓柱形電解電容與黃色小型陶瓷電容",
+    "円筒形の電解コンデンサと小さな黄色のセラミックコンデンサを載せたブレッドボードの拡大写真",
+    "원통형 전해 커패시터와 작은 노란색 세라믹 커패시터를 보여 주는 브레드보드 사진",
+    "ภาพระยะใกล้ของเบรดบอร์ด มีตัวเก็บประจุอิเล็กโทรไลต์ทรงกระบอกและตัวเก็บประจุเซรามิกสีเหลืองขนาดเล็ก"
+  ],
+  "The 100 µF electrolytic and 100 nF ceramic capacitors across the 5 V rail.": [
+    "并联在 5 V 电源两端的 100 µF 电解电容和 100 nF 陶瓷电容。",
+    "跨接於 5 V 電源的 100 µF 電解電容與 100 nF 陶瓷電容。",
+    "5 V 電源に並列接続した 100 µF の電解コンデンサと 100 nF のセラミックコンデンサ。",
+    "5 V 전원에 병렬로 연결한 100 µF 전해 커패시터와 100 nF 세라믹 커패시터.",
+    "ตัวเก็บประจุอิเล็กโทรไลต์ 100 µF และเซรามิก 100 nF ที่ต่อคร่อมรางไฟ 5 V"
+  ],
+  "Making feedback match what the lock did": [
+    "让提示音反映锁的实际动作",
+    "讓提示音反映鎖的實際動作",
+    "実際の動作結果に合った通知音",
+    "자물쇠의 실제 동작을 알리는 소리",
+    "ให้เสียงตอบรับตรงกับการทำงานของล็อก"
+  ],
+  "I replaced the two prototype LEDs with a piezo buzzer that could distinguish events like a successful unlock, a wrong passcode, and a lockout. We queued the confirmation tone until the servo finished moving. If the servo hit an obstruction, the firmware canceled the confirmation tone.": [
+    "我用压电蜂鸣器替代了原型上的两颗 LED，用不同声音表示解锁成功、密码错误或暂时锁定。确认音等舵机动作完成后再播放；如果遇到卡阻，固件会取消这段提示音。",
+    "我用壓電蜂鳴器取代原型上的兩顆 LED，以不同聲音表示解鎖成功、密碼錯誤或暫時鎖定。確認音會等伺服馬達完成動作才播放，遇到阻礙時韌體則會取消確認音。",
+    "試作時の LED 2 個を圧電ブザーに置き換え、解錠成功、暗証番号の誤り、一時ロックを音で区別しました。確認音はサーボの動作が終わってから鳴らし、引っ掛かった場合はファームウェアで取り消しました。",
+    "시제품의 LED 두 개를 압전 부저로 바꿔 잠금 해제 성공, 비밀번호 오류, 일시 잠금을 소리로 구분했습니다. 서보 동작이 끝난 뒤 확인음을 재생하고, 서보가 걸리면 펌웨어에서 확인음을 취소했습니다.",
+    "ผมเปลี่ยน LED สองดวงในต้นแบบเป็นบัซเซอร์เพียโซที่ใช้เสียงต่างกันเพื่อบอกว่าปลดล็อกสำเร็จ รหัสผิด หรือถูกล็อกชั่วคราว ระบบรอให้เซอร์โวเคลื่อนที่เสร็จก่อนเล่นเสียงยืนยัน หากเซอร์โวติดขัด เฟิร์มแวร์จะยกเลิกเสียงนั้น"
+  ],
+  "In the final bench test, the locker accepted all 12 keys, verified the six-digit passcode against a salted hash stored in EEPROM after a restart, and imposed a 30-second lockout after five wrong attempts.": [
+    "最终台架测试中，系统识别了全部 12 个按键，重启后能用 EEPROM 中带盐的哈希值校验六位密码，连续输错五次后锁定 30 秒。",
+    "最終台架測試中，系統辨識了全部 12 個按鍵，重啟後可用 EEPROM 中加鹽的雜湊值驗證六位密碼，連續輸錯五次後鎖定 30 秒。",
+    "最終試験では全 12 キーを認識し、再起動後も EEPROM に保存したソルト付きハッシュで 6 桁の暗証番号を照合できました。5 回連続で間違えると 30 秒間ロックしました。",
+    "최종 벤치 시험에서 12개 키를 모두 인식했습니다. 재시작 후 EEPROM에 저장된 솔트 해시로 6자리 비밀번호를 검증했고, 5번 연속 틀리면 30초간 입력을 잠갔습니다.",
+    "การทดสอบขั้นสุดท้ายยืนยันว่าล็อกเกอร์รับครบทั้ง 12 ปุ่ม ตรวจสอบรหัสหกหลักหลังรีสตาร์ตด้วยแฮชแบบใส่ซอลต์ที่เก็บใน EEPROM และล็อกชั่วคราว 30 วินาทีหลังกรอกรหัสผิดห้าครั้ง"
+  ],
+  "What I would test earlier": [
+    "我会提前测试什么",
+    "我會提早測試什麼",
+    "次回は早めに試したいこと",
+    "더 일찍 시험할 항목",
+    "สิ่งที่ผมจะทดสอบให้เร็วขึ้น"
+  ],
+  "The battery monitor exposed one more trade-off. A voltage divider could read the battery directly, but it drew current even while the locker slept. We ran out of time to test a switched divider. On the next build, I would measure standby current and check the shared rail after each new subsystem goes in, while it is still easy to isolate the cause of a change.": [
+    "电池监测带来了另一项取舍。分压器能直接读取电池电压，但储物柜休眠时也会耗电。我们没来得及测试可断开的分压器。下次我会在每接入一个子系统后测量待机电流并检查共用电源，趁变化的原因还容易定位。",
+    "電池監測帶來另一項取捨。分壓器能直接量測電池電壓，但置物櫃休眠時也會耗電。我們沒來得及測試可切斷的分壓器。下一版我會在每接上一個子系統後量測待機電流並檢查共用電源，趁變化的原因還容易追查。",
+    "電池残量の監視にもトレードオフがありました。分圧回路で電池電圧を直接測れますが、スリープ中も電流を消費します。切り離せる分圧回路は時間内に試せませんでした。次回は原因を切り分けやすいように、サブシステムを追加するたびに待機電流と共通の電源を確認します。",
+    "배터리 모니터에도 절충점이 있었습니다. 분압 회로는 배터리 전압을 직접 읽을 수 있지만, 사물함이 절전 상태일 때도 전류를 소모했습니다. 스위치로 차단하는 분압 회로를 시험할 시간은 부족했습니다. 다음에는 원인을 쉽게 찾을 수 있도록 하위 시스템을 추가할 때마다 대기 전류를 측정하고 공유 전원을 확인하겠습니다.",
+    "วงจรตรวจแบตเตอรี่มีข้อแลกเปลี่ยนอีกอย่าง ตัวแบ่งแรงดันวัดแบตเตอรี่ได้โดยตรง แต่ยังกินกระแสแม้ล็อกเกอร์อยู่ในโหมดพัก เรามีเวลาไม่พอทดสอบตัวแบ่งแรงดันที่ตัดออกได้ ครั้งหน้าผมจะวัดกระแสสแตนด์บายและตรวจรางไฟร่วมทุกครั้งหลังเพิ่มระบบย่อย เพื่อให้หาสาเหตุของการเปลี่ยนแปลงได้ง่าย"
+  ],
+  "Group 1": [
+    "第 1 组",
+    "第 1 組",
+    "グループ 1",
+    "그룹 1",
+    "กลุ่ม 1"
+  ],
+  "Group 2": [
+    "第 2 组",
+    "第 2 組",
+    "グループ 2",
+    "그룹 2",
+    "กลุ่ม 2"
+  ],
+  "Row (kΩ)": [
+    "行电阻 (kΩ)",
+    "列電阻 (kΩ)",
+    "行の抵抗 (kΩ)",
+    "행 저항 (kΩ)",
+    "ตัวต้านทานแถว (kΩ)"
+  ],
+  "Column (kΩ)": [
+    "列电阻 (kΩ)",
+    "欄電阻 (kΩ)",
+    "列の抵抗 (kΩ)",
+    "열 저항 (kΩ)",
+    "ตัวต้านทานคอลัมน์ (kΩ)"
+  ],
+  "Servo state diagram with locked, moving, revert, and unlocked states.": [
+    "舵机状态图，包含上锁、移动、回退和解锁状态。",
+    "伺服馬達狀態圖，包含上鎖、移動、復位與解鎖狀態。",
+    "施錠、移動中、復帰、解錠を示すサーボの状態図。",
+    "잠금, 이동, 복귀, 잠금 해제 상태를 보여 주는 서보 상태도.",
+    "แผนภาพสถานะเซอร์โว แสดงสถานะล็อก กำลังเคลื่อนที่ กลับตำแหน่งเดิม และปลดล็อก"
+  ],
+  "If the servo jams while moving, the controller sends it back to the position it started from.": [
+    "如果舵机在移动时卡住，控制器会让它回到起始位置。",
+    "如果伺服馬達在移動時卡住，控制器會讓它回到起始位置。",
+    "動作中にサーボが引っ掛かると、コントローラーはサーボを動作前の位置に戻します。",
+    "움직이는 서보가 걸리면 제어기가 서보를 움직이기 전 위치로 되돌립니다.",
+    "หากเซอร์โวติดขัดขณะเคลื่อนที่ ตัวควบคุมจะสั่งให้กลับไปยังตำแหน่งเดิม"
+  ],
+  "The Milestone 2 resistor values let the two inputs reuse the same six voltage levels, one set per group of keys.": [
+    "第二阶段选用的电阻让两路输入复用相同的六档电压，每路对应一组按键。",
+    "第二階段選用的電阻讓兩路輸入共用相同的六種電壓，每一路對應一組按鍵。",
+    "マイルストーン 2 で選んだ抵抗値により、2 本の入力で同じ 6 段階の電圧を使えます。各入力は 1 グループのキーを読み取ります。",
+    "마일스톤 2에서 정한 저항값으로 입력 두 개가 같은 여섯 전압을 재사용할 수 있었습니다. 각 입력은 키 한 그룹을 담당합니다.",
+    "ค่าตัวต้านทานจากไมล์สโตน 2 ทำให้อินพุตทั้งสองใช้แรงดันหกระดับชุดเดียวกันได้ โดยแต่ละอินพุตอ่านปุ่มหนึ่งกลุ่ม"
+  ],
+  "Locker state diagram showing transitions among locked, unlocked, password setup, lockout, and sleep.": [
+    "储物柜的状态图，显示上锁、解锁、密码设置、暂时锁定和休眠之间的转换。",
+    "置物櫃的狀態圖，顯示上鎖、解鎖、密碼設定、暫時鎖定與休眠之間的轉換。",
+    "施錠、解錠、暗証番号の設定、一時ロック、スリープ間の遷移を示す状態図。",
+    "잠금, 잠금 해제, 비밀번호 설정, 일시 잠금, 절전 간 전환을 보여 주는 상태도.",
+    "แผนภาพสถานะของล็อกเกอร์ แสดงการเปลี่ยนระหว่างล็อก ปลดล็อก ตั้งรหัส ล็อกชั่วคราว และพักเครื่อง"
+  ],
+  "The final state diagram shows how passcode entry, failed attempts, inactivity, and the wake button move the locker between states.": [
+    "最终状态图展示了密码输入、输错次数、闲置和唤醒按钮如何触发储物柜的状态转换。",
+    "最終狀態圖顯示密碼輸入、錯誤次數、閒置及喚醒按鈕如何觸發置物櫃的狀態轉換。",
+    "最終版の状態図は、暗証番号の入力、認証の失敗、一定時間操作がない場合、復帰ボタンによる状態遷移を示しています。",
+    "최종 상태도는 비밀번호 입력, 인증 실패, 유휴 시간, 깨우기 버튼에 따라 사물함의 상태가 바뀌는 방식을 보여 줍니다.",
+    "แผนภาพสถานะฉบับสุดท้ายแสดงว่าการกรอกรหัส การกรอกผิด การไม่ได้ใช้งาน และปุ่มปลุกทำให้ล็อกเกอร์เปลี่ยนสถานะอย่างไร"
   ],
   "Circuit demo": [
     "电路演示",
@@ -587,26 +769,33 @@
     "회로 작동 데모",
     "สาธิตการทำงานของวงจร"
   ],
-  "Watch on YouTube": [
-    "在 YouTube 上观看",
-    "在 YouTube 上觀看",
-    "YouTubeで見る",
-    "YouTube에서 보기",
-    "ดูบน YouTube"
+  "Tinkercad diagram of an Arduino Uno with a matrix keypad, a breadboard resistor network, and a servo.": [
+    "Tinkercad 电路图，展示连接矩阵键盘、面包板电阻网络和舵机的 Arduino Uno。",
+    "Tinkercad 電路圖，顯示連接矩陣按鍵板、麵包板電阻網路和伺服馬達的 Arduino Uno。",
+    "Arduino Uno、マトリクスキーパッド、ブレッドボード上の抵抗回路、サーボを示す Tinkercad の回路図。",
+    "Arduino Uno에 매트릭스 키패드, 브레드보드의 저항 회로, 서보를 연결한 Tinkercad 회로도.",
+    "แผนภาพ Tinkercad ของ Arduino Uno ที่ต่อกับแป้นกดเมทริกซ์ เครือข่ายตัวต้านทานบนเบรดบอร์ด และเซอร์โว"
   ],
-  "Power and feedback": [
-    "省电与声音提示",
-    "省電與聲音提示",
-    "省電力と操作音",
-    "절전과 소리 알림",
-    "การประหยัดพลังงานและเสียงตอบรับ"
+  "Tinkercad model of the Uno prototype. The resistor network connects the keypad to two analog inputs.": [
+    "Uno 原型的 Tinkercad 模型。电阻网络将键盘接到两路模拟输入。",
+    "Uno 原型的 Tinkercad 模型。電阻網路將按鍵板接到兩路類比輸入。",
+    "Uno 試作機の Tinkercad モデル。抵抗回路を介してキーパッドを 2 本のアナログ入力につないでいます。",
+    "Uno 시제품의 Tinkercad 모델. 저항 회로를 통해 키패드를 두 개의 아날로그 입력에 연결합니다.",
+    "โมเดล Tinkercad ของต้นแบบ Uno เครือข่ายตัวต้านทานเชื่อมแป้นกดกับอินพุตแอนะล็อกสองขา"
   ],
-  "The microcontroller enters power-down sleep mode while idle, and a buzzer provides audible feedback. Based on the idle-current calculation, I estimated 356 days of battery life.": [
-    "空闲时单片机会进入掉电睡眠模式，操作时则由蜂鸣器给出声音提示。按空闲电流估算，一节电池能用约 356 天。",
-    "閒置時，微控制器會進入深度休眠，操作時則由蜂鳴器發出提示音。依閒置電流推算，一顆電池約可用 356 天。",
-    "待機中はマイコンをパワーダウンモードにし、操作時にはブザーで知らせます。待機電流をもとに計算すると、電池寿命は約356日です。",
-    "대기 중에는 마이크로컨트롤러가 파워다운 모드에 들어가고, 조작할 때는 부저가 소리로 알려 줍니다. 대기 전류를 기준으로 계산한 배터리 수명은 약 356일입니다.",
-    "ตอนไม่ใช้งาน ไมโครคอนโทรลเลอร์เข้าโหมด Power-down ส่วนบัซเซอร์ส่งเสียงตอบรับเมื่อกดใช้งาน คำนวณจากกระแสขณะพักแล้ว ถ่านน่าจะอยู่ได้ประมาณ 356 วัน"
+  "Tinkercad diagram of an Arduino Uno connected to a breadboard with an N-channel MOSFET and a servo.": [
+    "Tinkercad 电路图，展示 Arduino Uno、面包板上的 N 沟道 MOSFET 和舵机的连接。",
+    "Tinkercad 電路圖，顯示 Arduino Uno、麵包板上的 N 通道 MOSFET 和伺服馬達的連線。",
+    "Arduino Uno、ブレッドボード上の N チャネル MOSFET、サーボの接続を示す Tinkercad の回路図。",
+    "Arduino Uno, 브레드보드 위의 N채널 MOSFET, 서보의 연결을 보여 주는 Tinkercad 회로도.",
+    "แผนภาพ Tinkercad แสดงการต่อ Arduino Uno กับ MOSFET ชนิด N-channel บนเบรดบอร์ดและเซอร์โว"
+  ],
+  "Tinkercad model of the low-side switch. The MOSFET opens the servo’s ground path between moves.": [
+    "低侧开关的 Tinkercad 模型。舵机不动作时，MOSFET 断开其接地回路。",
+    "低側開關的 Tinkercad 模型。伺服馬達不動作時，MOSFET 切斷其接地路徑。",
+    "ローサイドスイッチの Tinkercad モデル。サーボが動いていない間は、MOSFET がグラウンドへの経路を遮断します。",
+    "로우사이드 스위치의 Tinkercad 모델. 서보가 움직이지 않을 때 MOSFET이 접지 경로를 차단합니다.",
+    "โมเดล Tinkercad ของสวิตช์ฝั่งกราวด์ MOSFET จะตัดทางลงกราวด์ของเซอร์โวเมื่อเซอร์โวไม่ได้เคลื่อนที่"
   ],
   "hubIntro": [
     "我为{link}的自主机器人设计了一个 USB 集线器，让多台相机的布线更简单，供电也更集中。",
@@ -1083,13 +1272,6 @@
     "件",
     "건",
     "รายการ"
-  ],
-  "A hand-drawn snoozing owl perched on a tree branch": [
-    "一只在树枝上打盹的手绘猫头鹰",
-    "一隻在樹枝上打盹的手繪貓頭鷹",
-    "枝の上で居眠りするフクロウのイラスト",
-    "나뭇가지 위에서 조는 부엉이 그림",
-    "ภาพวาดนกฮูกหลับบนกิ่งไม้"
   ],
   "I’m a junior electrical engineering student at Virginia Tech. I got into electronics in high school by soldering new switches into my faulty Logitech mouse. These days, I enjoy working on power electronics, PCB design, and robotics.": [
     "我在弗吉尼亚理工大学读电气工程，今年大三。高中时，我给出故障的罗技鼠标换了微动开关，第一次拿起烙铁，也从此喜欢上了电子制作。现在，我最喜欢做的是电力电子、电路板和机器人项目。",

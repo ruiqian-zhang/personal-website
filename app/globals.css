@@ -100,7 +100,15 @@ article { max-width: 660px; }
 @keyframes typewriter-caret { 50% { opacity: 0; } }
 .about-subtitle { color: var(--muted); font-size: 17px; line-height: 1.5; }
 .about-page h2 { font-size: 24px; margin-bottom: var(--space-2); }
-.about-projects { margin-top: var(--space-6); }
+.about-projects, .about-experience { margin-top: var(--space-6); }
+.experience-list { display: grid; gap: var(--space-3); list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.experience-list > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: baseline; gap: 2px var(--space-3); }
+.experience-list h3 { margin: 0; }
+.experience-organization { font-size: 16px; }
+.experience-dates { color: var(--muted); font-size: 14px; }
+@media (max-width: 480px) {
+  .experience-list > li { grid-template-columns: minmax(0, 1fr); }
+}
 .photo-sticker-stage { height: 0; }
 .photo-sticker-layer { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 5; pointer-events: none; }
 .photo-sticker { position: absolute; width: clamp(64px, calc((100vw - 920px) / 2 - 32px), 190px); aspect-ratio: 16 / 10; display: block; padding: 0; border: 6px solid #fff; border-radius: 8px; background: var(--sticker-color); box-shadow: 0 3px 6px rgb(0 0 0 / 12%), 0 12px 24px rgb(0 0 0 / 14%); transform: rotate(var(--sticker-rotation)); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; }

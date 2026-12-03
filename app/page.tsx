@@ -16,6 +16,30 @@ const featuredProjects = [
   projectBySlug.mepad,
 ];
 
+const selectedExperience = [
+  {
+    title: "Undergraduate Researcher",
+    organization: "Center for Power Electronic Systems, Virginia Tech",
+    start: { date: "2026-09", label: "Sep 2026" },
+  },
+  {
+    title: "Co-Founder and Treasurer",
+    organization: "IEEE Power & Energy Society Student Chapter at Virginia Tech",
+    start: { date: "2026-09", label: "Sep 2026" },
+  },
+  {
+    title: "Electrical and Embedded Engineer",
+    organization: "RoboGrinder at Virginia Tech",
+    start: { date: "2024-09", label: "Sep 2024" },
+  },
+  {
+    title: "Electrical Hardware Engineer",
+    organization: "Competitive Robotics Organization at Virginia Tech",
+    start: { date: "2025-09", label: "Sep 2025" },
+    end: { date: "2026-05", label: "May 2026" },
+  },
+];
+
 export default function About() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   return (
@@ -52,6 +76,23 @@ export default function About() {
       <section className="about-projects" aria-labelledby="featured-projects-heading">
         <h2 id="featured-projects-heading">Featured Projects</h2>
         <ProjectList headingLevel={3} items={featuredProjects} />
+      </section>
+      <section className="about-experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul className="experience-list">
+          {selectedExperience.map(({ title, organization, start, end }) => (
+            <li key={organization}>
+              <p className="experience-dates">
+                <time dateTime={start.date}>{start.label}</time>{" – "}
+                {end ? <time dateTime={end.date}>{end.label}</time> : "Present"}
+              </p>
+              <div>
+                <h3>{title}</h3>
+                <p className="experience-organization">{organization}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
       {stickersEnabled && <AboutStickers />}
     </article>

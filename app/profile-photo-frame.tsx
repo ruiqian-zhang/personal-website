@@ -5,12 +5,20 @@ import { useLanguage } from "./language";
 
 const photoInterval = 4000;
 const swipeThreshold = 32;
+const touchSwipeStart = 4;
+const touchScrollStart = 8;
+const touchSwipeSlope = 0.55;
 type Direction = 1 | -1;
+type DragGesture = { pointerId: number; x: number; y: number; touch: boolean; swiping: boolean };
 type PhotoStack = {
   active: number;
   direction: Direction;
   outgoing: { index: number; offset: number } | null;
 };
+
+function limitDrag(x: number) {
+  return Math.max(-72, Math.min(72, x));
+}
 
 export function ProfilePhotoFrame({ children }: { children: ReactNode }) {
   const photos = Children.toArray(children);
@@ -19,7 +27,8 @@ export function ProfilePhotoFrame({ children }: { children: ReactNode }) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [playback, setPlayback] = useState<boolean>();
   const [dragOffset, setDragOffset] = useState<number | null>(null);
-  const gesture = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const gesture = useRef<DragGesture | null>(null);
   const dragging = dragOffset !== null;
   const playing = playback ?? !reducedMotion;
   const { active, direction, outgoing } = stack;
@@ -46,6 +55,43 @@ export function ProfilePhotoFrame({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [active, count, dragging, playing]);
 
+  useEffect(() => {
+    const element = frame.current;
+    if (!element || count < 2) return;
+
+    function trackTouch(event: TouchEvent) {
+      const start = gesture.current;
+      if (!start?.touch) return;
+      if (event.touches.length !== 1) {
+        gesture.current = null;
+        setDragOffset(null);
+        return;
+      }
+
+      const x = event.touches[0].clientX - start.x;
+      const y = Math.abs(event.touches[0].clientY - start.y);
+      const horizontal = Math.abs(x);
+      if (!start.swiping) {
+        if (event.cancelable && horizontal >= touchSwipeStart && horizontal >= y * touchSwipeSlope) {
+          start.swiping = true;
+        } else {
+          if (!event.cancelable || y >= touchScrollStart) {
+            gesture.current = null;
+            setDragOffset(null);
+          }
+          return;
+        }
+      }
+
+      // Lock the swipe before the browser can interpret a downward arc as a scroll.
+      if (event.cancelable) event.preventDefault();
+      setDragOffset(limitDrag(x));
+    }
+
+    element.addEventListener("touchmove", trackTouch, { passive: false });
+    return () => element.removeEventListener("touchmove", trackTouch);
+  }, [count]);
+
   function movePhoto(direction: Direction) {
     setStack(current => ({
       active: (current.active + direction + count) % count,
@@ -58,17 +104,20 @@ export function ProfilePhotoFrame({ children }: { children: ReactNode }) {
     if (count < 2 || !event.isPrimary || event.button !== 0 || gesture.current) return;
     if (event.target instanceof Element && event.target.closest("button")) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    gesture.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    gesture.current = {
+      pointerId: event.pointerId, x: event.clientX, y: event.clientY,
+      touch: event.pointerType === "touch", swiping: false,
+    };
     if (outgoing) setStack(current => ({ ...current, outgoing: null }));
     setDragOffset(0);
   }
 
   function trackDrag(event: PointerEvent<HTMLDivElement>) {
     const start = gesture.current;
-    if (!start || start.pointerId !== event.pointerId) return;
+    if (!start || start.touch || start.pointerId !== event.pointerId) return;
     const x = event.clientX - start.x;
     const y = event.clientY - start.y;
-    setDragOffset(Math.abs(x) > Math.abs(y) ? Math.max(-72, Math.min(72, x)) : 0);
+    setDragOffset(Math.abs(x) > Math.abs(y) ? limitDrag(x) : 0);
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>) {
@@ -80,7 +129,8 @@ export function ProfilePhotoFrame({ children }: { children: ReactNode }) {
     if (event.type !== "pointerup") return;
     const x = event.clientX - start.x;
     const y = event.clientY - start.y;
-    if (Math.abs(x) >= swipeThreshold && Math.abs(x) > Math.abs(y)) {
+    const swiping = start.touch ? start.swiping : Math.abs(x) > Math.abs(y);
+    if (swiping && Math.abs(x) >= swipeThreshold) {
       movePhoto(x < 0 ? 1 : -1);
     }
   }
@@ -88,6 +138,7 @@ export function ProfilePhotoFrame({ children }: { children: ReactNode }) {
   return (
     <div
       className="about-photo-frame"
+      ref={frame}
       data-stacked={count > 1}
       data-dragging={dragging}
       data-shuffling={outgoing !== null}

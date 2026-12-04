@@ -3,6 +3,10 @@ import portraitSmall from "./generated-images/rhema-480.webp";
 import portraitMedium from "./generated-images/rhema-960.webp";
 import portraitLarge from "./generated-images/rhema-1440.webp";
 import portraitAvif from "./generated-images/portrait-avif.json";
+import foundersPhoto from "./image-sources/about/founders-inc.webp";
+import robotPhoto from "./image-sources/about/tesla-robot.webp";
+import waferPhoto from "./image-sources/about/silicon-wafer.webp";
+import columnsPhoto from "./image-sources/about/stone-columns.webp";
 import { projectBySlug } from "./project-data";
 import { ProjectList } from "./project-list";
 import { TypewriterGreeting } from "./typewriter-greeting";
@@ -10,6 +14,12 @@ import { AboutStickers } from "./about-stickers";
 import { ProfilePhotoFrame } from "./profile-photo-frame";
 
 const stickersEnabled = false;
+const aboutPhotos = [
+  { image: foundersPhoto, alt: "Rhema Zhang at Founders, Inc." },
+  { image: robotPhoto, alt: "Rhema Zhang beside a Tesla humanoid robot" },
+  { image: waferPhoto, alt: "Rhema Zhang beside a silicon wafer" },
+  { image: columnsPhoto, alt: "Rhema Zhang between stone columns" },
+];
 const featuredProjects = [
   projectBySlug.toby,
   projectBySlug.locker,
@@ -68,20 +78,24 @@ export default function About() {
         <ProfilePhotoFrame>
           <picture>
             <source type="image/avif" srcSet={`${basePath}${portraitAvif.small.src} ${portraitAvif.small.width}w, ${basePath}${portraitAvif.medium.src} ${portraitAvif.medium.width}w, ${basePath}${portraitAvif.large.src} ${portraitAvif.large.width}w`} sizes="(max-width: 480px) 435px, (max-width: 666px) 320px, (max-width: 960px) 48vw, 461px" />
-          <LocalImage
-            className="about-photo"
-            draggable={false}
-            src={portraitMedium.src}
-            srcSet={`${portraitSmall.src} ${portraitSmall.width}w, ${portraitMedium.src} ${portraitMedium.width}w, ${portraitLarge.src} ${portraitLarge.width}w`}
-            sizes="(max-width: 480px) 435px, (max-width: 666px) 320px, (max-width: 960px) 48vw, 461px"
-            alt="Rhema Zhang Portrait"
-            width={288}
-            height={288}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
+            <LocalImage
+              className="about-photo about-photo-portrait"
+              draggable={false}
+              src={portraitMedium.src}
+              srcSet={`${portraitSmall.src} ${portraitSmall.width}w, ${portraitMedium.src} ${portraitMedium.width}w, ${portraitLarge.src} ${portraitLarge.width}w`}
+              sizes="(max-width: 480px) 435px, (max-width: 666px) 320px, (max-width: 960px) 48vw, 461px"
+              alt="Rhema Zhang Portrait"
+              width={288}
+              height={288}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </picture>
+          {aboutPhotos.map(({ image, alt }) => (
+            <LocalImage key={image.src} className="about-photo" alt={alt} src={image.src}
+              width={image.width} height={image.height} draggable={false} fetchPriority="low" decoding="async" />
+          ))}
         </ProfilePhotoFrame>
       </header>
       <section className="prose" aria-labelledby="about-heading">

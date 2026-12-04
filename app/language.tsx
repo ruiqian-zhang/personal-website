@@ -82,7 +82,6 @@ export function LanguageSelect() {
         <select aria-label={label} value={locale} onChange={event => choose(event.currentTarget.value as Locale, event.currentTarget)}>
           {languageOrder.map(code => <option key={code} value={code} lang={code}>{languages[code]}</option>)}
         </select>
-        {chevron}
       </label>
       <div className="language-menu" ref={menu} data-below={openBelow}
         onBlur={event => {

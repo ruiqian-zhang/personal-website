@@ -118,6 +118,9 @@
     "© 2027 Ruiqian Zhang",
     "© 2570 Ruiqian Zhang"
   ],
+  "Photo stack": ["照片组", "照片組", "写真スタック", "사진 모음", "ชุดรูปภาพ"],
+  "Pause photos": ["暂停照片轮播", "暫停照片輪播", "写真の再生を一時停止", "사진 슬라이드쇼 일시 정지", "หยุดการเล่นรูปภาพชั่วคราว"],
+  "Play photos": ["播放照片轮播", "播放照片輪播", "写真を再生", "사진 슬라이드쇼 재생", "เล่นรูปภาพ"],
   "Language": [
     "语言",
     "語言",
@@ -1049,6 +1052,10 @@
     "수정한 마이크로컨트롤러 배치와 배선",
     "ตำแหน่งไมโครคอนโทรลเลอร์และลายวงจรหลังปรับแก้"
   ],
+  "Rhema Zhang at Founders, Inc.": ["张睿谦在 Founders, Inc.", "張睿謙在 Founders, Inc.", "Founders, Inc. にて、Rhema Zhang", "Founders, Inc.에 있는 Rhema Zhang", "Rhema Zhang ที่ Founders, Inc."],
+  "Rhema Zhang beside a Tesla humanoid robot": ["张睿谦站在特斯拉人形机器人旁", "張睿謙站在特斯拉人形機器人旁", "テスラの人型ロボットの隣に立つ Rhema Zhang", "테슬라 휴머노이드 로봇 옆에 선 Rhema Zhang", "Rhema Zhang ยืนข้างหุ่นยนต์ฮิวแมนนอยด์ของ Tesla"],
+  "Rhema Zhang beside a silicon wafer": ["张睿谦在硅晶圆旁", "張睿謙在矽晶圓旁", "シリコンウェハーの隣にいる Rhema Zhang", "실리콘 웨이퍼 옆에 있는 Rhema Zhang", "Rhema Zhang อยู่ข้างแผ่นเวเฟอร์ซิลิคอน"],
+  "Rhema Zhang between stone columns": ["张睿谦站在石柱之间", "張睿謙站在石柱之間", "石柱の間に立つ Rhema Zhang", "돌기둥 사이에 선 Rhema Zhang", "Rhema Zhang ยืนอยู่ระหว่างเสาหิน"],
   "Rhema Zhang Portrait": [
     "张睿谦的照片",
     "張睿謙的照片",

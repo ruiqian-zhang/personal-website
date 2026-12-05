@@ -17,11 +17,6 @@ export default function MePad() {
     <ProjectArticle
       project={project}
       intro={<p><Text>{"My take on a programmable USB macro keypad. I’m exploring the entire product development process, from identifying user needs to hardware design and software implementation."}</Text></p>}
-      cover={{
-        image: projectImages.layout,
-        alt: "MePad layout drawing with a three-by-three key grid and two rotary knobs",
-        caption: "First layout for the keys and rotary knobs",
-      }}
       engineering={{
         challenges: ["The switch matrix reduced the number of controller pins needed for the keys. I added diodes to prevent ghosting and revised the microcontroller placement to improve the routing."],
         tools: "Keyboard Layout Editor, kbfirmware.com, EasyEDA, Autodesk Fusion 360",
@@ -48,6 +43,11 @@ export default function MePad() {
             <p><Text>{"I started the project on a whim, researching and taking inspiration from online resources such as Bilibili."}</Text></p>
             <p><LinkedText id="keyLayout">I set the initial layout using <a href="http://keyboard-layout-editor.com" target="_blank" rel="noopener noreferrer">keyboard-layout-editor.com</a>. The plan is nine regular switch keys and two rotary knobs: one for audio controls and one for scrolling through webpages or Premiere Pro timelines.</LinkedText></p>
           </div>
+          <ProjectFigure
+            image={projectImages.layout}
+            alt="MePad layout drawing with a three-by-three key grid and two rotary knobs"
+            caption="First layout for the keys and rotary knobs"
+          />
         </section>
         <section className="dev-entry" aria-labelledby="mepad-day-2">
           <h3 id="mepad-day-2"><Text>{"Entry 2: PCB schematics & firmware"}</Text></h3>

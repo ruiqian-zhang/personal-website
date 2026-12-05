@@ -47,7 +47,7 @@ export default function AnalogEcg() {
     <ProjectArticle
       project={project}
       intro={<>
-        <p><Text>{"Vicky Ji and I designed, simulated, built, and bench-tested a fully analog ECG prototype for Virginia Tech’s ECE 3074 AC Circuit Design Laboratory. Seven LF356N op-amps and passive components on a ±5 V breadboard amplified millivolt-level cardiac signals and suppressed common-mode noise and 60 Hz interference."}</Text></p>
+        <p><Text>{"A heartbeat produces a signal on the order of millivolts. In Virginia Tech’s ECE 3074 AC Circuit Design Laboratory, Vicky Ji and I used seven LF356N op-amps on a ±5 V breadboard to build an analog ECG prototype. I wanted to see how much common-mode noise and 60 Hz interference we could remove while keeping the heartbeat waveform recognizable."}</Text></p>
         <dl className={styles.metrics}>
           {metrics.map(([label, value]) => (
             <div key={label}>
@@ -81,7 +81,7 @@ export default function AnalogEcg() {
       </section>
 
       <section className="project-section prose" aria-labelledby="ecg-lab-9">
-        <h2 id="ecg-lab-9"><Text>Instrumentation amplifier and band-pass filter (Lab 9)</Text></h2>
+        <h2 id="ecg-lab-9"><Text>Part 1</Text></h2>
         <p><Text>{"We started with a three-op-amp instrumentation amplifier for high input impedance and differential gain. We calculated resistor values, simulated the circuit in LTspice, and trimmed the breadboard amplifier to minimize common-mode gain."}</Text></p>
         <p><Text>{"The active band-pass stage added a measured 40.35 dB of passband gain. We characterized it on its own before connecting it to the amplifier."}</Text></p>
         <ProjectFigure image={lab9Schematic} alt="LTspice schematic showing a three-op-amp instrumentation amplifier feeding an active band-pass filter" caption="Figure 1.1: Instrumentation amplifier and band-pass schematic" />
@@ -89,14 +89,14 @@ export default function AnalogEcg() {
       </section>
 
       <section className="project-section prose" aria-labelledby="ecg-lab-10">
-        <h2 id="ecg-lab-10"><Text>Butterworth low-pass filter (Lab 10)</Text></h2>
+        <h2 id="ecg-lab-10"><Text>Part 2</Text></h2>
         <p><Text>{"We added a second-order unity-gain Butterworth stage with a 40 Hz design cutoff. The standalone filter measured 41.22 Hz at −3 dB. We then cascaded it with the instrumentation amplifier and band-pass filter to check the response before adding the notch."}</Text></p>
         <ProjectFigure image={frontEndSchematic} alt="LTspice schematic connecting the instrumentation amplifier, active band-pass filter, and Butterworth low-pass filter" caption="Figure 2.1: LTspice schematic through the low-pass stage" />
         <ProjectFigure image={lowPassResponse} alt="Measured Butterworth low-pass magnitude rolling off near 40 Hz, with its phase response below" caption="Figure 2.2: Measured Butterworth response" />
       </section>
 
       <section className="project-section prose" aria-labelledby="ecg-lab-11a">
-        <h2 id="ecg-lab-11a"><Text>Twin-T notch and system characterization (Lab 11a)</Text></h2>
+        <h2 id="ecg-lab-11a"><Text>Part 3</Text></h2>
         <p><Text>{"We measured and matched resistors and capacitors for the active Twin-T notch. It centered at 60.876 Hz and attenuated 60 Hz by 25.46 dB on its own. Once cascaded with the other stages, the full chain attenuated 60 Hz by 32.7 dB relative to its passband and had a 30.47 Hz upper cutoff."}</Text></p>
         <p><Text>{"We used a Digilent Analog Discovery 2 and WaveForms for bench characterization. For common-mode gain, we drove both inputs with the same signal. For differential gain, we drove one input through a 1000:1 divider and grounded the other. We corrected the differential gain for the input divider before estimating the system CMRR of 118.5 dB at 10 Hz."}</Text></p>
         <ProjectFigure image={notchSchematic} alt="LTspice schematic of the active Twin-T notch filter with two LF356N op-amps" caption="Figure 3.1: Twin-T notch schematic" />
@@ -105,7 +105,7 @@ export default function AnalogEcg() {
       </section>
 
       <section className="project-section prose" aria-labelledby="ecg-lab-11b">
-        <h2 id="ecg-lab-11b"><Text>Human ECG validation (Lab 11b)</Text></h2>
+        <h2 id="ecg-lab-11b"><Text>Part 4</Text></h2>
         <p><Text>{"With the full chain on the breadboard, we captured human ECG waveforms. We compared the instrumentation amplifier and final outputs in the time domain, then probed both sides of the notch to isolate its effect. The spectrum showed a smaller 60 Hz peak after the notch."}</Text></p>
         <ProjectFigure image={electrodeInputSchematic} alt="Electrode jack interface feeding the instrumentation amplifier through three 180 kΩ resistors" caption="Figure 4.1: Electrode input schematic" />
         <ProjectFigure image={benchValidation} alt="ECG bench test with an electrode, breadboard, and WaveForms workstation" caption="Figure 4.2: ECG bench setup" />

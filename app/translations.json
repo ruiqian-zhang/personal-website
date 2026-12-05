@@ -1,10 +1,535 @@
 {
+  "A heartbeat produces a signal on the order of millivolts. In Virginia Tech’s ECE 3074 AC Circuit Design Laboratory, Vicky Ji and I used seven LF356N op-amps on a ±5 V breadboard to build an analog ECG prototype. I wanted to see how much common-mode noise and 60 Hz interference we could remove while keeping the heartbeat waveform recognizable.": [
+    "怎样从毫伏级的电压里看见心跳？我和 Vicky Ji 在弗吉尼亚理工大学的 ECE 3074 交流电路设计实验课上，把七个 LF356N 运放和无源元件接上 ±5 V 电源，做了一台全模拟心电图（ECG）原型。从 LTspice 到面包板，我们一路追踪的就是心电信号、共模噪声和 60 Hz 工频干扰。",
+    "在麵包板上看到第一段可辨識的心跳波形時，前面幾級電路的分工才真正連了起來。這是我和 Vicky Ji 在維吉尼亞理工大學 ECE 3074 交流電路設計實驗課做的全類比心電圖（ECG）原型。我們用七個 LF356N 運算放大器和 ±5 V 電源，將毫伏級訊號放大，同時壓低共模雜訊和 60 Hz 干擾。",
+    "心電信号は mV オーダーだ。バージニア工科大学の ECE 3074 交流回路設計実験では、Vicky Ji と一緒に、この信号を取り出すアナログ心電計を試作した。±5 V で動く LF356N を7個使い、同相雑音と 60 Hz の電源ノイズを抑えながら、心拍の波形を観測できるところまで持っていった。",
+    "버지니아 공대 ECE 3074 교류 회로 설계 실험에서 Vicky Ji와 함께 심전계를 만들었다. 과제는 mV급 심전도 신호를 키우면서 공통 모드 잡음과 60 Hz 간섭을 줄이는 것이었다. LF356N 연산증폭기 7개를 사용한 ±5 V 아날로그 회로를 설계하고, 시뮬레이션 결과를 실제 브레드보드에서 확인했다.",
+    "โจทย์ของผมกับ Vicky Ji ในวิชาปฏิบัติการออกแบบวงจรไฟฟ้ากระแสสลับ ECE 3074 ที่ Virginia Tech คือจะทำอย่างไรให้สัญญาณหัวใจระดับมิลลิโวลต์มองเห็นได้ชัด เราจำลองวงจรก่อนลงเบรดบอร์ด ใช้ LF356N เจ็ดตัวกับไฟเลี้ยง ±5 V แล้ววัดว่าต้นแบบ ECG แบบแอนะล็อกลดสัญญาณรบกวนโหมดร่วมและสัญญาณแทรก 60 Hz ได้เพียงใด"
+  ],
+  "We started with a three-op-amp instrumentation amplifier for high input impedance and differential gain. We calculated resistor values, simulated the circuit in LTspice, and trimmed the breadboard amplifier to minimize common-mode gain.": [
+    "第一级要解决的是如何放大两电极之间的微小电压差。我们用三个运放构成高输入阻抗的仪表放大器。电阻值先按计算选取，再用 LTspice 验证，最后在面包板上微调电阻比，压低共模增益。",
+    "前端用三個運算放大器組成儀表放大器。高輸入阻抗降低了對電極訊號的負載，差動增益則把兩端的電壓差拉大。LTspice 幫我們確認電阻的初始值，真正接上麵包板後還得微調，才能把共模增益降下來。",
+    "最初に気を付けたのは、電極から信号を受ける段で入力インピーダンスを確保することだった。オペアンプ3個の計装アンプで差動利得を確保し、抵抗値は計算と LTspice で確認した。実機では抵抗比を追い込み、同相利得を最小にした。",
+    "먼저 두 입력에 같은 신호가 들어올 때 출력에 얼마나 남는지 살폈다. 입력 임피던스가 높은 3연산증폭기 계측 증폭기로 차동 이득을 확보했다. 저항값은 계산과 LTspice로 확인하고, 브레드보드에서 저항비를 조정해 공통 모드 이득을 줄였다.",
+    "ภาคแรกต้องรับสัญญาณจากขั้วไฟฟ้าโดยไม่ดึงสัญญาณลงมาก เราใช้วงจรขยายเครื่องมือวัดที่มีออปแอมป์สามตัวเพื่อให้อิมพีแดนซ์ขาเข้าสูง คำนวณค่าตัวต้านทานและตรวจใน LTspice จากนั้นปรับอัตราส่วนบนวงจรจริงเพื่อลดอัตราขยายโหมดร่วม"
+  ],
+  "The active band-pass stage added a measured 40.35 dB of passband gain. We characterized it on its own before connecting it to the amplifier.": [
+    "有源带通级的实测通带增益为 40.35 dB。我们先单独测试，再接入仪表放大器。",
+    "有源帶通級的實測通帶增益為 40.35 dB。我們先單獨測試，再接入儀表放大器。",
+    "能動帯域通過段の通過帯域利得は実測で 40.35 dB だった。単体で評価してから計装アンプに接続した。",
+    "능동 대역통과단의 통과대역 이득은 40.35 dB였다. 단독 측정 후 계측 증폭기에 연결했다.",
+    "เราวัดวงจรกรองผ่านแถบแบบแอกทีฟแยกก่อนต่อเข้ากับวงจรขยายเครื่องมือวัด โดยได้อัตราขยายในแถบผ่าน 40.35 dB"
+  ],
+  "We added a second-order unity-gain Butterworth stage with a 40 Hz design cutoff. The standalone filter measured 41.22 Hz at −3 dB. We then cascaded it with the instrumentation amplifier and band-pass filter to check the response before adding the notch.": [
+    "低通级设计为单位增益，目标是在 40 Hz 开始滚降。二阶巴特沃斯电路单独测得的 −3 dB 点是 41.22 Hz。接到仪表放大器和带通级后，我们又扫了一遍频率，为下一步加陷波器留下一条对照曲线。",
+    "設計值是 40 Hz，實際單級量到的 −3 dB 點是 41.22 Hz。我們先確認這個二階、單位增益的巴特沃斯低通，再串上儀表放大器和帶通級。這條響應曲線成了加裝陷波器前的比較基準。",
+    "2次バターワース低域通過段は利得1、設計値40 Hzとした。単体を測ると −3 dB 点は 41.22 Hz。ここで計装アンプと帯域通過段に接続して掃引し、次のノッチ段を加える前の応答を記録した。",
+    "저역통과단부터 따로 측정했다. 2차 버터워스 회로의 목표는 이득 1과 차단 주파수 40 Hz였고, 실측 −3 dB 지점은 41.22 Hz였다. 계측 증폭기와 대역통과단에 연결한 뒤 다시 측정해 노치 추가 전 응답을 확보했다.",
+    "ก่อนเพิ่มวงจรนอตช์ เราเก็บกราฟอ้างอิงของระบบไว้ก่อน ตัวกรองบัตเตอร์เวิร์ทผ่านต่ำอันดับสองมีอัตราขยายหนึ่งและตั้งเป้าความถี่ตัดที่ 40 Hz เมื่อวัดแยกได้จุด −3 dB ที่ 41.22 Hz แล้วจึงต่อเข้ากับภาคขยายและภาคผ่านแถบ"
+  ],
+  "We measured and matched resistors and capacitors for the active Twin-T notch. It centered at 60.876 Hz and attenuated 60 Hz by 25.46 dB on its own. Once cascaded with the other stages, the full chain attenuated 60 Hz by 32.7 dB relative to its passband and had a 30.47 Hz upper cutoff.": [
+    "双 T 陷波器最考验的是元件配对。我们逐个测量电阻和电容，把陷波中心调到 60.876 Hz。在 60 Hz，单独的陷波级衰减 25.46 dB；整条链路相对通带衰减 32.7 dB，上截止频率为 30.47 Hz。",
+    "我把單級和整機的數字分開看。配對電阻與電容後，雙 T 陷波器的中心落在 60.876 Hz，單級對 60 Hz 的衰減為 25.46 dB。接回整條鏈路後，60 Hz 相對通帶低了 32.7 dB，整機的上截止頻率為 30.47 Hz。",
+    "60 Hz の落ち込みを見るときは、ノッチ単体と全段の測定を分けた。抵抗とコンデンサを実測して組み合わせた結果、中心は 60.876 Hz、単体の 60 Hz 減衰量は 25.46 dB。全段では通過帯域から 32.7 dB 下がり、上側遮断周波数は 30.47 Hz だった。",
+    "트윈 T 노치에 쓸 저항과 커패시터는 실측값을 기준으로 골랐다. 단독 회로의 중심 주파수는 60.876 Hz, 60 Hz 감쇠량은 25.46 dB였다. 전체 회로 그래프에서는 같은 주파수가 통과대역보다 32.7 dB 낮았고, 상한 차단 주파수는 30.47 Hz였다.",
+    "การจับคู่ตัวต้านทานกับตัวเก็บประจุมีผลโดยตรงต่อร่องของกราฟนอตช์ทวินที เราวัดวงจรเดี่ยวได้ความถี่กลาง 60.876 Hz และการลดทอนที่ 60 Hz เท่ากับ 25.46 dB เมื่อต่อครบทุกภาค จุด 60 Hz ต่ำกว่าแถบผ่าน 32.7 dB และความถี่ตัดด้านบนอยู่ที่ 30.47 Hz"
+  ],
+  "We used a Digilent Analog Discovery 2 and WaveForms for bench characterization. For common-mode gain, we drove both inputs with the same signal. For differential gain, we drove one input through a 1000:1 divider and grounded the other. We corrected the differential gain for the input divider before estimating the system CMRR of 118.5 dB at 10 Hz.": [
+    "我们用 Digilent Analog Discovery 2 和 WaveForms 测试电路。测共模增益时两输入接同一信号；测差模增益时一端通过 1000:1 分压器输入，另一端接地。校正分压比后，估算出系统在 10 Hz 的共模抑制比为 118.5 dB。",
+    "我們用 Digilent Analog Discovery 2 和 WaveForms 測試電路。測共模增益時兩輸入接同一訊號；測差模增益時一端通過 1000:1 分壓器輸入，另一端接地。校正分壓比后，估算出系統在 10 Hz 的共模抑制比為 118.5 dB。",
+    "Digilent Analog Discovery 2 と WaveForms を使い、同相利得は両入力に同じ信号を加えて測定した。差動利得は片側を接地し、もう一方に 1000:1 の分圧器を介して入力した。分圧比を補正した結果、10 Hz でのシステムの推定 CMRR は 118.5 dB だった。",
+    "Digilent Analog Discovery 2와 WaveForms로 측정했다. 공통 모드 이득은 두 입력에 같은 신호를 인가해 측정했다. 차동 이득은 한 입력을 접지하고 다른 입력에 1000:1 분압기를 연결해 측정했다. 분압비를 보정한 결과 10 Hz 시스템 CMRR 추정치는 118.5 dB였다.",
+    "เราทดสอบด้วย Digilent Analog Discovery 2 และ WaveForms โดยป้อนสัญญาณเดียวกันเข้าทั้งสองขาเพื่อวัดอัตราขยายโหมดร่วม ส่วนการวัดอัตราขยายผลต่างใช้ตัวแบ่งแรงดัน 1000:1 ที่ขาหนึ่งและต่อลงกราวด์อีกขา เมื่อชดเชยอัตราส่วนแบ่งแรงดันแล้ว CMRR ของระบบที่ 10 Hz มีค่าประมาณ 118.5 dB"
+  ],
+  "With the full chain on the breadboard, we captured human ECG waveforms. We compared the instrumentation amplifier and final outputs in the time domain, then probed both sides of the notch to isolate its effect. The spectrum showed a smaller 60 Hz peak after the notch.": [
+    "波形像心电图，还不足以说明陷波器起了作用。我们先对比仪表放大器与最终输出的时域波形，再单独测陷波器前后。滤波后的 60 Hz 峰值变低，心搏波形仍然清楚。",
+    "最後我們接上電極，先看儀表放大器的輸出，再和整機輸出對照。真正讓我確認陷波級有效的是前後兩張頻譜的差別：60 Hz 的尖峰變小，心跳波形仍看得出來。",
+    "最後は人体の心電波形を測った。まず計装アンプと最終出力を時間波形で見比べ、次にノッチの前後だけを測った。そのスペクトルを重ねると、心拍の波形を残したまま 60 Hz のピークが下がったことが分かった。",
+    "심전도 파형이 보인 다음에는 노치단이 실제로 어떤 역할을 했는지 확인했다. 계측 증폭기와 전체 회로의 시간 파형을 비교하고, 노치 앞뒤만 따로 측정했다. 필터 뒤 스펙트럼에서 60 Hz 피크가 작아졌고 심박 파형은 여전히 읽을 수 있었다.",
+    "ตอนเห็นรูปคลื่นหัวใจบนหน้าจอ เราเปรียบเทียบเอาต์พุตของวงจรขยายกับเอาต์พุตสุดท้ายก่อน จากนั้นย้ายโพรบไปวัดสองด้านของนอตช์โดยตรง สเปกตรัมหลังนอตช์มียอด 60 Hz ต่ำลง ขณะที่ยังเห็นรูปคลื่นหัวใจได้ชัด"
+  ],
+  "Differential gain came within 6% of target. Individual filter cutoff and center frequencies were within about 3% of their targets.": [
+    "差模增益与目标的偏差小于 6%，各滤波级的截止频率和中心频率与目标相差约 3% 以内。",
+    "差模增益與目標的偏差小于 6%，各濾波級的截止頻率和中心頻率與目標相差約 3% 以內。",
+    "差動利得の目標との差は 6% 以内で、各フィルタの遮断周波数と中心周波数の差は約 3% 以内だった。",
+    "차동 이득은 목표 대비 6% 이내였고 각 필터의 차단 및 중심 주파수 오차는 약 3% 이내였다.",
+    "อัตราขยายผลต่างคลาดจากเป้าหมายไม่เกิน 6% ส่วนความถี่ตัดและความถี่กลางของแต่ละภาคคลาดเคลื่อนประมาณ 3% หรือน้อยกว่า"
+  ],
+  "I learned how much common-mode rejection depends on resistor ratios. Our calculation showed that a 1% resistor mismatch could produce a measurable output even with identical inputs. On the breadboard, we trimmed the resistor ratio to minimize that common-mode gain.": [
+    "这次让我记住的是，电阻比的误差会直接出现在输出里。计算表明，即便两输入完全相同，1% 的电阻失配也足以产生可测输出。下次搭仪表放大器，我会先检查匹配，再看增益。",
+    "以前看儀表放大器，我最先注意的是差動增益。這次算過才知道，兩端輸入相同時，電阻只要失配 1%，輸出就可能量得到。能在麵包板上微調電阻比，讓共模增益降下來，是比多量一次總增益更有用的經驗。",
+    "印象に残ったのは抵抗比の調整だ。計算上は抵抗が 1% ずれるだけで、両入力が同じでも出力が現れる。計装アンプを組んだら、差動利得と合わせて同相入力時の出力も確認したい。",
+    "가장 기억에 남은 것은 1%의 저항 불일치였다. 계산해 보니 두 입력이 같아도 그 정도 오차면 출력이 측정될 수 있었다. 저항비를 조정하며 공통 모드 이득을 확인한 뒤에는 부품 매칭도 회로 설계의 일부로 보게 됐다.",
+    "สิ่งที่จำได้ชัดที่สุดคือผลของตัวต้านทานที่คลาดกัน 1% การคำนวณแสดงว่าแม้สองอินพุตเหมือนกันก็ยังมีเอาต์พุตที่วัดได้ การปรับอัตราส่วนบนเบรดบอร์ดทำให้ผมเห็นว่าการจับคู่ชิ้นส่วนสำคัญกับการกำจัดสัญญาณโหมดร่วมแค่ไหน"
+  ],
+  "I learned to read cutoff frequency relative to the measured passband. On our full-chain plot, the upper cutoff was 3 dB below the passband peak while the plotted gain was still positive. Comparing the ECG traces and spectra on either side of the notch showed that the 60 Hz peak dropped while the heartbeat waveform remained recognizable.": [
+    "读频响图时，我现在会先标出通带峰值。上截止点是从峰值下降 3 dB 的位置，哪怕纵轴上的增益仍为正。验证陷波效果时也一样，先选对比较基准，才看得出 60 Hz 峰值降低了多少。",
+    "整機的截止點讓我重新學會讀頻響圖。先找通帶峰值，再往下量 3 dB，即使那一點的增益仍是正值。時域波形和頻譜各回答一個問題：心跳還看得清楚嗎？60 Hz 的尖峰下去了多少？",
+    "遮断点はグラフの 0 dB を目印にせず、通過帯域のピークから 3 dB 下がったところを読む。全段の利得はその点でも正だった。心電波形が保たれているかは時間波形で、60 Hz が下がったかはスペクトルで確認した。",
+    "주파수 응답을 읽을 때는 통과대역의 최대 이득부터 찾게 됐다. 상한 차단점은 그 값에서 3 dB 내려간 위치여서 그래프상 이득은 여전히 양수였다. 시간 파형은 심박을 알아볼 수 있는지, 스펙트럼은 60 Hz가 줄었는지 확인하는 데 썼다.",
+    "เวลาอ่านกราฟ ผมเริ่มจากยอดในแถบผ่านแล้วหาจุดที่ต่ำลง 3 dB แม้ค่าบนแกนตั้งตรงนั้นจะยังเป็นบวก ส่วนตอนทดสอบนอตช์ กราฟเวลาใช้ดูว่ารูปคลื่นหัวใจยังชัดไหม และสเปกตรัมใช้ดูว่ายอด 60 Hz ลดลงเท่าไร"
+  ],
+  "During integration, a short on the breadboard kept the Analog Discovery 2 supplies from turning on. With all four stages wired together, it was hard to pinpoint the fault. That taught me to keep the wiring easy to trace and check each stage before connecting the next.": [
+    "集成时面包板短路，Analog Discovery 2 的电源无法启动。四级电路全部接好后很难定位故障。我由此学会让布线易于追踪，并在接入下一级前逐级检查。",
+    "集成時面包板短路，Analog Discovery 2 的電源無法啟動。四級電路全部接好后很難定位故障。我由此學會讓布線易于追蹤，并在接入下一級前逐級檢查。",
+    "組み立て時にブレッドボードが短絡し、Analog Discovery 2 の電源が入らなかった。全4段を接続した状態では原因を絞り込みにくく、配線を追いやすくして各段を順番に確認する大切さを学んだ。",
+    "조립 중 브레드보드 단락으로 Analog Discovery 2 전원이 켜지지 않았다. 네 단을 모두 연결한 상태에서는 원인을 찾기 어려웠다. 이후 배선을 추적하기 쉽게 정리하고 다음 단을 연결하기 전에 각 단을 확인했다.",
+    "ระหว่างประกอบ เบรดบอร์ดลัดวงจรจนแหล่งจ่ายของ Analog Discovery 2 เปิดไม่ได้ เมื่อต่อครบสี่ภาคแล้วหาจุดเสียได้ยาก ผมจึงเรียนรู้ที่จะเดินสายให้ไล่ตามได้และตรวจทีละภาคก่อนต่อภาคถัดไป"
+  ],
+  "When the first frequency sweep looked wrong, I went back to a single 10 Hz test and probed the input and output separately. Checking how the op-amp responded at one frequency helped me verify the measurement setup before repeating the sweep.": [
+    "第一次扫频的结果异常，我改用单一的 10 Hz 信号，分别测输入和输出。先确认运放在该频率的响应，再检查测量设置并重新扫频。",
+    "第一次掃頻的結果異常，我改用單一的 10 Hz 訊號，分別測輸入和輸出。先確認運算放大器在該頻率的響應，再檢查測量設置并重新掃頻。",
+    "最初の掃引結果に違和感があり、10 Hz の単一信号に戻して入出力を個別に測った。その周波数でのオペアンプの応答から測定系を確認して再度掃引した。",
+    "첫 주파수 스윕 결과가 이상해 10 Hz 단일 신호로 돌아가 입력과 출력을 따로 측정했다. 한 주파수에서 연산증폭기의 응답을 확인해 측정 구성을 검증한 뒤 스윕을 반복했다.",
+    "เมื่อผลการกวาดความถี่ครั้งแรกผิดคาด ผมกลับไปทดสอบที่ 10 Hz และวัดอินพุตกับเอาต์พุตแยกกัน การดูการตอบสนองของออปแอมป์ที่ความถี่เดียวช่วยตรวจสอบการตั้งค่าก่อนกวาดอีกครั้ง"
+  ],
+  "Completed ECG breadboard": [
+    "完成的心电图面包板电路",
+    "完成的心電圖面包板電路",
+    "完成した心電図回路",
+    "완성된 심전도 브레드보드",
+    "วงจร ECG ที่ประกอบเสร็จแล้ว"
+  ],
+  "System architecture": [
+    "系统架构",
+    "系統架構",
+    "システム構成",
+    "시스템 구성",
+    "โครงสร้างระบบ"
+  ],
+  "Differential-mode gain": [
+    "差模增益",
+    "差模增益",
+    "差動利得",
+    "차동 이득",
+    "อัตราขยายผลต่าง"
+  ],
+  "Estimated system CMRR at 10 Hz": [
+    "10 Hz 系统共模抑制比估算值",
+    "10 Hz 系統共模抑制比估算值",
+    "10 Hz でのシステム推定 CMRR",
+    "10 Hz 시스템 CMRR 추정치",
+    "CMRR โดยประมาณของระบบที่ 10 Hz"
+  ],
+  "60 Hz attenuation relative to passband": [
+    "60 Hz 相对通带衰减",
+    "60 Hz 相對通帶衰減",
+    "通過帯域に対する 60 Hz の減衰量",
+    "통과대역 대비 60 Hz 감쇠량",
+    "การลดทอนที่ 60 Hz เทียบกับแถบผ่าน"
+  ],
+  "Electrodes": [
+    "电极",
+    "電極",
+    "電極",
+    "전극",
+    "ขั้วไฟฟ้า"
+  ],
+  "Instrumentation amplifier": [
+    "仪表放大器",
+    "儀表放大器",
+    "計装アンプ",
+    "계측 증폭기",
+    "วงจรขยายเครื่องมือวัด"
+  ],
+  "Band-pass filter": [
+    "带通滤波器",
+    "帶通濾波器",
+    "帯域通過フィルタ",
+    "대역통과 필터",
+    "ตัวกรองผ่านแถบ"
+  ],
+  "Low-pass filter": [
+    "低通滤波器",
+    "低通濾波器",
+    "低域通過フィルタ",
+    "저역통과 필터",
+    "ตัวกรองผ่านต่ำ"
+  ],
+  "Notch filter": [
+    "陷波滤波器",
+    "陷波濾波器",
+    "ノッチフィルタ",
+    "노치 필터",
+    "ตัวกรองนอตช์"
+  ],
+  "ECG output": [
+    "心电输出",
+    "心電輸出",
+    "心電図出力",
+    "심전도 출력",
+    "เอาต์พุต ECG"
+  ],
+  "Common-mode gain at 10 Hz": [
+    "10 Hz 共模增益",
+    "10 Hz 共模增益",
+    "10 Hz での同相利得",
+    "10 Hz 공통 모드 이득",
+    "อัตราขยายโหมดร่วมที่ 10 Hz"
+  ],
+  "Low-pass cutoff frequency": [
+    "低通截止频率",
+    "低通截止頻率",
+    "低域通過段の遮断周波数",
+    "저역통과 차단 주파수",
+    "ความถี่ตัดของภาคผ่านต่ำ"
+  ],
+  "Notch center frequency": [
+    "陷波中心频率",
+    "陷波中心頻率",
+    "ノッチ中心周波数",
+    "노치 중심 주파수",
+    "ความถี่กลางของนอตช์"
+  ],
+  "Notch quality factor": [
+    "陷波品质因数",
+    "陷波品質因數",
+    "ノッチのQ値",
+    "노치 품질 계수",
+    "ตัวประกอบคุณภาพของนอตช์"
+  ],
+  "Standalone notch attenuation at 60 Hz": [
+    "独立陷波级在 60 Hz 的衰减",
+    "獨立陷波級在 60 Hz 的衰減",
+    "ノッチ単体の 60 Hz 減衰量",
+    "노치 단독 60 Hz 감쇠량",
+    "การลดทอนของนอตช์เดี่ยวที่ 60 Hz"
+  ],
+  "Overall upper cutoff frequency": [
+    "系统上截止频率",
+    "系統上截止頻率",
+    "全段の上側遮断周波数",
+    "전체 상한 차단 주파수",
+    "ความถี่ตัดด้านบนของระบบ"
+  ],
+  "Part 1": [
+    "第 1 部分",
+    "第 1 部分",
+    "パート1",
+    "파트 1",
+    "ส่วนที่ 1"
+  ],
+  "Part 2": [
+    "第 2 部分",
+    "第 2 部分",
+    "パート2",
+    "파트 2",
+    "ส่วนที่ 2"
+  ],
+  "Part 3": [
+    "第 3 部分",
+    "第 3 部分",
+    "パート3",
+    "파트 3",
+    "ส่วนที่ 3"
+  ],
+  "Part 4": [
+    "第 4 部分",
+    "第 4 部分",
+    "パート4",
+    "파트 4",
+    "ส่วนที่ 4"
+  ],
+  "Experimental results": [
+    "实验结果",
+    "實驗結果",
+    "実験結果",
+    "실험 결과",
+    "ผลการทดลอง"
+  ],
+  "Parameter": [
+    "参数",
+    "參數",
+    "項目",
+    "항목",
+    "พารามิเตอร์"
+  ],
+  "Design target": [
+    "设计目标",
+    "設計目標",
+    "設計目標",
+    "설계 목표",
+    "เป้าหมายการออกแบบ"
+  ],
+  "Measured": [
+    "实测值",
+    "實測值",
+    "実測値",
+    "측정값",
+    "ค่าที่วัดได้"
+  ],
+  "What I learned": [
+    "我的收获",
+    "我的收獲",
+    "学んだこと",
+    "배운 점",
+    "สิ่งที่ได้เรียนรู้"
+  ],
+  "Figure 1.1: Instrumentation amplifier and band-pass schematic": [
+    "图 1.1：仪表放大器和带通级原理图",
+    "圖 1.1：儀表放大器和帶通級原理圖",
+    "図 1.1：計装アンプと帯域通過段の回路図",
+    "그림 1.1: 계측 증폭기와 대역통과단 회로도",
+    "รูปที่ 1.1: วงจรขยายเครื่องมือวัดและภาคผ่านแถบ"
+  ],
+  "Figure 1.2: Measured band-pass response": [
+    "图 1.2：实测带通响应",
+    "圖 1.2：實測帶通響應",
+    "図 1.2：帯域通過段の実測応答",
+    "그림 1.2: 대역통과 응답 측정값",
+    "รูปที่ 1.2: ผลวัดการตอบสนองของภาคผ่านแถบ"
+  ],
+  "Figure 2.1: LTspice schematic through the low-pass stage": [
+    "图 2.1：截至低通级的 LTspice 原理图",
+    "圖 2.1：截至低通級的 LTspice 原理圖",
+    "図 2.1：低域通過段までの LTspice 回路図",
+    "그림 2.1: 저역통과단까지의 LTspice 회로도",
+    "รูปที่ 2.1: วงจร LTspice จนถึงภาคผ่านต่ำ"
+  ],
+  "Figure 2.2: Measured Butterworth response": [
+    "图 2.2：巴特沃斯滤波器实测响应",
+    "圖 2.2：巴特沃斯濾波器實測響應",
+    "図 2.2：バターワース段の実測応答",
+    "그림 2.2: 버터워스 필터의 실측 응답",
+    "รูปที่ 2.2: ผลวัดการตอบสนองของตัวกรองบัตเตอร์เวิร์ท"
+  ],
+  "Figure 3.1: Twin-T notch schematic": [
+    "图 3.1：双 T 陷波器原理图",
+    "圖 3.1：雙 T 陷波器原理圖",
+    "図 3.1：ツインTノッチ回路図",
+    "그림 3.1: 트윈 T 노치 회로도",
+    "รูปที่ 3.1: วงจรนอตช์ทวินที"
+  ],
+  "Figure 3.2: Measured standalone notch response": [
+    "图 3.2：独立陷波级实测响应",
+    "圖 3.2：獨立陷波級實測響應",
+    "図 3.2：ノッチ単体の実測応答",
+    "그림 3.2: 노치 단독 실측 응답",
+    "รูปที่ 3.2: ผลวัดนอตช์เดี่ยว"
+  ],
+  "Figure 3.3: Measured full-chain response": [
+    "图 3.3：全链路实测响应",
+    "圖 3.3：全鏈路實測響應",
+    "図 3.3：全段の実測応答",
+    "그림 3.3: 전체 회로 실측 응답",
+    "รูปที่ 3.3: ผลวัดการตอบสนองของระบบ"
+  ],
+  "Figure 4.1: Electrode input schematic": [
+    "图 4.1：电极输入原理图",
+    "圖 4.1：電極輸入原理圖",
+    "図 4.1：電極入力回路図",
+    "그림 4.1: 전극 입력 회로도",
+    "รูปที่ 4.1: วงจรอินพุตจากขั้วไฟฟ้า"
+  ],
+  "Figure 4.2: ECG bench setup": [
+    "图 4.2：心电测试平台",
+    "圖 4.2：心電測試平臺",
+    "図 4.2：心電図の測定環境",
+    "그림 4.2: 심전도 측정 구성",
+    "รูปที่ 4.2: ชุดทดสอบ ECG"
+  ],
+  "Figure 4.3: Amplifier output (orange) and final ECG (blue)": [
+    "图 4.3：放大器输出（橙）和最终心电信号（蓝）",
+    "圖 4.3：放大器輸出（橙）和最終心電訊號（藍）",
+    "図 4.3：アンプ出力（橙）と最終心電図（青）",
+    "그림 4.3: 증폭기 출력(주황)과 최종 심전도(파랑)",
+    "รูปที่ 4.3: เอาต์พุตวงจรขยาย (ส้ม) และ ECG สุดท้าย (น้ำเงิน)"
+  ],
+  "Figure 4.4: ECG before and after the notch": [
+    "图 4.4：陷波前后的心电波形",
+    "圖 4.4：陷波前后的心電波形",
+    "図 4.4：ノッチ前後の心電図",
+    "그림 4.4: 노치 전후 심전도",
+    "รูปที่ 4.4: คลื่น ECG ก่อนและหลังนอตช์"
+  ],
+  "Figure 4.5: Spectrum before (orange) and after (blue) the notch": [
+    "图 4.5：陷波前（橙）和陷波后（蓝）的频谱",
+    "圖 4.5：陷波前（橙）和陷波后（藍）的頻譜",
+    "図 4.5：ノッチ前（橙）と後（青）のスペクトル",
+    "그림 4.5: 노치 전(주황)과 후(파랑)의 스펙트럼",
+    "รูปที่ 4.5: สเปกตรัมก่อน (ส้ม) และหลังนอตช์ (น้ำเงิน)"
+  ],
+  "Analog circuit design, active filters, instrumentation amplifiers, signal conditioning, hardware debugging, and frequency response analysis": [
+    "模拟电路设计、有源滤波器、仪表放大器、信号调理、硬件调试和频率响应分析",
+    "類比電路設計、有源濾波器、儀表放大器、訊號調理、硬體調試和頻率響應分析",
+    "アナログ回路設計、能動フィルタ、計装アンプ、信号調整、実機デバッグ、周波数応答解析",
+    "아날로그 회로 설계, 능동 필터, 계측 증폭기, 신호 조절, 하드웨어 디버깅 및 주파수 응답 분석",
+    "การออกแบบวงจรแอนะล็อก ตัวกรองแอกทีฟ วงจรขยายเครื่องมือวัด การปรับสภาพสัญญาณ การแก้ปัญหาฮาร์ดแวร์ และการวิเคราะห์การตอบสนองความถี่"
+  ],
+  "The board had to combine four camera connections into a single USB interface while distributing regulated power on the same two-layer PCB.": [
+    "这块双层 PCB 需要将四路摄像头连接汇集到一个 USB 接口，同时分配稳压电源。",
+    "這塊雙層 PCB 需要將四路攝像頭連接匯集到一個 USB 接口，同時分配穩壓電源。",
+    "2層基板上でカメラ4台を1つの USB 接続に集約し、安定化電源も分配する必要があった。",
+    "2층 PCB에서 카메라 네 대를 하나의 USB 인터페이스로 연결하고 안정화 전원을 분배해야 했다.",
+    "บอร์ดสองชั้นต้องรวมกล้องสี่ตัวไว้ที่อินเทอร์เฟซ USB เดียวและจ่ายไฟที่ผ่านการควบคุมแรงดัน"
+  ],
+  "USB 2.0 hub design, two-layer PCB layout, and power distribution": [
+    "USB 2.0 集线器设计、双层 PCB 布局与配电",
+    "USB 2.0 集線器設計、雙層 PCB 布局與配電",
+    "USB 2.0 ハブ設計、2層基板レイアウト、電源分配",
+    "USB 2.0 허브 설계, 2층 PCB 레이아웃, 전원 분배",
+    "การออกแบบฮับ USB 2.0 การวางลาย PCB สองชั้น และการจ่ายไฟ"
+  ],
+  "On my first PCB, I routed the microcontroller’s power and signal connections to labeled headers across two copper layers, then assembled the board by hand.": [
+    "在我的第一块 PCB 上，我用两层铜箔将微控制器的电源和信号引至带标记的排针，随后手工焊接整板。",
+    "在我的第一塊 PCB 上，我用兩層銅箔將微控制器的電源和訊號引至帶標記的排針，隨后手工焊接整板。",
+    "初めての基板では2層の銅箔でマイコンの電源と信号をラベル付きヘッダに配線し、手ではんだ付けした。",
+    "첫 PCB에서 두 구리층을 사용해 마이크로컨트롤러의 전원과 신호를 표기된 핀 헤더로 배선하고 손으로 납땜했다.",
+    "บน PCB แผ่นแรก ผมเดินลายไฟเลี้ยงและสัญญาณจากไมโครคอนโทรลเลอร์ไปยังพินเฮดเดอร์ที่มีป้ายกำกับบนทองแดงสองชั้น แล้วบัดกรีด้วยมือ"
+  ],
+  "EasyEDA, soldering iron": [
+    "EasyEDA、电烙铁",
+    "EasyEDA、電烙鐵",
+    "EasyEDA、はんだごて",
+    "EasyEDA, 인두기",
+    "EasyEDA และหัวแร้ง"
+  ],
+  "Microcontroller board design, two-layer PCB routing, and hand soldering": [
+    "微控制器板设计、双层 PCB 布线与手工焊接",
+    "微控制器板設計、雙層 PCB 布線與手工焊接",
+    "マイコン基板設計、2層基板配線、手はんだ付け",
+    "마이크로컨트롤러 보드 설계, 2층 PCB 배선, 수작업 납땜",
+    "การออกแบบบอร์ดไมโครคอนโทรลเลอร์ การเดินลาย PCB สองชั้น และการบัดกรีด้วยมือ"
+  ],
+  "Tinkercad, Arduino Uno, ATmega328P, oscilloscope, multimeter": [
+    "Tinkercad、Arduino Uno、ATmega328P、示波器、万用表",
+    "Tinkercad、Arduino Uno、ATmega328P、示波器、萬用表",
+    "Tinkercad、Arduino Uno、ATmega328P、オシロスコープ、テスター",
+    "Tinkercad, Arduino Uno, ATmega328P, 오실로스코프, 멀티미터",
+    "Tinkercad, Arduino Uno, ATmega328P, ออสซิลโลสโคป และมัลติมิเตอร์"
+  ],
+  "Low-power design, embedded state machines, PWM servo control, and bench testing": [
+    "低功耗设计、嵌入式状态机、PWM 舵机控制和台架测试",
+    "低功耗設計、嵌入式狀態機、PWM 舵機控制和臺架測試",
+    "低消費電力設計、組込み状態機械、PWM サーボ制御、実機試験",
+    "저전력 설계, 임베디드 상태 기계, PWM 서보 제어, 벤치 시험",
+    "การออกแบบกำลังต่ำ เครื่องสถานะแบบฝังตัว การควบคุมเซอร์โวด้วย PWM และการทดสอบบนโต๊ะ"
+  ],
+  "The switch matrix reduced the number of controller pins needed for the keys. I added diodes to prevent ghosting and revised the microcontroller placement to improve the routing.": [
+    "按键矩阵减少了所需的控制器引脚。我用二极管防止鬼键，并调整微控制器位置以改善布线。",
+    "按鍵矩陣減少了所需的控制器引腳。我用二極管防止鬼鍵，并調整微控制器位置以改善布線。",
+    "キーマトリクスで必要な端子数を減らし、ダイオードでゴースト入力を防いだ。配線を改善するためマイコンの配置も変更した。",
+    "키 매트릭스로 필요한 핀 수를 줄였다. 고스팅 방지용 다이오드를 추가하고 배선을 개선하기 위해 마이크로컨트롤러 위치를 바꿨다.",
+    "เมทริกซ์สวิตช์ช่วยลดจำนวนขาควบคุม ผมเพิ่มไดโอดเพื่อป้องกันการอ่านปุ่มหลอกและปรับตำแหน่งไมโครคอนโทรลเลอร์ให้เดินลายได้ดีขึ้น"
+  ],
+  "Switch matrix design, keyboard firmware, footprint design, and PCB routing": [
+    "按键矩阵设计、键盘固件、封装设计和 PCB 布线",
+    "按鍵矩陣設計、鍵盤韌體、封裝設計和 PCB 布線",
+    "キーマトリクス設計、キーボードファームウェア、フットプリント設計、基板配線",
+    "키 매트릭스 설계, 키보드 펌웨어, 풋프린트 설계, PCB 배선",
+    "การออกแบบเมทริกซ์สวิตช์ เฟิร์มแวร์คีย์บอร์ด การออกแบบฟุตพรินต์ และการเดินลาย PCB"
+  ],
+  "Power distribution, motor control, encoder and IMU integration, and hardware debugging": [
+    "配电、电机控制、编码器与惯性测量单元集成、硬件调试",
+    "配電、電機控制、編碼器與慣性測量單元集成、硬體調試",
+    "電源分配、モータ制御、エンコーダと IMU の統合、実機デバッグ",
+    "전원 분배, 모터 제어, 엔코더 및 IMU 통합, 하드웨어 디버깅",
+    "การจ่ายไฟ การควบคุมมอเตอร์ การรวมเอนโคเดอร์กับ IMU และการแก้ปัญหาฮาร์ดแวร์"
+  ],
+  "The PCB winding and relay-coil layouts change coupling, losses, and the power delivered to the load. I’m comparing those trade-offs in simulation for the auxiliary supply.": [
+    "PCB 绕组和中继线圈布局影响耦合、损耗与负载功率。我正在仿真中比较辅助电源的这些权衡。",
+    "PCB 繞組和中繼線圈布局影響耦合、損耗與負載功率。我正在模擬中比較輔助電源的這些權衡。",
+    "PCB 巻線と中継コイルの配置で結合、損失、負荷への供給電力が変わる。補助電源用にこれらの関係をシミュレーションで比較している。",
+    "PCB 권선 및 중계 코일 배치에 따라 결합도, 손실, 부하 전달 전력이 달라진다. 보조 전원 설계를 위해 시뮬레이션으로 비교하고 있다.",
+    "การจัดวางขดลวด PCB และขดลวดรีเลย์มีผลต่อการคัปปลิง การสูญเสีย และกำลังที่ถึงโหลด ผมกำลังเปรียบเทียบปัจจัยเหล่านี้ในการจำลองแหล่งจ่ายไฟเสริม"
+  ],
+  "Resonant circuit modeling, PCB winding characterization, and loss analysis": [
+    "谐振电路建模、PCB 绕组特性分析和损耗分析",
+    "諧振電路建模、PCB 繞組特性分析和損耗分析",
+    "共振回路モデリング、PCB 巻線の特性評価、損失解析",
+    "공진 회로 모델링, PCB 권선 특성 평가, 손실 분석",
+    "การสร้างแบบจำลองวงจรเรโซแนนซ์ การวัดคุณลักษณะขดลวด PCB และการวิเคราะห์การสูญเสีย"
+  ],
+  "LTspice schematic showing a three-op-amp instrumentation amplifier feeding an active band-pass filter": [
+    "三个运放构成的仪表放大器连接至有源带通级的 LTspice 原理图",
+    "三個運算放大器構成的儀表放大器連接至有源帶通級的 LTspice 原理圖",
+    "3個のオペアンプによる計装アンプと能動帯域通過段の LTspice 回路図",
+    "연산증폭기 3개로 구성한 계측 증폭기와 능동 대역통과단의 LTspice 회로도",
+    "วงจร LTspice ของวงจรขยายเครื่องมือวัดสามออปแอมป์ต่อกับตัวกรองผ่านแถบ"
+  ],
+  "WaveForms magnitude and phase sweeps of the standalone active band-pass stage": [
+    "WaveForms 中独立有源带通级的幅频和相频响应",
+    "WaveForms 中獨立有源帶通級的幅頻和相頻響應",
+    "WaveForms で測定した能動帯域通過段単体の振幅・位相特性",
+    "WaveForms로 측정한 능동 대역통과단의 크기 및 위상 응답",
+    "กราฟขนาดและเฟสของภาคผ่านแถบเดี่ยวใน WaveForms"
+  ],
+  "LTspice schematic connecting the instrumentation amplifier, active band-pass filter, and Butterworth low-pass filter": [
+    "仪表放大器、带通滤波器与巴特沃斯低通滤波器级联的 LTspice 原理图",
+    "儀表放大器、帶通濾波器與巴特沃斯低通濾波器級聯的 LTspice 原理圖",
+    "計装アンプ、帯域通過段、バターワース低域通過段を接続した LTspice 回路図",
+    "계측 증폭기, 대역통과단, 버터워스 저역통과단을 연결한 LTspice 회로도",
+    "วงจร LTspice ที่ต่อวงจรขยายเครื่องมือวัด ภาคผ่านแถบ และภาคบัตเตอร์เวิร์ทผ่านต่ำ"
+  ],
+  "Measured Butterworth low-pass magnitude rolling off near 40 Hz, with its phase response below": [
+    "巴特沃斯低通实测幅频响应在 40 Hz 附近开始下降，下图为相位响应",
+    "巴特沃斯低通實測幅頻響應在 40 Hz 附近開始下降，下圖為相位響應",
+    "40 Hz 付近で減衰するバターワース低域通過段の実測振幅特性と、その下の位相特性",
+    "40 Hz 부근에서 감소하는 버터워스 저역통과 응답과 하단의 위상 곡선",
+    "กราฟขนาดของตัวกรองบัตเตอร์เวิร์ทผ่านต่ำเริ่มลดลงใกล้ 40 Hz พร้อมกราฟเฟสด้านล่าง"
+  ],
+  "LTspice schematic of the active Twin-T notch filter with two LF356N op-amps": [
+    "采用两个 LF356N 运放的有源双 T 陷波器 LTspice 原理图",
+    "采用兩個 LF356N 運算放大器的有源雙 T 陷波器 LTspice 原理圖",
+    "LF356N を2個用いた能動ツインTノッチの LTspice 回路図",
+    "LF356N 두 개를 사용한 능동 트윈 T 노치의 LTspice 회로도",
+    "วงจร LTspice ของนอตช์ทวินทีแบบแอกทีฟที่ใช้ LF356N สองตัว"
+  ],
+  "Measured standalone notch magnitude and phase around 60 Hz": [
+    "独立陷波级在 60 Hz 附近的幅度和相位实测值",
+    "獨立陷波級在 60 Hz 附近的幅度和相位實測值",
+    "ノッチ単体の 60 Hz 付近の実測振幅・位相特性",
+    "60 Hz 부근 노치 단독 크기 및 위상 응답",
+    "ขนาดและเฟสที่วัดได้ของนอตช์เดี่ยวใกล้ 60 Hz"
+  ],
+  "Measured differential-mode sweep of the complete ECG signal chain with a dip around 60 Hz": [
+    "完整心电链路的差模实测响应在 60 Hz 附近出现凹口",
+    "完整心電鏈路的差模實測響應在 60 Hz 附近出現凹口",
+    "心電図回路全体の差動応答で 60 Hz 付近に見られる谷",
+    "60 Hz 부근이 움푹 들어간 전체 심전도 회로의 차동 응답",
+    "กราฟผลต่างของระบบ ECG ทั้งชุดมีร่องใกล้ 60 Hz"
+  ],
+  "Electrode jack interface feeding the instrumentation amplifier through three 180 kΩ resistors": [
+    "电极插孔通过三个 180 kΩ 电阻接入仪表放大器",
+    "電極插孔通過三個 180 kΩ 電阻接入儀表放大器",
+    "3本の 180 kΩ 抵抗を介して計装アンプに接続した電極ジャック",
+    "180 kΩ 저항 3개를 통해 계측 증폭기에 연결된 전극 잭",
+    "ช่องต่อขั้วไฟฟ้าเชื่อมกับวงจรขยายผ่านตัวต้านทาน 180 kΩ สามตัว"
+  ],
+  "ECG bench test with an electrode, breadboard, and WaveForms workstation": [
+    "电极、面包板和 WaveForms 工作站组成的心电测试平台",
+    "電極、面包板和 WaveForms 工作站組成的心電測試平臺",
+    "電極、ブレッドボード、WaveForms 端末を使った心電図試験",
+    "전극, 브레드보드 및 WaveForms 워크스테이션으로 구성한 심전도 시험",
+    "ชุดทดสอบ ECG พร้อมขั้วไฟฟ้า เบรดบอร์ด และเครื่องที่ใช้ WaveForms"
+  ],
+  "WaveForms time traces comparing a noisy millivolt-scale amplifier output with the conditioned ECG": [
+    "WaveForms 时域波形对比含噪的毫伏级放大器输出与调理后的心电信号",
+    "WaveForms 時域波形對比含噪的毫伏級放大器輸出與調理后的心電訊號",
+    "雑音を含む mV 級のアンプ出力と処理後の心電図を比較した WaveForms 波形",
+    "잡음이 섞인 mV급 증폭기 출력과 처리된 심전도를 비교한 WaveForms 파형",
+    "กราฟเวลาใน WaveForms เปรียบเทียบเอาต์พุตระดับมิลลิโวลต์ที่มีสัญญาณรบกวนกับ ECG หลังปรับสภาพ"
+  ],
+  "WaveForms scope capture showing closely aligned ECG traces before and after the notch filter": [
+    "WaveForms 示波器上陷波前后几乎重合的心电波形",
+    "WaveForms 示波器上陷波前后幾乎重合的心電波形",
+    "ノッチ前後でほぼ重なる心電図を示す WaveForms の波形",
+    "노치 전후 심전도 파형이 거의 겹치는 WaveForms 화면",
+    "ภาพออสซิลโลสโคป WaveForms แสดงคลื่น ECG ก่อนและหลังนอตช์ที่เกือบซ้อนกัน"
+  ],
+  "Overlaid ECG spectra showing a smaller 60 Hz peak on the blue trace after filtering": [
+    "叠加的心电频谱中，滤波后的蓝线在 60 Hz 处峰值更低",
+    "疊加的心電頻譜中，濾波后的藍線在 60 Hz 處峰值更低",
+    "重ねた心電図スペクトルで処理後の青線の 60 Hz ピークが低下",
+    "겹쳐 놓은 심전도 스펙트럼에서 필터링 후 파란 곡선의 60 Hz 피크가 감소",
+    "สเปกตรัม ECG ที่ซ้อนกันแสดงยอด 60 Hz ของเส้นสีน้ำเงินที่ลดลงหลังกรอง"
+  ],
   "Engineering challenges": ["工程挑战", "工程挑戰", "設計上の課題", "엔지니어링 과제", "ความท้าทายทางวิศวกรรม"],
   "Tools": ["工具", "工具", "使用ツール", "도구", "เครื่องมือ"],
   "Skills": ["技能", "技能", "スキル", "기술", "ทักษะ"],
   "Analog Electrocardiogram (ECG) System": [
-    "模拟心电图（ECG）系统",
-    "類比心電圖（ECG）系統",
+    "模拟心电图系统",
+    "類比心電圖系統",
     "アナログ心電図（ECG）システム",
     "아날로그 심전도(ECG) 시스템",
     "ระบบตรวจคลื่นไฟฟ้าหัวใจ (ECG) แบบแอนะล็อก"
@@ -29,13 +554,6 @@
     "電極リード線を接続したアナログ心電図のブレッドボード回路",
     "전극 리드선이 연결된 아날로그 심전도 브레드보드 회로",
     "วงจร ECG แอนะล็อกที่ประกอบบนเบรดบอร์ดพร้อมสายอิเล็กโทรด"
-  ],
-  "Fall 2026": [
-    "2026 年秋季",
-    "2026 年秋季",
-    "2026年秋",
-    "2026년 가을",
-    "ฤดูใบไม้ร่วง ปี 2026"
   ],
   "Series–Series Wireless Power Transfer": [
     "串联–串联补偿无线电能传输",

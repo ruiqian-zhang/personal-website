@@ -20,8 +20,8 @@ import revisedRoutingSmall from "./generated-images/MePad_PCB_Day4-420.webp";
 import revisedRoutingLarge from "./generated-images/MePad_PCB_Day4-840.webp";
 import cameraHubSmall from "./generated-images/Camera_Hub_Top-420.webp";
 import cameraHubLarge from "./generated-images/Camera_Hub_Top-840.webp";
-import developmentBoardSmall from "./generated-images/STC89C52RC_Top-420.webp";
-import developmentBoardLarge from "./generated-images/STC89C52RC_Top-840.webp";
+import developmentBoardSmall from "./generated-images/STC89C52RC_Top_2D-420.webp";
+import developmentBoardLarge from "./generated-images/STC89C52RC_Top_2D-840.webp";
 import smartLockerSmall from "./generated-images/Smart_Locker-420.webp";
 import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
 import ecgBreadboardSmall from "./generated-images/ECG_Breadboard-420.webp";
@@ -100,14 +100,14 @@ export const projectBySlug = {
   "dev-board": {
     slug: "dev-board",
     title: "Microcontroller Development Board",
-    description: "A custom 51-pin, two-layer development board for the STC89C52RC microcontroller.",
+    description: "A two-layer development board for the STC89C52RC microcontroller, designed in EasyEDA and hand-soldered.",
     caption: "My first printed circuit board, designed and hand-soldered.",
     date: "2025-02",
     dateLabel: "February 2025",
     endDate: { date: "2025-03", label: "March 2025" },
     image: developmentBoardSmall,
     image2x: developmentBoardLarge,
-    imageAlt: "Top copper layer of the microcontroller development board, shown in red",
+    imageAlt: "Top of the STC89C52RC board showing the microcontroller footprint and labeled pin headers",
   },
 };
 

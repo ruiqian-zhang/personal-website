@@ -34,7 +34,7 @@ export function ProjectArticle({
     endDate?: { date: string; label: string };
   };
   intro: ReactNode;
-  cover: Figure;
+  cover?: Figure;
   resource?: { href: string; label: string };
   engineering: {
     id?: string;
@@ -62,7 +62,7 @@ export function ProjectArticle({
           </a>
         )}
       </header>
-      <ProjectFigure {...cover} eager />
+      {cover && <ProjectFigure {...cover} eager />}
       <div className="project-body">
         {children}
         <section className="project-section prose" aria-labelledby={engineeringHeading}>

@@ -24,7 +24,6 @@ const featuredProjects = [
   projectBySlug["analog-ecg"],
   projectBySlug.toby,
   projectBySlug.locker,
-  projectBySlug["camera-hub"],
   projectBySlug.mepad,
 ];
 

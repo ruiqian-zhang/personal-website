@@ -1,4 +1,60 @@
 {
+  "Entry 6: PCB routing complete": [
+    "记录 6：完成 PCB 布线",
+    "紀錄 6：完成 PCB 走線",
+    "記録6：基板配線が完了",
+    "기록 6: PCB 배선 완료",
+    "บันทึกที่ 6: เดินลาย PCB เสร็จแล้ว"
+  ],
+  "I completed all PCB routing, added copper pours and vias, and surrounded each crystal oscillator with a wall of ground vias for isolation.": [
+    "我完成了 PCB 的全部布线，添加了覆铜和过孔，并用接地过孔围栏分别围住两组晶振电路，起到隔离作用。",
+    "我完成了 PCB 的全部走線，加入鋪銅和導通孔，並在兩組晶振電路周圍各加上一圈接地導通孔，以隔離振盪器。",
+    "基板配線をすべて完了し、銅箔ベタとビアを追加した。2つの水晶発振回路は、それぞれグラウンドビアで囲って分離した。",
+    "PCB 배선을 모두 완료하고 구리 폴리곤과 비아를 추가했습니다. 두 수정 발진 회로는 각각 접지 비아 펜스로 둘러 격리했습니다.",
+    "ผมเดินลาย PCB ครบทั้งหมด เพิ่มพื้นที่เททองแดงและรูเวีย และล้อมวงจรคริสตัลออสซิลเลเตอร์ทั้งสองด้วยแนวรูเวียที่ต่อกราวด์เพื่อแยกวงจร"
+  ],
+  "Completed MePad PCB layout showing top and bottom traces, vias, and ground via fences around both crystal oscillators": [
+    "已完成的 MePad PCB 布局，显示顶层和底层走线、过孔，以及两组晶振电路周围的接地过孔围栏",
+    "完成的 MePad PCB 佈局，顯示頂層和底層走線、導通孔，以及兩組晶振電路周圍的接地導通孔",
+    "上下層の配線、ビア、2つの水晶発振回路を囲むグラウンドビアが見える完成版MePad基板レイアウト",
+    "상하층 배선, 비아, 두 수정 발진 회로를 둘러싼 접지 비아 펜스가 보이는 완성된 MePad PCB 레이아웃",
+    "เลย์เอาต์ PCB ของ MePad ที่เดินลายเสร็จแล้ว แสดงลายชั้นบนและชั้นล่าง รูเวีย และแนวรูเวียกราวด์รอบวงจรคริสตัลออสซิลเลเตอร์ทั้งสอง"
+  ],
+  "Completed PCB routing": [
+    "完成的 PCB 布线",
+    "完成的 PCB 走線",
+    "完成した基板配線",
+    "완성된 PCB 배선",
+    "ลายวงจร PCB ที่เดินเสร็จแล้ว"
+  ],
+  "Red top copper layer with the microcontroller footprint and labeled pin headers": [
+    "红色顶层铜箔，可见单片机封装和标有引脚名的排针",
+    "紅色頂層銅箔，可見微控制器封裝與標有腳位名稱的排針",
+    "赤い表面銅箔層に見えるマイコンのフットプリントとラベル付きピンヘッダー",
+    "마이크로컨트롤러 풋프린트와 핀 이름이 보이는 빨간 윗면 동박층",
+    "ชั้นทองแดงด้านบนสีแดง เห็นฟุตพรินต์ไมโครคอนโทรลเลอร์และแถวขาที่มีป้ายกำกับ"
+  ],
+  "Blue bottom copper layer showing power and signal traces between the pin headers": [
+    "蓝色底层铜箔上的电源线和排针之间的信号线",
+    "藍色底層銅箔上的電源線與排針之間的訊號線",
+    "電源配線とピンヘッダー間の信号配線が見える青い裏面銅箔層",
+    "핀 헤더 사이의 전원선과 신호선이 보이는 파란 아랫면 동박층",
+    "ชั้นทองแดงด้านล่างสีน้ำเงิน แสดงลายไฟและลายสัญญาณระหว่างแถวขา"
+  ],
+  "3D view of the PCB underside": [
+    "PCB 底面三维视图",
+    "PCB 底面 3D 視圖",
+    "基板裏面の3Dビュー",
+    "PCB 하단 3D 뷰",
+    "ภาพ 3 มิติของด้านใต้ PCB"
+  ],
+  "3D render of the MePad PCB underside showing USB-C connectors, integrated circuits, and nine switch footprints": [
+    "MePad PCB 底面的三维渲染图，显示 USB-C 接口、集成电路和九个按键开关封装",
+    "MePad PCB 底面的 3D 渲染圖，可見 USB-C 接頭、積體電路和九個按鍵開關封裝",
+    "USB-Cコネクタ、IC、9個のキースイッチ用フットプリントが見えるMePad基板裏面の3Dレンダリング",
+    "USB-C 커넥터, 집적회로, 스위치 풋프린트 9개가 보이는 MePad PCB 하단의 3D 렌더링",
+    "ภาพเรนเดอร์ 3 มิติด้านใต้ PCB ของ MePad แสดงพอร์ต USB-C วงจรรวม และฟุตพรินต์สวิตช์เก้าตำแหน่ง"
+  ],
   "A heartbeat produces a signal on the order of millivolts. In Virginia Tech’s ECE 3074 AC Circuit Design Laboratory, Vicky Ji and I used seven LF356N op-amps on a ±5 V breadboard to build an analog ECG prototype. I wanted to see how much common-mode noise and 60 Hz interference we could remove while keeping the heartbeat waveform recognizable.": [
     "一次心跳产生的电信号只有毫伏量级。在弗吉尼亚理工大学的 ECE 3074 交流电路设计实验课上，我和 Vicky Ji 用七颗 LF356N 运算放大器搭建了一台全模拟心电图（ECG）原型，面包板电路由 ±5 V 电源供电。我想看看，在保留清晰可辨的心跳波形的前提下，我们能把共模噪声和 60 Hz 工频干扰压低多少。",
     "第一次在示波器上看到清楚的心跳波形時，我才看出每一級電路的作用。這是我和 Vicky Ji 在維吉尼亞理工大學 ECE 3074 交流電路設計實驗課做的全類比心電圖（ECG）原型。我們在麵包板上用七顆 LF356N 運算放大器和 ±5 V 電源，把毫伏等級的心電訊號放大，同時抑制共模雜訊和 60 Hz 電源干擾。",
@@ -1364,11 +1420,32 @@
     "ผมออกแบบบอร์ด 2 ชั้นใน EasyEDA มี USB 2.0 สี่พอร์ตและวงจรควบคุมแรงดันในตัว สายกล้องทั้งหมดเสียบเข้าฮับ แล้วต่อฮับเข้าหุ่นยนต์ผ่านพอร์ตเดียว"
   ],
   "boardIntro": [
-    "我的第一块 PCB 是参加{link}培训时做的。我围绕 STC89C52RC 单片机设计并制作了一块 51 引脚开发板。",
-    "我的第一塊 PCB 是參加{link}培訓時做的。我以 STC89C52RC 微控制器為核心，設計並製作了一塊 51 腳開發板。",
-    "初めての基板製作は、{link}での研修課題でした。STC89C52RCマイコンを使った51ピンの開発ボードを自分で設計し、組み立てました。",
-    "처음 만든 PCB는 {link}에서 교육 과제로 제작한 보드입니다. STC89C52RC 마이크로컨트롤러를 중심으로 51핀 개발 보드를 직접 설계하고 조립했습니다.",
-    "PCB แผ่นแรกของผมเป็นงานฝึกกับ {link} ผมออกแบบและประกอบบอร์ดพัฒนา 51 ขาที่ใช้ไมโครคอนโทรลเลอร์ STC89C52RC"
+    "我的第一块 PCB 是参加{link}培训时做的。我用 EasyEDA 设计了一块 STC89C52RC 单片机开发板，并手工焊接了所有元件。",
+    "我的第一塊 PCB 是參加{link}培訓時做的。我用 EasyEDA 設計了 STC89C52RC 微控制器開發板，並親手焊接每個元件。",
+    "初めての基板製作は、{link}での研修課題でした。EasyEDAでSTC89C52RCマイコンの開発基板を設計し、部品を一つずつ手ではんだ付けしました。",
+    "처음 만든 PCB는 {link}의 교육 과제였습니다. EasyEDA로 STC89C52RC 마이크로컨트롤러 개발 보드를 설계하고 부품을 하나씩 직접 납땜했습니다.",
+    "PCB แผ่นแรกของผมเป็นงานฝึกกับ {link} ผมออกแบบบอร์ดพัฒนา STC89C52RC ใน EasyEDA แล้วบัดกรีชิ้นส่วนทุกชิ้นด้วยมือ"
+  ],
+  "Board views": [
+    "开发板正反面",
+    "開發板正反面",
+    "基板の表面と裏面",
+    "보드 앞면과 뒷면",
+    "มุมมองด้านหน้าและด้านหลังของบอร์ด"
+  ],
+  "PCB routing": [
+    "PCB 布线",
+    "PCB 走線",
+    "基板配線",
+    "PCB 배선",
+    "การเดินลาย PCB"
+  ],
+  "The routing challenge was bringing the microcontroller’s signals out to labeled headers while fitting the USB, power, and reset circuitry on the same two-layer board.": [
+    "布线的难点是把单片机信号引到标有引脚名的排针，同时在同一块双层板上安排 USB、电源和复位电路。",
+    "走線的難點是把微控制器的訊號引到有腳位標示的排針，同時在同一塊雙層板上配置 USB、電源和重置電路。",
+    "配線では、マイコンの信号を端子名付きのピンヘッダーに引き出しながら、同じ2層基板にUSB、電源、リセット回路を収める必要がありました。",
+    "마이크로컨트롤러 신호를 이름이 표시된 핀 헤더로 연결하면서 같은 2층 기판에 USB, 전원, 리셋 회로를 배치하는 것이 어려웠습니다.",
+    "ความท้าทายในการเดินลายคือการนำสัญญาณจากไมโครคอนโทรลเลอร์ไปยังขาที่มีป้ายกำกับ พร้อมจัดวางวงจร USB จ่ายไฟ และรีเซ็ตบนบอร์ดสองชั้นแผ่นเดียวกัน"
   ],
   "Layout and assembly": [
     "布局与焊接",
@@ -1468,12 +1545,12 @@
     "제작 일지",
     "บันทึกการพัฒนา"
   ],
-  "Day 1: Layout design": [
-    "第 1 天：按键布局",
-    "第 1 天：按鍵配置",
-    "1日目：キーレイアウト",
-    "1일 차: 키 배치",
-    "วันที่ 1 ออกแบบตำแหน่งปุ่ม"
+  "Entry 1: Layout design": [
+    "记录 1：按键布局",
+    "紀錄 1：按鍵配置",
+    "記録1：キーレイアウト",
+    "기록 1: 키 배치",
+    "บันทึกที่ 1 ออกแบบตำแหน่งปุ่ม"
   ],
   "I started the project on a whim, researching and taking inspiration from online resources such as Bilibili.": [
     "这个项目起初只是个突发奇想。我先上网找资料，也在哔哩哔哩上看了不少作品找灵感。",
@@ -1489,12 +1566,12 @@
     "{link}에서 기본 레이아웃을 잡았습니다. 일반 키 아홉 개와 다이얼 두 개를 두고, 다이얼은 각각 오디오 조작과 웹페이지 또는 Premiere Pro 타임라인 스크롤에 쓸 계획입니다.",
     "ผมวางเลย์เอาต์แรกใน {link} ใช้ 9 ปุ่มกับ 2 ลูกบิด ตัวหนึ่งไว้ปรับเสียง อีกตัวไว้เลื่อนหน้าเว็บหรือไทม์ไลน์ใน Premiere Pro"
   ],
-  "Day 2: PCB schematics & firmware": [
-    "第 2 天：原理图与固件",
-    "第 2 天：電路圖與韌體",
-    "2日目：回路図とファームウェア",
-    "2일 차: 회로도와 펌웨어",
-    "วันที่ 2 เขียนวงจรและทำเฟิร์มแวร์"
+  "Entry 2: PCB schematics & firmware": [
+    "记录 2：原理图与固件",
+    "紀錄 2：電路圖與韌體",
+    "記録2：回路図とファームウェア",
+    "기록 2: 회로도와 펌웨어",
+    "บันทึกที่ 2 เขียนวงจรและทำเฟิร์มแวร์"
   ],
   "Learned to optimize microcontroller connections with a switch matrix.": [
     "我学会了用按键矩阵减少占用的单片机引脚。",
@@ -1545,12 +1622,12 @@
     "ATmega32U4 기판 회로도",
     "แผนผังวงจรของบอร์ด ATmega32U4"
   ],
-  "Day 3: Component placement": [
-    "第 3 天：元件布局",
-    "第 3 天：元件配置",
-    "3日目：部品配置",
-    "3일 차: 부품 배치",
-    "วันที่ 3 จัดวางชิ้นส่วน"
+  "Entry 3: Component placement": [
+    "记录 3：元件布局",
+    "紀錄 3：元件配置",
+    "記録3：部品配置",
+    "기록 3: 부품 배치",
+    "บันทึกที่ 3 จัดวางชิ้นส่วน"
   ],
   "I started placing components on the board and checking that they fit within the planned housing.": [
     "我开始在板上摆放元件，检查它们能不能装进预定的外壳。",
@@ -1566,12 +1643,12 @@
     "초기 PCB 부품 배치",
     "ตำแหน่งชิ้นส่วนบนบอร์ดรุ่นแรก"
   ],
-  "Day 4: PCB wiring": [
-    "第 4 天：PCB 布线",
-    "第 4 天：PCB 佈線",
-    "4日目：基板の配線",
-    "4일 차: PCB 배선",
-    "วันที่ 4 เดินลายวงจร"
+  "Entry 4: PCB wiring": [
+    "记录 4：PCB 布线",
+    "紀錄 4：PCB 佈線",
+    "記録4：基板の配線",
+    "기록 4: PCB 배선",
+    "บันทึกที่ 4 เดินลายวงจร"
   ],
   "I started wiring and routing the PCB.": [
     "我开始连接各个元件，在 PCB 上走线。",
@@ -1587,12 +1664,12 @@
     "첫 번째 배선안",
     "ลายวงจรรอบแรก"
   ],
-  "Day 5: Continued PCB wiring": [
-    "第 5 天：调整布线",
-    "第 5 天：調整佈線",
-    "5日目：配線の見直し",
-    "5일 차: 배선 수정",
-    "วันที่ 5 ปรับลายวงจร"
+  "Entry 5: Continued PCB wiring": [
+    "记录 5：调整布线",
+    "紀錄 5：調整佈線",
+    "記録5：配線の見直し",
+    "기록 5: 배선 수정",
+    "บันทึกที่ 5 ปรับลายวงจร"
   ],
   "I changed the microcontroller layout and improved the routing.": [
     "我调整了单片机的位置，把走线重新理了一遍。",
@@ -1731,26 +1808,33 @@
     "파란 아랫면 동박층에 보이는 VBUS 배선",
     "ชั้นทองแดงด้านล่างสีน้ำเงิน เห็นลายไฟ VBUS"
   ],
-  "Top copper layer of the microcontroller development board, shown in red": [
-    "开发板顶层铜箔，以红色显示",
-    "開發板頂層銅箔，以紅色顯示",
-    "赤で示した開発ボードの表面銅箔層",
-    "빨간색으로 표시한 개발 보드의 윗면 동박층",
-    "ชั้นทองแดงด้านบนของบอร์ดพัฒนาแสดงด้วยสีแดง"
+  "2D view of the PCB top side": [
+    "PCB 顶面二维视图",
+    "PCB 頂面 2D 視圖",
+    "基板表面の2Dビュー",
+    "PCB 윗면 2D 뷰",
+    "ภาพ 2 มิติด้านบนของ PCB"
   ],
-  "Red top copper layer with the microcontroller footprint and labeled pin headers": [
-    "红色顶层铜箔，可见单片机封装和标有引脚名的排针",
-    "紅色頂層銅箔，可見微控制器封裝與標有腳位名稱的排針",
-    "赤い表面銅箔層に見えるマイコンのフットプリントとラベル付きピンヘッダー",
-    "마이크로컨트롤러 풋프린트와 핀 이름이 보이는 빨간 윗면 동박층",
-    "ชั้นทองแดงด้านบนสีแดง เห็นฟุตพรินต์ไมโครคอนโทรลเลอร์และแถวขาที่มีป้ายกำกับ"
+  "2D view of the PCB bottom side": [
+    "PCB 底面二维视图",
+    "PCB 底面 2D 視圖",
+    "基板裏面の2Dビュー",
+    "PCB 아랫면 2D 뷰",
+    "ภาพ 2 มิติด้านล่างของ PCB"
   ],
-  "Blue bottom copper layer showing power and signal traces between the pin headers": [
-    "蓝色底层铜箔上的电源线和排针之间的信号线",
-    "藍色底層銅箔上的電源線與排針之間的訊號線",
-    "電源配線とピンヘッダー間の信号配線が見える青い裏面銅箔層",
-    "핀 헤더 사이의 전원선과 신호선이 보이는 파란 아랫면 동박층",
-    "ชั้นทองแดงด้านล่างสีน้ำเงิน แสดงลายไฟและลายสัญญาณระหว่างแถวขา"
+  "Top of the STC89C52RC board showing the microcontroller footprint and labeled pin headers": [
+    "STC89C52RC 开发板顶面，可见单片机焊盘和标有引脚名的排针",
+    "STC89C52RC 開發板頂面，可見微控制器焊墊與標有腳位名稱的排針",
+    "マイコンのフットプリントと端子名付きのピンヘッダーが見えるSTC89C52RC開発基板の表面",
+    "마이크로컨트롤러 풋프린트와 핀 이름이 표시된 헤더가 보이는 STC89C52RC 보드 윗면",
+    "ด้านบนของบอร์ด STC89C52RC แสดงฟุตพรินต์ไมโครคอนโทรลเลอร์และแถวขาที่ระบุชื่อ"
+  ],
+  "Bottom of the STC89C52RC board showing routed traces, resistor pads, and the MCU Board ONE silkscreen": [
+    "STC89C52RC 开发板底面，可见走线、电阻焊盘和 MCU Board ONE 丝印",
+    "STC89C52RC 開發板底面，可見走線、電阻焊墊和 MCU Board ONE 絲印",
+    "配線、抵抗用パッド、MCU Board ONEのシルク印刷が見えるSTC89C52RC開発基板の裏面",
+    "배선, 저항 패드, MCU Board ONE 실크 인쇄가 보이는 STC89C52RC 보드 아랫면",
+    "ด้านล่างของบอร์ด STC89C52RC แสดงลายวงจร แพดตัวต้านทาน และตัวอักษร MCU Board ONE"
   ],
   "A hand-drawn cat playing with a ball of yarn": [
     "一只玩毛线球的手绘小猫",

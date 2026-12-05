@@ -24,10 +24,22 @@ import developmentBoardSmall from "./generated-images/STC89C52RC_Top-420.webp";
 import developmentBoardLarge from "./generated-images/STC89C52RC_Top-840.webp";
 import smartLockerSmall from "./generated-images/Smart_Locker-420.webp";
 import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
+import ecgBreadboardSmall from "./generated-images/ECG_Breadboard-420.webp";
+import ecgBreadboardLarge from "./generated-images/ECG_Breadboard-840.webp";
 
 export const projectImages = { wirelessPowerCircuit, tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
 
 export const projectBySlug = {
+  "analog-ecg": {
+    slug: "analog-ecg",
+    title: "Analog Electrocardiogram (ECG) System",
+    description: "Low-noise biomedical signal acquisition and analog signal conditioning",
+    caption: "A breadboard ECG front end with 2,115 V/V gain and 60 Hz power-line rejection.",
+    dateLabel: "Fall 2026",
+    image: ecgBreadboardSmall,
+    image2x: ecgBreadboardLarge,
+    imageAlt: "Assembled analog ECG breadboard with electrode leads",
+  },
   "wireless-power": {
     slug: "wireless-power",
     title: "Series–Series Wireless Power Transfer",

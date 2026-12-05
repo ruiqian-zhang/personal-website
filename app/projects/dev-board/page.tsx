@@ -22,6 +22,11 @@ export default function MicrocontrollerDevelopmentBoard() {
         alt: "Red top copper layer with the microcontroller footprint and labeled pin headers",
         caption: "Top copper layer in EasyEDA (red)",
       }}
+      engineering={{
+        challenges: ["On my first PCB, I routed the microcontroller’s power and signal connections to labeled headers across two copper layers, then assembled the board by hand."],
+        tools: "EasyEDA, soldering iron",
+        skills: "Microcontroller board design, two-layer PCB routing, and hand soldering",
+      }}
     >
       <section className="project-section" aria-labelledby="layout-and-assembly">
         <h2 id="layout-and-assembly"><Text>{"Layout and assembly"}</Text></h2>

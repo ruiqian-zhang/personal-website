@@ -31,6 +31,12 @@ export default function PersonalSmartLocker() {
         alt: "Breadboard circuit connected to a 12-key keypad and servo, with a 9 V battery beside it",
         caption: "Breadboard prototype with its keypad, servo, and power supply",
       }}
+      engineering={{
+        id: "locker-next",
+        challenges: ["The battery monitor exposed one more trade-off. A voltage divider could read the battery directly, but it drew current even while the locker slept. We ran out of time to test a switched divider. On the next build, I would measure standby current and check the shared rail after each new subsystem goes in, while it is still easy to isolate the cause of a change."],
+        tools: "Tinkercad, Arduino Uno, ATmega328P, oscilloscope, multimeter",
+        skills: "Low-power design, embedded state machines, PWM servo control, and bench testing",
+      }}
     >
       <section className="project-section prose" aria-labelledby="locker-controls">
         <h2 id="locker-controls"><Text>{"Why one keypad input became two"}</Text></h2>
@@ -87,10 +93,6 @@ export default function PersonalSmartLocker() {
           alt="Locker state diagram showing transitions among locked, unlocked, password setup, lockout, and sleep."
           caption="The final state diagram shows how passcode entry, failed attempts, inactivity, and the wake button move the locker between states."
         />
-      </section>
-      <section className="project-section prose" aria-labelledby="locker-next">
-        <h2 id="locker-next"><Text>{"What I would test earlier"}</Text></h2>
-        <p><Text>{"The battery monitor exposed one more trade-off. A voltage divider could read the battery directly, but it drew current even while the locker slept. We ran out of time to test a switched divider. On the next build, I would measure standby current and check the shared rail after each new subsystem goes in, while it is still easy to isolate the cause of a change."}</Text></p>
       </section>
       <section className="project-section" aria-labelledby="locker-demo">
         <h2 id="locker-demo">

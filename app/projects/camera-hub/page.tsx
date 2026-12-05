@@ -22,6 +22,11 @@ export default function RobotCameraArrayUsbHubPcb() {
         alt: "EasyEDA view of the hub’s red top copper layer, showing component footprints and traces",
         caption: "Top copper layer in EasyEDA (red)",
       }}
+      engineering={{
+        challenges: ["The board had to combine four camera connections into a single USB interface while distributing regulated power on the same two-layer PCB."],
+        tools: "EasyEDA",
+        skills: "USB 2.0 hub design, two-layer PCB layout, and power distribution",
+      }}
     >
       <section className="project-section" aria-labelledby="board-layout">
         <h2 id="board-layout"><Text>{"Board layout"}</Text></h2>

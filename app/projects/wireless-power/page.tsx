@@ -24,6 +24,11 @@ export default function WirelessPowerTransfer() {
         alt: project.imageAlt,
         caption: "Baseline resonant wireless power transfer circuit",
       }}
+      engineering={{
+        challenges: ["The PCB winding and relay-coil layouts change coupling, losses, and the power delivered to the load. I’m comparing those trade-offs in simulation for the auxiliary supply."],
+        tools: "LTspice, Ansys",
+        skills: "Resonant circuit modeling, PCB winding characterization, and loss analysis",
+      }}
     />
   );
 }

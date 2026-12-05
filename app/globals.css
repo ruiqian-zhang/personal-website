@@ -188,6 +188,9 @@ body:has(.about-photo-frame[data-stacked="true"]) { overflow-x: clip; }
 .project-body { margin-top: var(--space-6); }
 .project-section + .project-section { margin-top: var(--space-6); }
 .project-section h2 { margin-bottom: var(--space-2); }
+.project-engineering-details { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; }
+.project-engineering-details dt { color: var(--heading); font-weight: 600; }
+.project-engineering-details dd { margin: 0; }
 .project-navigation { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-top: var(--space-8); padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .project-navigation a { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: 14px; }
 .project-navigation a { text-decoration: underline; text-underline-offset: 3px; }
@@ -204,10 +207,13 @@ body:has(.about-photo-frame[data-stacked="true"]) { overflow-x: clip; }
 .project-detail > .project-figure img { max-height: 560px; width: auto; }
 .project-body .project-figure { margin-top: var(--space-3); }
 .project-data-table { margin: var(--space-3) 0 0; }
-.project-data-table-scroll { overflow-x: auto; }
-.project-data-table table { width: 100%; min-width: 33rem; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.project-data-table th, .project-data-table td { padding: 8px 12px; }
-.project-data-table th { background: var(--hover); text-wrap: balance; }
+.project-data-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.project-data-table th, .project-data-table td { padding: var(--space-1) clamp(4px, 1.5vw, 12px); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.project-data-table thead th { background: var(--hover); text-wrap: balance; overflow-wrap: anywhere; }
+.project-data-table tbody th { font-weight: 400; }
+@media (max-width: 560px) {
+  .project-data-table table { font-size: 13px; }
+}
 .project-figure figcaption, .project-data-table figcaption { margin-top: var(--space-1); color: var(--muted); font-size: 14px; line-height: 1.5; }
 .project-figure figcaption { text-align: center; }
 .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 1px solid var(--line); border-radius: 4px; background: #000; }

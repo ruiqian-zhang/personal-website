@@ -29,6 +29,15 @@ export default function Toby() {
         href: "https://devpost.com/software/toby-autonomous-bipedal-robot",
         label: "Cal Hacks submission on Devpost",
       }}
+      engineering={{
+        id: "toby-next",
+        challenges: [
+          "We started the enclosure CAD before the electronics layout was settled, and the body ended up too small for the electronics and wiring. During integration, the servo communication board shorted and damaged the leg servos. We ended the hackathon with a hardware prototype and self-balancing still to test.",
+          "For the next revision, I’d reserve space for the electronics and wiring before finalizing the enclosure and bring spare servo hardware. The first milestone is getting the legs and wheels moving reliably on their own. Then we can test closed-loop balancing on flat ground using the wheel encoders and IMU.",
+        ],
+        tools: "Fusion 360, ESP32, SimpleFOC, MPU-6050",
+        skills: "Power distribution, motor control, encoder and IMU integration, and hardware debugging",
+      }}
     >
       <section className="project-section" aria-labelledby="toby-electronics">
         <h2 id="toby-electronics"><Text>{"Power, motors, and feedback"}</Text></h2>
@@ -41,13 +50,6 @@ export default function Toby() {
           alt="TOBY hardware prototype with exposed wiring and electronics on a workbench"
           caption="The hardware prototype on the workbench during Cal Hacks"
         />
-      </section>
-      <section className="project-section" aria-labelledby="toby-next">
-        <h2 id="toby-next"><Text>{"What stopped the build"}</Text></h2>
-        <div className="prose">
-          <p><Text>{"We started the enclosure CAD before the electronics layout was settled, and the body ended up too small for the electronics and wiring. During integration, the servo communication board shorted and damaged the leg servos. We ended the hackathon with a hardware prototype and self-balancing still to test."}</Text></p>
-          <p><Text>{"For the next revision, I’d reserve space for the electronics and wiring before finalizing the enclosure and bring spare servo hardware. The first milestone is getting the legs and wheels moving reliably on their own. Then we can test closed-loop balancing on flat ground using the wheel encoders and IMU."}</Text></p>
-        </div>
       </section>
     </ProjectArticle>
   );

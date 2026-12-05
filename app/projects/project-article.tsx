@@ -23,6 +23,7 @@ export function ProjectArticle({
   intro,
   cover,
   resource,
+  engineering,
   children,
 }: {
   project: {
@@ -35,15 +36,22 @@ export function ProjectArticle({
   intro: ReactNode;
   cover: Figure;
   resource?: { href: string; label: string };
+  engineering: {
+    id?: string;
+    challenges: readonly string[];
+    tools: string;
+    skills: string;
+  };
   children?: ReactNode;
 }) {
+  const engineeringHeading = engineering.id ?? "engineering-challenges";
   return (
     <article className="project-detail">
       <header className="project-detail-header">
         <h1><Text>{project.title}</Text></h1>
-        {project.date && project.dateLabel && (
+        {project.dateLabel && (
           <p className="project-detail-meta">
-            <LocalDate date={project.date} label={project.dateLabel} />
+            {project.date ? <LocalDate date={project.date} label={project.dateLabel} /> : <Text>{project.dateLabel}</Text>}
             {project.endDate && <> – <LocalDate date={project.endDate.date} label={project.endDate.label} /></>}
           </p>
         )}
@@ -55,7 +63,23 @@ export function ProjectArticle({
         )}
       </header>
       <ProjectFigure {...cover} eager />
-      {children && <div className="project-body">{children}</div>}
+      <div className="project-body">
+        {children}
+        <section className="project-section prose" aria-labelledby={engineeringHeading}>
+          <h2 id={engineeringHeading}><Text>Engineering challenges</Text></h2>
+          {engineering.challenges.map(challenge => <p key={challenge}><Text>{challenge}</Text></p>)}
+          <dl className="project-engineering-details">
+            <div>
+              <dt><Text>Tools</Text></dt>
+              <dd><Text>{engineering.tools}</Text></dd>
+            </div>
+            <div>
+              <dt><Text>Skills</Text></dt>
+              <dd><Text>{engineering.skills}</Text></dd>
+            </div>
+          </dl>
+        </section>
+      </div>
       <ProjectNavigation slug={project.slug} />
     </article>
   );

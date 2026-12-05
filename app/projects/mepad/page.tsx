@@ -20,6 +20,11 @@ export default function MePad() {
         alt: "MePad layout drawing with a three-by-three key grid and two rotary knobs",
         caption: "First layout for the keys and rotary knobs",
       }}
+      engineering={{
+        challenges: ["The switch matrix reduced the number of controller pins needed for the keys. I added diodes to prevent ghosting and revised the microcontroller placement to improve the routing."],
+        tools: "Keyboard Layout Editor, kbfirmware.com, EasyEDA, Autodesk Fusion 360",
+        skills: "Switch matrix design, keyboard firmware, footprint design, and PCB routing",
+      }}
     >
       <section className="project-section" aria-labelledby="requirements-heading">
         <h2 id="requirements-heading"><Text>{"Design requirements"}</Text></h2>

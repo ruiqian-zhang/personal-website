@@ -23,21 +23,24 @@ function InkLine({ length, seed, transform }: { length: number; seed: number; tr
   </g>;
 }
 
-export function MenuLettering({ label, language, columns, corner, showBlankCell = false }: {
+export function MenuLettering({ label, language, columns, corner, fadeUpperRight = true, showBlankCell = false }: {
   label: string;
   language: string;
   columns: number;
   corner?: "start" | "end";
+  fadeUpperRight?: boolean;
   showBlankCell?: boolean;
 }) {
   const letters = Array.from(language === "en" ? label.toUpperCase() : label);
-  const inkColumns = language.startsWith("zh-") ? columns : Math.min(columns, letters.length + (showBlankCell ? 1 : 0));
+  const cellCount = Math.max(columns, letters.length);
+  const inkColumns = language.startsWith("zh-") ? cellCount : Math.min(cellCount, letters.length + (showBlankCell ? 1 : 0));
   const width = inkColumns * 40;
-  const fadeUpperRight = corner !== "end";
-  const fadeId = `menu-upper-right-${label.toLowerCase()}`;
+  const topExtension = corner === "start" ? 32 : 0;
+  const bottomExtension = corner === "end" ? 34 : 0;
+  const fadeId = `menu-upper-right-${label.toLowerCase().replace(/\s+/g, "-")}`;
   const seed = letters.reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
   return <span className="mobile-menu-title" lang={language} aria-hidden="true">
-    <svg className="menu-ink-grid" viewBox={`0 0 ${columns * 40} 40`} preserveAspectRatio="none" aria-hidden="true">
+    <svg className="menu-ink-grid" viewBox={`0 0 ${cellCount * 40} 40`} preserveAspectRatio="none" aria-hidden="true">
       {fadeUpperRight && <defs>
         <radialGradient id={`${fadeId}-gradient`} gradientUnits="userSpaceOnUse" cx={width} cy="0" r="64">
           <stop offset="0" stopColor="#111" />
@@ -50,11 +53,11 @@ export function MenuLettering({ label, language, columns, corner, showBlankCell 
         </mask>
       </defs>}
       <g mask={fadeUpperRight ? `url(#${fadeId}-mask)` : undefined}>
-      <InkLine length={width + (corner === "start" ? 42 : 20)} seed={seed} transform={`translate(${corner === "start" ? -32 : -10} 0)`} />
-      <InkLine length={width + (corner === "end" ? 44 : 20)} seed={seed + 17} transform="translate(-10 40)" />
+      <InkLine length={width + topExtension} seed={seed} transform={`translate(${-topExtension} 0)`} />
+      <InkLine length={width + bottomExtension} seed={seed + 17} transform="translate(0 40)" />
       {Array.from({ length: inkColumns + 1 }, (_, index) => {
-        const topBleed = corner === "start" && index === 0 ? 32 : 9 + grain(seed + index) * 3;
-        const bottomBleed = corner === "end" && index === inkColumns ? 34 : 9 + grain(seed + index + 9) * 3;
+        const topBleed = index === 0 ? topExtension : 0;
+        const bottomBleed = index === inkColumns ? bottomExtension : 0;
         return <InkLine key={index} length={40 + topBleed + bottomBleed} seed={seed + index * 23} transform={`translate(${index * 40 + (grain(seed + index * 7) - .5) * .8} -${topBleed}) rotate(90)`} />;
       })}
       {Array.from({ length: inkColumns * 7 }, (_, index) => {
@@ -65,6 +68,6 @@ export function MenuLettering({ label, language, columns, corner, showBlankCell 
       })}
       </g>
     </svg>
-    {Array.from({ length: columns }, (_, index) => <span className="mobile-menu-letter" key={index}>{letters[index]}</span>)}
+    {Array.from({ length: cellCount }, (_, index) => <span className="mobile-menu-letter" key={index}>{letters[index]}</span>)}
   </span>;
 }

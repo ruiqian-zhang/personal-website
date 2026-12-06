@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <article className="projects-page">
       <h1><Text>{"Projects"}</Text></h1>
-      <ProjectList />
+      <ProjectList showThumbnails={false} />
     </article>
   );
 }

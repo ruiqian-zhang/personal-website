@@ -6,7 +6,6 @@ import localFont from "next/font/local";
 import { SiteSearch } from "./site-search";
 import { SiteHeader } from "./site-header";
 import { ThemeToggle } from "./theme-toggle";
-import { PageTransition } from "./page-transition";
 import "./globals.css";
 
 const kyoto = localFont({
@@ -34,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main"><Text>{"Skip to content"}</Text></a>
         <div className="site-shell">
           <SiteHeader />
-          <main id="main"><PageTransition>{children}</PageTransition></main>
+          <main id="main">{children}</main>
         </div>
         <SiteSearch />
         <footer className="site-footer">

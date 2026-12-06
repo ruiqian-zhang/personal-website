@@ -129,10 +129,18 @@ export function LinkedText({ id, children }: { id: string; children: ReactNode }
   const [before, after] = t(id).split("{link}");
   return <>{before}{Children.toArray(children).find(isValidElement)}{after}</>;
 }
-export function LocalDate({ date, label }: { date: string; label: string }) {
+export function LocalDate({ date, label, shortMonth = false, compactChinese = false }: {
+  date: string;
+  label: string;
+  shortMonth?: boolean;
+  compactChinese?: boolean;
+}) {
   const { locale } = useLanguage();
+  if (compactChinese && locale.startsWith("zh-")) {
+    return <time dateTime={date}>{date.replaceAll("-", ".")}</time>;
+  }
   const formatted = locale === "en" ? label : new Intl.DateTimeFormat(locale, {
-    year: "numeric", month: locale === "th" ? "short" : "long", ...(date.length > 7 ? { day: "numeric" as const } : {}), timeZone: "UTC", calendar: locale === "th" ? "buddhist" : "gregory"
+    year: "numeric", month: shortMonth || locale === "th" ? "short" : "long", ...(date.length > 7 ? { day: "numeric" as const } : {}), timeZone: "UTC", calendar: locale === "th" ? "buddhist" : "gregory"
   }).format(new Date(date));
   return <time dateTime={date}>{formatted}</time>;
 }

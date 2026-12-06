@@ -30,7 +30,7 @@ async page => {
     check(await dialog().locator('.menu-icon-line').count() === 2, 'Menu icon does not have two strokes');
     const menuLinks = navigation().getByRole('link');
     const menuLabels = await menuLinks.evaluateAll(links => links.map(link => link.getAttribute('aria-label')));
-    check(menuLabels.join(',') === 'About,Resume,Projects', 'Unexpected mobile menu links');
+    check(menuLabels.join(',') === 'About,Resume,Projects,Rabbit Hole', 'Unexpected mobile menu links');
     const targets = await menuLinks.evaluateAll(links => links.map(link => {
       const rect = link.getBoundingClientRect();
       return { width: rect.width, height: rect.height };

@@ -53,8 +53,8 @@ export function ProjectArticle({
         <h1><Text>{project.title}</Text></h1>
         {project.dateLabel && (
           <p className="project-detail-meta">
-            {project.date ? <LocalDate date={project.date} label={project.dateLabel} /> : <Text>{project.dateLabel}</Text>}
-            {project.endDate && <> – <LocalDate date={project.endDate.date} label={project.endDate.label} /></>}
+            {project.date ? <LocalDate date={project.date} label={project.dateLabel} shortMonth /> : <Text>{project.dateLabel}</Text>}
+            {project.endDate && <> – <LocalDate {...project.endDate} shortMonth /></>}
           </p>
         )}
         <div className="prose project-intro">{intro}</div>

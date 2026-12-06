@@ -11,6 +11,7 @@ import { MenuLettering } from "./menu-lettering";
 import { SearchButton } from "./site-search";
 
 const navigation = [["/", "About"], ["/resume/", "Resume"], ["/projects/", "Projects"]] as const;
+const rabbitHoleHref = "/rabbit-hole/";
 
 function MenuIcon() {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -22,6 +23,8 @@ function MenuIcon() {
 export function SiteHeader() {
   const { locale, t } = useLanguage();
   const menuColumns = Math.max(...navigation.map(([, label]) => Array.from(t(label)).length));
+  const rabbitHoleLabel = t("Rabbit Hole");
+  const rabbitHoleRows = locale === "en" ? rabbitHoleLabel.split(" ") : [rabbitHoleLabel];
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -102,6 +105,7 @@ export function SiteHeader() {
       <div className="header-right">
         <nav aria-label={t("Main navigation")}>
           {navigation.map(([href, label]) => <Link key={href} href={href} aria-current={currentSection(href)}>{t(label)}</Link>)}
+          <Link href={rabbitHoleHref} aria-current={currentSection(rabbitHoleHref)}>{rabbitHoleLabel}</Link>
         </nav>
       </div>
       <dialog ref={dialogRef} id="mobile-navigation" className="mobile-menu" aria-label={t("Main navigation")} onKeyDown={keepFocusInside} onCancel={event => { event.preventDefault(); closeMenu(); }} onClose={event => { if (!event.currentTarget.open) setMenuOpen(false); }}>
@@ -116,16 +120,26 @@ export function SiteHeader() {
           </div>
           <nav className="mobile-menu-nav" aria-label={t("Main navigation")}>
             {navigation.map(([href, label], index) => <Link key={href} href={href} aria-label={t(label)} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
-              {locale === "th" ? <span>{t(label)}</span> : (
+              {locale === "th" ? <span className="mobile-menu-thai-title"><span>{t(label)}</span></span> : (
                 <MenuLettering
                   label={t(label)}
                   language={locale}
                   columns={menuColumns}
-                  corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined}
+                  corner={index === 0 ? "start" : undefined}
                   showBlankCell={locale === "ja" && label === "Resume"}
                 />
               )}
             </Link>)}
+            <Link href={rabbitHoleHref} aria-label={rabbitHoleLabel} aria-current={currentSection(rabbitHoleHref)} onNavigate={() => navigateFromMenu(rabbitHoleHref)}>
+              {locale === "th" ? <span className="mobile-menu-thai-title"><span>{rabbitHoleLabel}</span></span> : (
+                <span className="mobile-menu-words" aria-hidden="true">
+                  {rabbitHoleRows.map((row, index) => (
+                    <MenuLettering key={row} label={row} language={locale} columns={menuColumns}
+                      corner={index === rabbitHoleRows.length - 1 ? "end" : undefined} fadeUpperRight={false} />
+                  ))}
+                </span>
+              )}
+            </Link>
           </nav>
           <div className="mobile-menu-footer">
             <nav className="social-links" aria-label={t("Social links")}>

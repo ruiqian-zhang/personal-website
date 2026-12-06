@@ -24,6 +24,7 @@ export function ProjectArticle({
   cover,
   resource,
   engineering,
+  references,
   children,
 }: {
   project: {
@@ -42,6 +43,7 @@ export function ProjectArticle({
     tools: string;
     skills: string;
   };
+  references?: ReactNode;
   children?: ReactNode;
 }) {
   const engineeringHeading = engineering.id ?? "engineering-challenges";
@@ -79,6 +81,7 @@ export function ProjectArticle({
             </div>
           </dl>
         </section>
+        {references}
       </div>
       <ProjectNavigation slug={project.slug} />
     </article>

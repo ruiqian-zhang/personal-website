@@ -16,6 +16,11 @@ export default function MePad() {
   return (
     <ProjectArticle
       project={project}
+      outline={[
+        ["requirements-heading", "Design requirements"],
+        ["dev-log-heading", "Development log"],
+        ["engineering-challenges", "Engineering challenges"],
+      ]}
       intro={<p><Text>{"My take on a programmable USB macro keypad. I’m exploring the entire product development process, from identifying user needs to hardware design and software implementation."}</Text></p>}
       engineering={{
         challenges: ["The switch matrix reduced the number of controller pins needed for the keys. I added diodes to prevent ghosting and revised the microcontroller placement to improve the routing."],

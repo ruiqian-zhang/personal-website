@@ -64,7 +64,7 @@ for (const filename of [
   "STC89C52RC_Top.png", "STC89C52RC_Bottom.png",
   "STC89C52RC_Top_2D.png", "STC89C52RC_Bottom_2D.png",
   "Smart_Locker.jpg",
-  "Toby_CAD.jpg", "Toby_Prototype.jpg", "Wireless_Power_Circuit.png",
+  "Toby_CAD.jpg", "Toby_Prototype.jpg", "Wireless_Power_Circuit.png", "Stargaze.webp",
   "ECG_Breadboard.jpg", "ECG_Bench_Validation.jpg", "ECG_Input_Output.png",
   "ECG_Notch_Waveforms.png", "ECG_Notch_Spectrum.png",
   "ECG_Instrumentation_Schematic.png", "ECG_Band_Pass_Response.png",
@@ -74,7 +74,7 @@ for (const filename of [
 ]) {
   const name = path.parse(filename).name;
   await generate(path.join(assets, filename), `${name}.webp`, { lossless: filename.endsWith(".png") });
-  if (["Wireless_Power_Circuit.png", "MePad_PCB_Day4.png", "Camera_Hub_Top.png", "STC89C52RC_Top_2D.png", "Smart_Locker.jpg", "Toby_CAD.jpg", "ECG_Breadboard.jpg"].includes(filename)) {
+  if (["Wireless_Power_Circuit.png", "MePad_PCB_Day4.png", "Camera_Hub_Top.png", "STC89C52RC_Top_2D.png", "Smart_Locker.jpg", "Toby_CAD.jpg", "ECG_Breadboard.jpg", "Stargaze.webp"].includes(filename)) {
     for (const width of [420, 840]) {
       await generate(path.join(assets, filename), `${name}-${width}.webp`, { width, ...(filename === "Toby_CAD.jpg" ? { height: Math.round(width * 9 / 16) } : {}) });
     }

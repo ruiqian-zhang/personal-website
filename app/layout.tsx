@@ -31,8 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body><LanguageProvider>
         <a className="skip-link" href="#main"><Text>{"Skip to content"}</Text></a>
+        <SiteHeader />
         <div className="site-shell">
-          <SiteHeader />
           <main id="main">{children}</main>
         </div>
         <SiteSearch />

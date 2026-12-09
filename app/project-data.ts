@@ -26,6 +26,8 @@ import smartLockerSmall from "./generated-images/Smart_Locker-420.webp";
 import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
 import ecgBreadboardSmall from "./generated-images/ECG_Breadboard-420.webp";
 import ecgBreadboardLarge from "./generated-images/ECG_Breadboard-840.webp";
+import stargazeSmall from "./generated-images/Stargaze-420.webp";
+import stargazeLarge from "./generated-images/Stargaze-840.webp";
 
 export const projectImages = { wirelessPowerCircuit, tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
 
@@ -64,6 +66,17 @@ export const projectBySlug = {
     image: tobySmall,
     image2x: tobyLarge,
     imageAlt: "TOBY wheeled-legged robot CAD rendering",
+  },
+  stargazer: {
+    slug: "stargazer",
+    title: "Project Stargazer",
+    description: "A mission control dashboard built for NASA’s Artemis II mission.",
+    caption: "A dashboard for following Artemis II streams, mission milestones, and updates.",
+    date: "2026-04",
+    dateLabel: "Apr 2026",
+    image: stargazeSmall,
+    image2x: stargazeLarge,
+    imageAlt: "Artemis II emblem used in Project Stargazer",
   },
   locker: {
     slug: "locker",

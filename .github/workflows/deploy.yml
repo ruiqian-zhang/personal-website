@@ -30,6 +30,28 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Check out Project Stargazer
+        uses: actions/checkout@v4
+        with:
+          repository: ruiqian-zhang/mission-control
+          ref: main
+          path: stargazer-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /index.html
+            /vite.config.js
+            /public/
+            /src/
+      - name: Build Project Stargazer into the site export
+        working-directory: stargazer-source
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          node ../scripts/build-stargazer.mjs . "$GITHUB_WORKSPACE/out/stargazer"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

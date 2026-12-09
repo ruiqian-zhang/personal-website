@@ -23,6 +23,14 @@ export default function PersonalSmartLocker() {
   return (
     <ProjectArticle
       project={project}
+      outline={[
+        ["locker-controls", "Keypad input"],
+        ["locker-servo", "Servo timing"],
+        ["locker-power", "Power management"],
+        ["locker-feedback", "Lock feedback"],
+        ["locker-demo", "Circuit demo"],
+        ["locker-next", "Engineering challenges"],
+      ]}
       intro={
         <p><Text>{"Keshav Desai and I built this keypad-controlled locker for Virginia Tech’s ECE 2804 Integrated Design Project. The prototype drew about 70 µA in standby, which puts its estimated battery life at 357 days in power-down mode on a 600 mAh 9 V battery. Our target was three months."}</Text></p>
       }

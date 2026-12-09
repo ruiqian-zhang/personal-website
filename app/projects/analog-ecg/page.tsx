@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 };
 
 const metrics = [
-  ["Differential-mode gain at 10 Hz", "2,115 V/V"],
-  ["Estimated system CMRR at 10 Hz", "118.5 dB"],
-  ["System attenuation at 60 Hz, relative to 10 Hz", "32.7 dB"],
+  ["Differential gain at 10 Hz", "2,115 V/V"],
+  ["Est. CMRR at 10 Hz", "118.5 dB"],
+  ["60 Hz rejection vs. 10 Hz", "32.7 dB"],
 ];
 
 const signalChain = ["Electrodes", "Instrumentation amplifier", "Band-pass filter", "Low-pass filter", "Notch filter", "ECG output"];
@@ -62,6 +62,17 @@ export default function AnalogEcg() {
         </dl>
       </>}
       cover={{ image: breadboard, alt: project.imageAlt, caption: "Completed ECG breadboard" }}
+      outline={[
+        ["ecg-architecture", "Architecture"],
+        ["ecg-lab-9", "1. Amp & band-pass"],
+        ["ecg-lab-10", "2. Low-pass filter"],
+        ["ecg-lab-11a", "3. Notch filter"],
+        ["ecg-lab-11b", "4. ECG capture"],
+        ["ecg-results", "Results"],
+        ["ecg-limitations", "Limitations"],
+        ["ecg-debugging", "Challenges"],
+        ["ecg-references", "References"],
+      ]}
       engineering={{
         id: "ecg-debugging",
         challenges: [
@@ -70,12 +81,25 @@ export default function AnalogEcg() {
         ],
         tools: "LTspice, Digilent Analog Discovery 2, WaveForms",
         skills: "Analog circuit design, active filters, instrumentation amplifiers, signal conditioning, hardware debugging, and frequency response analysis",
+        lessons: (
+          <section className="project-lessons" aria-labelledby="ecg-learnings">
+            <h3 id="ecg-learnings"><Text>What I learned</Text></h3>
+            <p><Text>{"I learned how much common-mode rejection depends on resistor ratios. Our calculation showed that a 1% resistor mismatch could produce a measurable output even with identical inputs. On the breadboard, we trimmed the resistor ratio to minimize that common-mode gain."}</Text></p>
+            <p><Text>{"I learned to read cutoff frequency relative to the passband. On our full-system plot, the gain had fallen 3 dB at the upper cutoff and was still positive."}</Text></p>
+          </section>
+        ),
       }}
       references={
         <section className="project-section prose" aria-labelledby="ecg-references">
           <h2 id="ecg-references"><Text>References</Text></h2>
-          <p>ADInstruments. <a href="https://www.adinstruments.com/support/documentation/settings-sampling-panels-lt-ecg-and-heart-rate">Settings for Sampling Panels in Lt – ECG and Heart Rate</a>.</p>
-          <p>Anthony Atkielski et al. <a href="https://commons.wikimedia.org/wiki/File:SinusRhythmLabels.svg">SinusRhythmLabels.svg</a>. Wikimedia Commons.</p>
+          <ol className={styles.references}>
+            <li id="ecg-reference-1">
+              ADInstruments. “Settings for Sampling Panels in Lt – ECG and Heart Rate.” Accessed: Dec. 9, 2026. [Online]. Available: <a href="https://www.adinstruments.com/support/documentation/settings-sampling-panels-lt-ecg-and-heart-rate">https://www.adinstruments.com/support/documentation/settings-sampling-panels-lt-ecg-and-heart-rate</a>
+            </li>
+            <li id="ecg-reference-2">
+              A. Atkielski and atom. “SinusRhythmLabels.svg.” Wikimedia Commons. Jan. 13, 2007. Accessed: Dec. 9, 2026. [Online]. Available: <a href="https://commons.wikimedia.org/wiki/File:SinusRhythmLabels.svg">https://commons.wikimedia.org/wiki/File:SinusRhythmLabels.svg</a>
+            </li>
+          </ol>
         </section>
       }
     >
@@ -122,12 +146,12 @@ export default function AnalogEcg() {
           <ProjectFigure
             image={leadReference}
             alt="ADInstruments ECG setup with the right wrist negative, the left wrist positive, and the right lower leg connected to Earth on the Bio Amp"
-            caption="Lead I reference"
+            caption={<><Text>Lead I reference</Text>{" "}<a href="#ecg-reference-1" aria-label="Reference 1">[1]</a></>}
           />
           <ProjectFigure
             image={morphologyReference}
             alt="Schematic ECG with a small P wave, a sharp QRS complex, and a broad T wave"
-            caption="Reference ECG waveform"
+            caption={<><Text>Reference ECG waveform</Text>{" "}<a href="#ecg-reference-2" aria-label="Reference 2">[2]</a></>}
           />
         </div>
         <p><Text>{"Our recording looks inverted compared with the reference waveform. We likely swapped the two arm leads, which would reverse the sign of the amplifier’s output."}</Text></p>
@@ -171,11 +195,6 @@ export default function AnalogEcg() {
         <p><Text>{"For a next revision, I would move the circuit to a shielded PCB, use isolated acquisition, and compare simultaneous recordings with a reference ECG."}</Text></p>
       </section>
 
-      <section className="project-section prose" aria-labelledby="ecg-learnings">
-        <h2 id="ecg-learnings"><Text>What I learned</Text></h2>
-        <p><Text>{"I learned how much common-mode rejection depends on resistor ratios. Our calculation showed that a 1% resistor mismatch could produce a measurable output even with identical inputs. On the breadboard, we trimmed the resistor ratio to minimize that common-mode gain."}</Text></p>
-        <p><Text>{"I learned to read cutoff frequency relative to the passband. On our full-system plot, the gain had fallen 3 dB at the upper cutoff and was still positive."}</Text></p>
-      </section>
     </ProjectArticle>
   );
 }

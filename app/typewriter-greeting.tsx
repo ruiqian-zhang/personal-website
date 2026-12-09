@@ -50,7 +50,14 @@ export function TypewriterGreeting() {
     };
   }, [locale]);
 
-  if (locale !== "en") return <h1 className="typewriter-heading">{t("Hi, I’m Rhema Zhang.")}</h1>;
+  if (locale !== "en") {
+    const [greeting, introduction] = t("Hi, I’m Rhema Zhang.").split("\n");
+    return (
+      <h1 className="typewriter-heading">
+        <span>{greeting}{introduction && <><br />{introduction}</>}</span>
+      </h1>
+    );
+  }
 
   return (
     <h1 className="typewriter-heading">

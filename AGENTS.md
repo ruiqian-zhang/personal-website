@@ -2,6 +2,15 @@
 
 Make website changes in `C:\Users\mckra\GitHub\personal-website` by default. This is the primary website repository. `C:\Users\mckra\GitHub\website2.0` is for prototypes; use it only when the user explicitly requests prototype work.
 
+That folder is separate from this repository's `website2.0` branch, which is the default branch and deploys to ruiqian.dev on every push. `main` holds the previous site.
+
+## Project documentation
+
+- `README.md`: commands, repository layout, deployment, Project Stargazer, and unpublished work.
+- `DESIGN.md`: project article structure, adding a project, and translations.
+
+Update the relevant file when a change affects what it describes. Before pushing, run `npm run typecheck`, `node --test tests/*.test.mjs`, and `npm run build`. The build rewrites the import paths in `next-env.d.ts`; leave that change out of commits.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

@@ -14,14 +14,12 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectStargazer() {
-  const dashboardUrl = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${project.slug}/`;
-
   return (
     <ProjectArticle
       project={project}
       intro={<p><Text>I built Project Stargazer to follow Artemis II without jumping between video streams, mission updates, and a separate timeline. The dashboard puts the broadcasts, mission clock, weather at Kennedy Space Center, and crew information in one view.</Text></p>}
       cover={{ image: galleryLayout, alt: project.imageAlt, caption: "The Gallery layout shows every stream at the same size." }}
-      resource={{ href: dashboardUrl, label: "Open Project Stargazer" }}
+      resource={{ href: "https://stargazer.ruiqian.dev/", label: "Open Project Stargazer" }}
       source="https://github.com/ruiqian-zhang/mission-control"
       engineering={{
         challenges: [

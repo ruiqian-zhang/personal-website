@@ -46,8 +46,6 @@ The site runs at `http://127.0.0.1:3000`.
 | `scripts/` | Image, search, landscape, and Stargazer build scripts |
 | `vendor/shan-shui/` | Original source for the landscape generator |
 
-See [DESIGN.md](DESIGN.md) for how to write, translate, and add a project article.
-
 ## Images
 
 Image variants are generated automatically before development and production builds. Keep original portraits in `app/image-sources/` and project images in `app/project-assets/`. `npm run images` writes AVIF and WebP files to the ignored `app/generated-images/` and `public/generated-images/` directories.

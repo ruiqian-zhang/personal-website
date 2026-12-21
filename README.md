@@ -7,7 +7,7 @@ This is the source for [ruiqian.dev](https://ruiqian.dev), my personal space on 
 - **About** introduces me and features a few projects.
 - **Projects** has an article for each build, including an [analog ECG system](https://ruiqian.dev/projects/analog-ecg/), a [wheeled bipedal robot](https://ruiqian.dev/projects/toby/), and [rosu!](https://ruiqian.dev/projects/rosu/), an osu!-style version of my portfolio.
 - **Resume** shows my current resume.
-- **[Project Stargazer](https://ruiqian.dev/stargazer/)** is a dashboard I built for NASA’s Artemis II mission.
+- **[Project Stargazer](https://stargazer.ruiqian.dev/)** is a dashboard I built for NASA’s Artemis II mission.
 
 The site has light and dark themes and is available in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Thai.
 
@@ -18,7 +18,7 @@ The site uses Next.js, React, and TypeScript, with handwritten CSS. Every page i
 - **Images** are converted to WebP and AVIF during the build.
 - **Search** runs in the browser, using an index built from the finished pages and my resume.
 - **Translations** live in one file that matches each English phrase to the other five languages.
-- **Project Stargazer** is a [separate app](https://github.com/ruiqian-zhang/mission-control) that is built into the site when it deploys.
+- **Project Stargazer** is a [separate app](https://github.com/ruiqian-zhang/mission-control) with its own address.
 
 ## Structure
 
@@ -28,7 +28,7 @@ The site uses Next.js, React, and TypeScript, with handwritten CSS. Every page i
 | `app/projects/` | Project articles |
 | `app/project-assets/` | Original project images |
 | `public/` | Resume, icons, and footer artwork |
-| `scripts/` | Image, search, and Stargazer build steps |
+| `scripts/` | Image, search, and footer artwork scripts |
 | `tests/` | Tests for search, navigation, and the typewriter greeting |
 | `vendor/` | Source of the footer landscape generator |
 

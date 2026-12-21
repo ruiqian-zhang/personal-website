@@ -23,8 +23,8 @@ export default function Rosu() {
       source="https://github.com/ruiqian-zhang/rosu"
       engineering={{
         challenges: [
-          "Firefox updates the position of the music only about every 40 ms, so the notes moved in visible jumps and accurate taps could register late. The game now estimates the time between those updates, which keeps the notes smooth and in time with the music.",
-          "The first few hits of a song also dropped frames because the browser was drawing the artwork for the first time. The game now draws every sprite once on the preparation screen, before the song starts.",
+          "The biggest challenge was running the game at a high frame rate. The notes and cursor are redrawn on every frame, so I used a canvas that the browser can accelerate with the GPU. In my tests, the game held 144 frames per second in both Chrome and Firefox.",
+          "Frames still dropped on the first few hits while the artwork was being sent to the GPU. The game now draws every sprite once on the preparation screen, so everything is ready before the song starts.",
         ],
         tools: "Vanilla JavaScript, Vite, Canvas 2D, and Web Audio",
         skills: "Interface design, game development, audio, and responsive layouts",

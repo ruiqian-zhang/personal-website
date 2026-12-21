@@ -24,6 +24,7 @@ export function ProjectArticle({
   intro,
   cover,
   resource,
+  source,
   engineering,
   references,
   outline,
@@ -39,6 +40,7 @@ export function ProjectArticle({
   intro: ReactNode;
   cover?: Figure;
   resource?: { href: string; label: string };
+  source?: string;
   engineering: {
     id?: string;
     challenges?: readonly string[];
@@ -68,10 +70,19 @@ export function ProjectArticle({
           <dt><Text>Skills</Text></dt>
           <dd><Text>{engineering.skills}</Text></dd>
         </dl>
-        {resource && (
-          <a className="project-resource" href={resource.href} target="_blank" rel="noopener noreferrer">
-            <Text>{resource.label}</Text>
-          </a>
+        {(resource || source) && (
+          <div className="project-resources">
+            {resource && (
+              <a className="project-resource" href={resource.href} target="_blank" rel="noopener noreferrer">
+                <Text>{resource.label}</Text>
+              </a>
+            )}
+            {source && (
+              <a className="project-resource" href={source} target="_blank" rel="noopener noreferrer">
+                <Text>View source on GitHub</Text>
+              </a>
+            )}
+          </div>
         )}
       </header>
       {cover && <ProjectFigure {...cover} eager />}

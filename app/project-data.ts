@@ -26,8 +26,8 @@ import smartLockerSmall from "./generated-images/Smart_Locker-420.webp";
 import smartLockerLarge from "./generated-images/Smart_Locker-840.webp";
 import ecgBreadboardSmall from "./generated-images/ECG_Breadboard-420.webp";
 import ecgBreadboardLarge from "./generated-images/ECG_Breadboard-840.webp";
-import stargazeSmall from "./generated-images/Stargaze-420.webp";
-import stargazeLarge from "./generated-images/Stargaze-840.webp";
+import stargazerSmall from "./generated-images/Stargazer_Gallery-420.webp";
+import stargazerLarge from "./generated-images/Stargazer_Gallery-840.webp";
 import rosuSmall from "./generated-images/Rosu_Selector-420.webp";
 import rosuLarge from "./generated-images/Rosu_Selector-840.webp";
 
@@ -87,9 +87,9 @@ export const projectBySlug = {
     caption: "A dashboard for following Artemis II streams, mission milestones, and updates.",
     date: "2026-04",
     dateLabel: "Apr 2026",
-    image: stargazeSmall,
-    image2x: stargazeLarge,
-    imageAlt: "Artemis II emblem used in Project Stargazer",
+    image: stargazerSmall,
+    image2x: stargazerLarge,
+    imageAlt: "Project Stargazer in the Gallery layout, with four mission replays beside the weather, timeline, and crew panels",
   },
   locker: {
     slug: "locker",

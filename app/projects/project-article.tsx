@@ -41,7 +41,7 @@ export function ProjectArticle({
   resource?: { href: string; label: string };
   engineering: {
     id?: string;
-    challenges: readonly string[];
+    challenges?: readonly string[];
     lessons?: ReactNode;
     tools: string;
     skills: string;
@@ -77,11 +77,13 @@ export function ProjectArticle({
       {cover && <ProjectFigure {...cover} eager />}
       <div className="project-body">
         {children}
-        <section className="project-section prose" aria-labelledby={engineeringHeading}>
-          <h2 id={engineeringHeading}><Text>Engineering challenges</Text></h2>
-          {engineering.challenges.map(challenge => <p key={challenge}><Text>{challenge}</Text></p>)}
-          {engineering.lessons}
-        </section>
+        {engineering.challenges && (
+          <section className="project-section prose" aria-labelledby={engineeringHeading}>
+            <h2 id={engineeringHeading}><Text>Engineering challenges</Text></h2>
+            {engineering.challenges.map(challenge => <p key={challenge}><Text>{challenge}</Text></p>)}
+            {engineering.lessons}
+          </section>
+        )}
         {references}
       </div>
       <ProjectNavigation slug={project.slug} />

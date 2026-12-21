@@ -2355,5 +2355,138 @@
     "インターフェース設計、ゲーム開発、オーディオ、レスポンシブレイアウト",
     "인터페이스 설계, 게임 개발, 오디오, 반응형 레이아웃",
     "การออกแบบอินเทอร์เฟซ การพัฒนาเกม เสียง และเลย์เอาต์แบบ responsive"
+  ],
+  "A dashboard for following Artemis II streams, mission milestones, and updates.": [
+    "用于关注 Artemis II 直播、任务节点和最新动态的仪表板。",
+    "用來追蹤 Artemis II 直播、任務節點和最新消息的儀表板。",
+    "Artemis IIの配信、ミッションの節目、最新情報を追うためのダッシュボード。",
+    "Artemis II 중계, 임무 단계, 최신 소식을 따라가기 위한 대시보드.",
+    "แดชบอร์ดสำหรับติดตามการถ่ายทอดสด ช่วงสำคัญของภารกิจ และข่าวสารของ Artemis II"
+  ],
+  "I built Project Stargazer to follow Artemis II without jumping between video streams, mission updates, and a separate timeline. The dashboard puts the broadcasts, mission clock, weather at Kennedy Space Center, and crew information in one view.": [
+    "我制作 Project Stargazer，是为了在关注 Artemis II 时不必在视频直播、任务动态和单独的时间线之间来回切换。这个仪表板把直播、任务时钟、肯尼迪航天中心的天气和航天员信息集中在同一个画面里。",
+    "我製作 Project Stargazer，是為了在追蹤 Artemis II 時，不必在影片直播、任務消息和另外的時間軸之間來回切換。這個儀表板把直播、任務時鐘、甘迺迪太空中心的天氣和太空人資訊集中在同一個畫面裡。",
+    "動画配信、ミッションの最新情報、別のタイムラインを行き来せずにArtemis IIを追えるように、Project Stargazerを作りました。中継、ミッションクロック、ケネディ宇宙センターの天気、クルーの情報を1つの画面にまとめています。",
+    "영상 중계, 임무 소식, 별도의 타임라인을 오가지 않고 Artemis II를 따라갈 수 있도록 Project Stargazer를 만들었습니다. 중계 영상, 임무 시계, 케네디 우주센터의 날씨, 승무원 정보를 한 화면에 모았습니다.",
+    "ผมสร้าง Project Stargazer เพื่อติดตาม Artemis II โดยไม่ต้องสลับไปมาระหว่างวิดีโอถ่ายทอดสด ข่าวภารกิจ และไทม์ไลน์ที่แยกกัน แดชบอร์ดนี้รวมการถ่ายทอดสด นาฬิกาภารกิจ สภาพอากาศที่ศูนย์อวกาศเคนเนดี และข้อมูลลูกเรือไว้ในหน้าจอเดียว"
+  ],
+  "Open Project Stargazer": [
+    "打开 Project Stargazer",
+    "開啟 Project Stargazer",
+    "Project Stargazerを開く",
+    "Project Stargazer 열기",
+    "เปิด Project Stargazer"
+  ],
+  "The mission timeline supports touch, mouse, and trackpad input. It carries momentum after a drag and snaps to the nearest milestone.": [
+    "任务时间线支持触摸、鼠标和触控板操作。拖动后会带着惯性继续滑动，并自动对齐到最近的任务节点。",
+    "任務時間軸支援觸控、滑鼠和觸控板操作。拖曳後會帶著慣性繼續滑動，並自動對齊到最近的任務節點。",
+    "ミッションのタイムラインは、タッチ、マウス、トラックパッドで操作できます。ドラッグすると慣性で動き続け、最も近い節目に吸着します。",
+    "임무 타임라인은 터치, 마우스, 트랙패드로 조작할 수 있습니다. 드래그한 뒤 관성으로 계속 움직이다가 가장 가까운 임무 단계에 맞춰 멈춥니다.",
+    "ไทม์ไลน์ภารกิจรองรับการสัมผัส เมาส์ และแทร็กแพด หลังลากแล้วจะเลื่อนต่อด้วยแรงเฉื่อย และหยุดตรงช่วงสำคัญที่ใกล้ที่สุด"
+  ],
+  "The news and weather panels update independently, so a slow or unavailable feed does not block the rest of the dashboard.": [
+    "新闻面板和天气面板各自独立更新，因此某个数据源变慢或不可用时，不会影响仪表板的其他部分。",
+    "新聞面板和天氣面板各自獨立更新，因此某個資料來源變慢或無法使用時，不會影響儀表板的其他部分。",
+    "ニュースと天気のパネルは個別に更新されるため、どちらかのフィードが遅い場合や利用できない場合でも、ダッシュボードの他の部分は止まりません。",
+    "뉴스 패널과 날씨 패널은 따로 업데이트되므로, 한쪽 피드가 느리거나 사용할 수 없어도 대시보드의 나머지 부분은 멈추지 않습니다.",
+    "แผงข่าวและแผงสภาพอากาศอัปเดตแยกกัน ดังนั้นหากแหล่งข้อมูลใดช้าหรือใช้งานไม่ได้ ส่วนอื่นของแดชบอร์ดก็ยังทำงานต่อได้"
+  ],
+  "React, Vite, SVG, YouTube embeds, and Open-Meteo": [
+    "React、Vite、SVG、YouTube 嵌入播放器和 Open-Meteo",
+    "React、Vite、SVG、YouTube 嵌入播放器和 Open-Meteo",
+    "React、Vite、SVG、YouTube埋め込み、Open-Meteo",
+    "React, Vite, SVG, YouTube 임베드, Open-Meteo",
+    "React, Vite, SVG, วิดีโอฝังจาก YouTube และ Open-Meteo"
+  ],
+  "Responsive layouts, pointer interactions, and data fetching": [
+    "响应式布局、指针交互和数据获取",
+    "響應式版面、指標互動和資料擷取",
+    "レスポンシブレイアウト、ポインター操作、データ取得",
+    "반응형 레이아웃, 포인터 상호작용, 데이터 가져오기",
+    "เลย์เอาต์แบบ responsive การโต้ตอบด้วยพอยน์เตอร์ และการดึงข้อมูล"
+  ],
+  "Dashboard layouts": [
+    "仪表板布局",
+    "儀表板版面",
+    "ダッシュボードのレイアウト",
+    "대시보드 레이아웃",
+    "เลย์เอาต์ของแดชบอร์ด"
+  ],
+  "Gallery and Triple make it easier to watch several streams side by side. Focused and Cinema give one stream most of the space while keeping the others within reach.": [
+    "Gallery 和 Triple 布局便于并排观看多个直播。Focused 和 Cinema 布局把大部分空间留给一个直播，其他直播仍然触手可及。",
+    "Gallery 和 Triple 版面方便並排觀看多個直播。Focused 和 Cinema 版面把大部分空間留給一個直播，其他直播仍然隨手可及。",
+    "GalleryとTripleでは、複数の配信を並べて見やすくなります。FocusedとCinemaでは、1つの配信を大きく表示しながら、他の配信もすぐ見られる位置に残します。",
+    "Gallery와 Triple은 여러 중계를 나란히 보기 편한 레이아웃입니다. Focused와 Cinema는 한 중계를 크게 보여 주면서 나머지도 바로 볼 수 있게 둡니다.",
+    "Gallery และ Triple ช่วยให้ดูหลายสตรีมเคียงข้างกันได้ง่ายขึ้น ส่วน Focused และ Cinema ให้พื้นที่ส่วนใหญ่กับสตรีมเดียว โดยยังเข้าถึงสตรีมอื่นได้ทันที"
+  ],
+  "Project Stargazer in the Gallery layout, with four mission replays beside the weather, timeline, and crew panels": [
+    "Project Stargazer 的 Gallery 布局，四个任务回放旁边是天气、时间线和航天员面板",
+    "Project Stargazer 的 Gallery 版面，四個任務重播旁邊是天氣、時間軸和太空人面板",
+    "4つのミッションのリプレイの横に、天気、タイムライン、クルーのパネルが並ぶProject StargazerのGalleryレイアウト",
+    "임무 다시보기 영상 네 개 옆에 날씨, 타임라인, 승무원 패널이 있는 Project Stargazer의 Gallery 레이아웃",
+    "Project Stargazer ในเลย์เอาต์ Gallery แสดงวิดีโอย้อนหลังของภารกิจสี่รายการ ข้างแผงสภาพอากาศ ไทม์ไลน์ และลูกเรือ"
+  ],
+  "The Gallery layout shows every stream at the same size.": [
+    "Gallery 布局以相同大小显示所有视频。",
+    "Gallery 版面以相同大小顯示所有影片。",
+    "Galleryレイアウトでは、すべての配信が同じ大きさで表示されます。",
+    "Gallery 레이아웃은 모든 영상을 같은 크기로 보여 줍니다.",
+    "เลย์เอาต์ Gallery แสดงทุกสตรีมในขนาดเท่ากัน"
+  ],
+  "Project Stargazer in the Cinema layout, with one large liftoff replay above three smaller streams": [
+    "Project Stargazer 的 Cinema 布局，上方是大画面的发射回放，下方是三个较小的视频",
+    "Project Stargazer 的 Cinema 版面，上方是大畫面的發射重播，下方是三個較小的影片",
+    "大きな打ち上げのリプレイの下に、小さな配信が3つ並ぶProject StargazerのCinemaレイアウト",
+    "큰 발사 다시보기 영상 아래에 작은 영상 세 개가 있는 Project Stargazer의 Cinema 레이아웃",
+    "Project Stargazer ในเลย์เอาต์ Cinema แสดงวิดีโอการปล่อยจรวดขนาดใหญ่เหนือสตรีมขนาดเล็กสามรายการ"
+  ],
+  "The Cinema layout enlarges one stream and keeps the rest below it.": [
+    "Cinema 布局放大一个视频，其余视频排在下方。",
+    "Cinema 版面放大一個影片，其餘影片排在下方。",
+    "Cinemaレイアウトでは、1つの配信を大きく表示し、残りをその下に並べます。",
+    "Cinema 레이아웃은 영상 하나를 크게 보여 주고 나머지는 그 아래에 둡니다.",
+    "เลย์เอาต์ Cinema ขยายสตรีมหนึ่งรายการ และวางรายการที่เหลือไว้ด้านล่าง"
+  ],
+  "Mission timeline panel showing splashdown highlighted at T+9d 1h 32m on a curved path": [
+    "任务时间线面板，弧形轨迹上突出显示 T+9d 1h 32m 的溅落节点",
+    "任務時間軸面板，弧形軌跡上醒目標示 T+9d 1h 32m 的濺落節點",
+    "曲線上でT+9d 1h 32mの着水が強調表示されたミッションタイムラインのパネル",
+    "곡선 경로에서 T+9d 1h 32m의 착수 시점이 강조된 임무 타임라인 패널",
+    "แผงไทม์ไลน์ภารกิจที่เน้นการลงจอดในทะเลที่ T+9d 1h 32m บนเส้นโค้ง"
+  ],
+  "The mission timeline ends at splashdown.": [
+    "任务时间线以溅落作为终点。",
+    "任務時間軸以濺落作為終點。",
+    "ミッションのタイムラインは着水で終わります。",
+    "임무 타임라인은 착수로 끝납니다.",
+    "ไทม์ไลน์ภารกิจสิ้นสุดที่การลงจอดในทะเล"
+  ],
+  "rosu! main menu with purple play, orange support, green browse, and pink exit buttons beside the rosu! logo": [
+    "rosu! 主菜单，rosu! 标志旁边是紫色的 play、橙色的 support、绿色的 browse 和粉色的 exit 按钮",
+    "rosu! 主選單，rosu! 標誌旁邊是紫色的 play、橘色的 support、綠色的 browse 和粉紅色的 exit 按鈕",
+    "rosu!のロゴの横に、紫のplay、オレンジのsupport、緑のbrowse、ピンクのexitボタンが並ぶメインメニュー",
+    "rosu! 로고 옆에 보라색 play, 주황색 support, 초록색 browse, 분홍색 exit 버튼이 있는 메인 메뉴",
+    "เมนูหลักของ rosu! มีปุ่ม play สีม่วง support สีส้ม browse สีเขียว และ exit สีชมพู อยู่ข้างโลโก้ rosu!"
+  ],
+  "The main menu in rosu!": [
+    "rosu! 的主菜单",
+    "rosu! 的主選單",
+    "rosu!のメインメニュー",
+    "rosu!의 메인 메뉴",
+    "เมนูหลักใน rosu!"
+  ],
+  "Firefox updates the position of the music only about every 40 ms, so the notes moved in visible jumps and accurate taps could register late. The game now estimates the time between those updates, which keeps the notes smooth and in time with the music.": [
+    "Firefox 大约每 40 毫秒才更新一次音乐的播放位置，所以音符会明显地一跳一跳地移动，准确的点击也可能被判定为偏晚。现在游戏会估算两次更新之间的时间，让音符移动流畅，并与音乐保持同步。",
+    "Firefox 大約每 40 毫秒才更新一次音樂的播放位置，所以音符會明顯地一跳一跳地移動，準確的點擊也可能被判定為偏晚。現在遊戲會估算兩次更新之間的時間，讓音符移動流暢，並與音樂保持同步。",
+    "Firefoxでは音楽の再生位置が約40ミリ秒ごとにしか更新されないため、ノーツが目に見えて飛び飛びに動き、正確なタップも遅れて判定されることがありました。現在は更新と更新の間の時間をゲーム側で推定し、ノーツを滑らかに、音楽に合わせて動かしています。",
+    "Firefox는 음악 재생 위치를 약 40밀리초마다 한 번만 갱신하기 때문에, 노트가 눈에 띄게 끊겨 움직이고 정확한 탭도 늦게 판정될 수 있었습니다. 이제 게임이 갱신 사이의 시간을 추정해 노트가 음악에 맞춰 부드럽게 움직입니다.",
+    "Firefox อัปเดตตำแหน่งของเพลงเพียงประมาณทุก 40 มิลลิวินาที โน้ตจึงขยับเป็นจังหวะกระตุกอย่างเห็นได้ชัด และการกดที่แม่นยำก็อาจถูกตัดสินว่าช้า ตอนนี้เกมจะประมาณเวลาระหว่างการอัปเดตแต่ละครั้ง ทำให้โน้ตเคลื่อนที่ลื่นไหลและตรงกับเพลง"
+  ],
+  "The first few hits of a song also dropped frames because the browser was drawing the artwork for the first time. The game now draws every sprite once on the preparation screen, before the song starts.": [
+    "歌曲开头的几次击打也会掉帧，因为浏览器是第一次绘制这些图像。现在游戏会在歌曲开始前的准备画面中，先把所有图像绘制一遍。",
+    "歌曲開頭的幾次打擊也會掉幀，因為瀏覽器是第一次繪製這些圖像。現在遊戲會在歌曲開始前的準備畫面中，先把所有圖像繪製一遍。",
+    "曲の最初の数ヒットでも、ブラウザが画像を初めて描画するためにフレーム落ちが起きていました。現在は曲が始まる前の準備画面で、すべての画像を一度描画しておきます。",
+    "곡의 처음 몇 번의 타격에서도 브라우저가 이미지를 처음 그리느라 프레임이 떨어졌습니다. 이제 곡이 시작되기 전 준비 화면에서 모든 이미지를 한 번씩 미리 그립니다.",
+    "การกดไม่กี่ครั้งแรกของเพลงก็เคยเฟรมตกเช่นกัน เพราะเบราว์เซอร์เพิ่งวาดภาพเหล่านั้นเป็นครั้งแรก ตอนนี้เกมจะวาดภาพทั้งหมดไว้ก่อนหนึ่งรอบในหน้าจอเตรียมตัว ก่อนเพลงเริ่ม"
   ]
 }

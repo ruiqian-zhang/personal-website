@@ -263,7 +263,8 @@ body:has(.about-photo-frame[data-stacked="true"]) { overflow-x: clip; }
 .project-figure figcaption, .project-data-table figcaption { margin-top: var(--space-1); color: var(--muted); font-size: 14px; line-height: 1.5; }
 .project-figure figcaption { text-align: center; }
 .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 1px solid var(--line); border-radius: 4px; background: #000; }
-.project-resource { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-1); }
+.project-resources { display: flex; flex-wrap: wrap; column-gap: var(--space-3); margin-top: var(--space-1); }
+.project-resource { display: inline-flex; align-items: center; min-height: 44px; }
 .prose p + p, .project-body .project-figure + p { margin-top: var(--space-3); }
 .prose p a, .project-figure figcaption a, .project-notes a, .not-found-content p a { margin-inline: 0.12em; }
 .university-link { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }

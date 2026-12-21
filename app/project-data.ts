@@ -28,10 +28,23 @@ import ecgBreadboardSmall from "./generated-images/ECG_Breadboard-420.webp";
 import ecgBreadboardLarge from "./generated-images/ECG_Breadboard-840.webp";
 import stargazeSmall from "./generated-images/Stargaze-420.webp";
 import stargazeLarge from "./generated-images/Stargaze-840.webp";
+import rosuSmall from "./generated-images/Rosu_Selector-420.webp";
+import rosuLarge from "./generated-images/Rosu_Selector-840.webp";
 
 export const projectImages = { wirelessPowerCircuit, tobyCad, tobyPrototype, layout, matrix, schematic, placement, routing, revisedRouting, cameraHubTop, cameraHubBottom, developmentBoardTop, developmentBoardBottom, smartLocker };
 
 export const projectBySlug = {
+  rosu: {
+    slug: "rosu",
+    title: "rosu!",
+    description: "An osu!-style menu for browsing my projects and playing beatmaps.",
+    caption: "An osu!-style menu for browsing my projects and playing beatmaps.",
+    date: "2026-12-17",
+    dateLabel: "Dec 17, 2026",
+    image: rosuSmall,
+    image2x: rosuLarge,
+    imageAlt: "rosu! project selector with a list of projects and beatmaps beside details for the selected project",
+  },
   "analog-ecg": {
     slug: "analog-ecg",
     title: "Analog Electrocardiogram (ECG) System",

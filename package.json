@@ -10,7 +10,8 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "postbuild": "node scripts/search-index.mjs",
-    "search:index": "node scripts/search-index.mjs"
+    "search:index": "node scripts/search-index.mjs",
+    "fonts": "node scripts/language-fonts.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SocialIcon } from "./social-icon";
-import { MenuLettering } from "./menu-lettering";
+import { MenuLettering, PencilRules } from "./menu-lettering";
 import { SearchButton } from "./site-search";
 
 const navigation = [["/", "About"], ["/resume/", "Resume"], ["/projects/", "Projects"]] as const;
@@ -116,12 +116,12 @@ export function SiteHeader() {
           </div>
           <nav className="mobile-menu-nav" aria-label={t("Main navigation")}>
             {navigation.map(([href, label], index) => <Link key={href} href={href} aria-label={t(label)} aria-current={currentSection(href)} onNavigate={() => navigateFromMenu(href)}>
-              {locale === "th" ? <span className="mobile-menu-thai-title"><span>{t(label)}</span></span> : (
+              {locale === "th" ? <span className="mobile-menu-thai-title"><PencilRules label={label} /><span>{t(label)}</span></span> : (
                 <MenuLettering
                   label={t(label)}
                   language={locale}
                   columns={menuColumns}
-                  corner={index === 0 ? "start" : undefined}
+                  corner={index === 0 ? "start" : index === navigation.length - 1 ? "end" : undefined}
                   showBlankCell={locale === "ja" && label === "Resume"}
                 />
               )}

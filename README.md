@@ -35,5 +35,7 @@ The site uses Next.js, React, and TypeScript, with handwritten CSS. Every page i
 ## Credits
 
 - Headings are set in [PP Kyoto](https://pangrampangram.com/products/kyoto) by Pangram Pangram.
+- Thai text uses [Trirong](https://fonts.google.com/specimen/Trirong) and [IBM Plex Sans Thai Looped](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai+Looped), licensed under the SIL Open Font License ([Trirong](app/fonts/Trirong-OFL.txt), [IBM Plex](app/fonts/IBMPlexSansThaiLooped-OFL.txt)).
+- Chinese text uses [Noto Serif and Noto Sans](https://fonts.google.com/noto), and Korean headings use Noto Serif, licensed under the SIL Open Font License ([Serif](app/fonts/NotoSerif-OFL.txt), [Sans](app/fonts/NotoSans-OFL.txt)).
 - Social icons are from [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2), licensed under [CC BY 4.0](public/icons/FONT-AWESOME-LICENSE.txt).
 - The footer landscape was made with [Shan, Shui](https://github.com/LingDong-/shan-shui-inf) by Lingdong Huang, licensed under [MIT](vendor/shan-shui/LICENSE.txt).

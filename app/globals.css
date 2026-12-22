@@ -1,5 +1,21 @@
+/* Browsers download these only when a page shows that language. The Thai files hold Thai letters only. */
+@font-face { font-family: "Trirong Thai"; src: url("./fonts/Trirong-Regular-Thai.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "Plex Thai Looped"; src: url("./fonts/IBMPlexSansThaiLooped-Regular-Thai.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "Plex Thai Looped"; src: url("./fonts/IBMPlexSansThaiLooped-SemiBold-Thai.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+
+/* Chinese and Korean files hold only the characters the site uses. Refresh them with npm run fonts. */
+@font-face { font-family: "Site Serif SC"; src: url("./fonts/NotoSerifSC.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Site Serif SC Greeting"; src: url("./fonts/NotoSerifSC-Greeting.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Site Serif TC"; src: url("./fonts/NotoSerifTC.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Site Serif KR"; src: url("./fonts/NotoSerifKR.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Site Sans SC"; src: url("./fonts/NotoSansSC-1.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2E80-6BFF; }
+@font-face { font-family: "Site Sans SC"; src: url("./fonts/NotoSansSC-2.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+6C00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Site Sans TC"; src: url("./fonts/NotoSansTC-1.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2E80-6BFF; }
+@font-face { font-family: "Site Sans TC"; src: url("./fonts/NotoSansTC-2.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+6C00-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+
 :root {
   --font-heading: var(--font-kyoto), Georgia, "Times New Roman", serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --section-heading-size: 24px;
   --entry-heading-size: 18px;
   --bg: #f6f5f2;
@@ -21,6 +37,23 @@
   color-scheme: light;
 }
 
+html:lang(zh-Hans) {
+  --font-heading: "Site Serif SC", var(--font-kyoto), Georgia, "Times New Roman", serif;
+  --font-body: "Site Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+html:lang(zh-Hant) {
+  --font-heading: "Site Serif TC", var(--font-kyoto), Georgia, "Times New Roman", serif;
+  --font-body: "Site Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+html:lang(ko) {
+  --font-heading: "Site Serif KR", var(--font-kyoto), Georgia, "Times New Roman", serif;
+}
+html:lang(th) {
+  --font-heading: "Trirong Thai", var(--font-kyoto), Georgia, "Times New Roman", serif;
+  --font-body: "Plex Thai Looped", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+html:lang(th) :is(h1, h2, h3), html:lang(th) .mobile-menu-thai-title { letter-spacing: .01em; }
+
 :root[data-theme="dark"] {
   --bg: #0d0d0d;
   --fg: #b0b0b0;
@@ -39,7 +72,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
@@ -131,15 +164,14 @@ body:has(.about-photo-frame[data-stacked="true"]) { overflow-x: clip; }
 .about-photo-frame picture { display: contents; }
 .about-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-photo-portrait { object-position: 66% 70%; transform: scale(1.6); transform-origin: 95% 35%; }
-.about-intro h1 { font-size: clamp(40px, 5.4vw, 60px); letter-spacing: -1.5px; margin-bottom: var(--space-2); }
+.about-intro h1 { font-size: clamp(40px, 5.4vw, 60px); letter-spacing: -1.5px; margin-bottom: 0; }
 .typewriter-heading { display: grid; min-width: 0; }
 .typewriter-heading > .typewriter-reserve, .typewriter-heading > .typewriter-text, .typewriter-heading > noscript { grid-area: 1 / 1; overflow-wrap: anywhere; text-wrap: initial; }
 .typewriter-reserve { visibility: hidden; pointer-events: none; }
 .typewriter-reserve::after { content: ""; display: inline-block; width: 6px; }
-.typewriter-heading [lang="zh-Hans"] { font-family: var(--font-kyoto), "Noto Serif CJK SC", "Songti SC", SimSun, serif; letter-spacing: 0; }
+.typewriter-heading [lang="zh-Hans"] { font-family: "Site Serif SC Greeting", var(--font-kyoto), "Songti SC", SimSun, serif; letter-spacing: 0; }
 .typewriter-text::after { content: ""; display: inline-block; width: 2px; height: .85em; margin-left: 4px; vertical-align: -.03em; background: currentColor; animation: typewriter-caret 1s steps(1) infinite; }
 @keyframes typewriter-caret { 50% { opacity: 0; } }
-.about-subtitle { color: var(--muted); line-height: 1.5; }
 .about-projects, .timeline-section { margin-top: var(--space-6); }
 .rabbit-hole-week { margin-bottom: 4px; color: var(--muted); font-size: 14px; }
 .about-projects-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-2); }
@@ -355,28 +387,21 @@ body:has(.about-photo-frame[data-stacked="true"]) { overflow-x: clip; }
     grid-template-columns: minmax(0, 1fr);
     align-items: baseline;
     inline-size: min(100%, calc(8 * var(--letter-cell)));
-    font-family: "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+    font-family: var(--font-heading);
     line-height: 1.3;
   }
-  .mobile-menu-thai-title::before, .mobile-menu-thai-title > span { grid-area: 1 / 1; }
-  .mobile-menu-thai-title::before {
-    content: "";
-    block-size: var(--thai-rule-height);
-    color: var(--muted);
-    border-block: 1px solid;
-    background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
-    opacity: .55;
-  }
-  .mobile-menu-thai-title > span { padding-inline: .35em; }
-  .mobile-menu-nav a[aria-current] .mobile-menu-thai-title::before { opacity: .85; }
+  .menu-pencil-rules, .mobile-menu-thai-title > span { grid-area: 1 / 1; }
+  .menu-pencil-rules { inline-size: 100%; block-size: var(--thai-rule-height); overflow: visible; color: var(--muted); fill: currentColor; opacity: .6; pointer-events: none; }
+  .mobile-menu-thai-title > span { padding-inline: .35em; text-align: center; }
+  .mobile-menu-nav a[aria-current] .menu-pencil-rules { opacity: .8; }
   .mobile-menu-words { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--letter-cell) / 3); }
   .mobile-menu-title { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--letter-cell); flex-shrink: 0; }
   .mobile-menu-letter { position: relative; display: grid; place-items: center; width: var(--letter-cell); height: var(--letter-cell); }
   .mobile-menu-title:not(:lang(en)) { font-size: calc(var(--letter-cell) * .74); }
-  .mobile-menu-title:lang(zh-Hans) { font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
-  .mobile-menu-title:lang(zh-Hant) { font-family: "Noto Serif CJK TC", "Songti TC", PMingLiU, serif; }
+  .mobile-menu-title:lang(zh-Hans) { font-family: "Site Serif SC", "Songti SC", SimSun, serif; }
+  .mobile-menu-title:lang(zh-Hant) { font-family: "Site Serif TC", "Songti TC", PMingLiU, serif; }
   .mobile-menu-title:lang(ja) { font-family: "Noto Serif CJK JP", "Yu Mincho", "Hiragino Mincho ProN", serif; }
-  .mobile-menu-title:lang(ko) { font-family: "Noto Serif CJK KR", "AppleMyungjo", Batang, serif; }
+  .mobile-menu-title:lang(ko) { font-family: "Site Serif KR", "AppleMyungjo", Batang, serif; }
   .menu-ink-grid { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--fg); fill: currentColor; opacity: .58; pointer-events: none; }
   .mobile-menu-nav a[aria-current] .menu-ink-grid { opacity: .85; }
   .mobile-menu-nav svg { flex-shrink: 0; }

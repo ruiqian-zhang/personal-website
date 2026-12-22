@@ -389,6 +389,7 @@ body:has(.about-photo-frame[data-stacked="true"]) { overflow-x: clip; }
   .mobile-menu-nav { --letter-cell: clamp(28px, 7.8vw, 40px); --menu-label-size: clamp(24px, 6.5vw, 34px); flex-direction: column; align-items: stretch; gap: var(--letter-cell); padding-top: clamp(var(--space-3), 5svh, var(--space-6)); }
   .mobile-menu-nav a { justify-content: center; gap: var(--space-2); min-height: max(44px, var(--letter-cell)); padding-block: 0; font-family: var(--font-heading); font-size: var(--menu-label-size); line-height: 1; }
   .mobile-menu-nav a[aria-current] { font-weight: 400; }
+  .mobile-menu-nav a[href]:is(:focus-visible, :active) { text-decoration: none; }
   .mobile-menu-nav:lang(th) { --thai-rule-height: calc(1.04 * var(--menu-label-size)); gap: var(--thai-rule-height); }
   .mobile-menu-nav:lang(th) a { block-size: calc(2 * var(--thai-rule-height)); }
   .mobile-menu-thai-title {

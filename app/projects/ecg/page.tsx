@@ -19,7 +19,7 @@ import { projectBySlug } from "../../project-data";
 import { ProjectArticle, ProjectFigure } from "../project-article";
 import styles from "./page.module.css";
 
-const project = projectBySlug["analog-ecg"];
+const project = projectBySlug["ecg"];
 
 export const metadata: Metadata = {
   title: project.title,

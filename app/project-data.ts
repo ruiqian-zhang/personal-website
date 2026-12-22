@@ -45,8 +45,8 @@ export const projectBySlug = {
     image2x: rosuLarge,
     imageAlt: "rosu! project selector with a list of projects and beatmaps beside details for the selected project",
   },
-  "analog-ecg": {
-    slug: "analog-ecg",
+  "ecg": {
+    slug: "ecg",
     title: "Analog Electrocardiogram (ECG) System",
     description: "Low-noise biomedical signal acquisition and analog signal conditioning",
     caption: "A breadboard ECG front end with 2,115 V/V gain and 60 Hz power-line rejection.",
@@ -57,8 +57,8 @@ export const projectBySlug = {
     image2x: ecgBreadboardLarge,
     imageAlt: "Assembled analog ECG breadboard with electrode leads",
   },
-  "wireless-power": {
-    slug: "wireless-power",
+  "wpt": {
+    slug: "wpt",
     title: "Series–Series Wireless Power Transfer",
     description: "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.",
     caption: "Work in progress at CPES on a wireless auxiliary supply for gate drivers and sensors.",
@@ -124,9 +124,9 @@ export const projectBySlug = {
     image2x: cameraHubLarge,
     imageAlt: "Top copper layer of the camera hub PCB, shown in red",
   },
-  "dev-board": {
-    slug: "dev-board",
-    title: "Microcontroller Development Board",
+  "mcu-board": {
+    slug: "mcu-board",
+    title: "51-pin Microcontroller Board",
     description: "A two-layer development board for the STC89C52RC microcontroller, designed in EasyEDA and hand-soldered.",
     caption: "My first printed circuit board, designed and hand-soldered.",
     date: "2025-02",

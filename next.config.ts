@@ -18,7 +18,5 @@ const withMDX = createMDX({
 
 export default (phase: string) => withMDX({
   ...nextConfig,
-  ...(phase === PHASE_DEVELOPMENT_SERVER
-    ? { rewrites: async () => [{ source: "/stargazer/", destination: "/stargazer/index.html" }] }
-    : { output: "export" }),
+  ...(phase === PHASE_DEVELOPMENT_SERVER ? {} : { output: "export" }),
 });

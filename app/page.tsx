@@ -23,7 +23,7 @@ const aboutPhotos = [
   { image: columnsPhoto, alt: "Rhema Zhang between stone columns" },
 ];
 const featuredProjects = [
-  projectBySlug["analog-ecg"],
+  projectBySlug["ecg"],
   projectBySlug.toby,
   projectBySlug.locker,
   projectBySlug.mepad,

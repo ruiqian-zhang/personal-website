@@ -5,7 +5,7 @@ This is the source for [ruiqian.dev](https://ruiqian.dev), my personal space on 
 ## What’s inside
 
 - **About** introduces me and features a few projects.
-- **Projects** has an article for each build, including an [analog ECG system](https://ruiqian.dev/projects/analog-ecg/), a [wheeled bipedal robot](https://ruiqian.dev/projects/toby/), and [rosu!](https://ruiqian.dev/projects/rosu/), an osu!-style version of my portfolio.
+- **Projects** has an article for each build, including an [analog ECG system](https://ruiqian.dev/projects/ecg/), a [wheeled bipedal robot](https://ruiqian.dev/projects/toby/), and [rosu!](https://ruiqian.dev/projects/rosu/), an osu!-style version of my portfolio.
 - **Resume** shows my current resume.
 - **[Project Stargazer](https://stargazer.ruiqian.dev/)** is a dashboard I built for NASA’s Artemis II mission.
 

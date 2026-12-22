@@ -12,7 +12,7 @@
 }
 
 .metrics dt {
-  font-size: 14px;
+  font-size: var(--small-size);
   line-height: 1.45;
 }
 
@@ -20,7 +20,7 @@
   margin: 0 0 var(--space-1);
   color: var(--heading);
   font-family: var(--font-heading);
-  font-size: clamp(19px, 3.2vw, 23px);
+  font-size: clamp(21px, 3.4vw, 26px);
   line-height: 1.15;
 }
 
@@ -48,6 +48,7 @@
   border-radius: 4px;
   background: var(--hover);
   color: var(--heading);
+  font-size: var(--small-size);
   line-height: 1.3;
   text-align: center;
   overflow-wrap: anywhere;
@@ -56,7 +57,7 @@
 .connector {
   flex: 0 0 16px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--small-size);
   line-height: 1;
   text-align: center;
 }
@@ -109,29 +110,20 @@
   header:has(.metrics) h1 {
     overflow-wrap: anywhere;
   }
-
-  .metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .metrics > div {
-    flex-direction: row-reverse;
-    align-items: baseline;
-    gap: var(--space-1);
-  }
-
-  .metrics dt {
-    flex: 1;
-  }
-
-  .metrics dd {
-    flex: 0 0 7rem;
-    margin: 0;
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 560px) {
+  /* Stack each number above its label so neither is squeezed into a narrow column. */
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .metrics dd {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+
   .referenceFigures {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -147,9 +139,5 @@
 
   .connector::before {
     content: "↓";
-  }
-
-  .metrics {
-    gap: var(--space-1);
   }
 }

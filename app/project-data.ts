@@ -98,6 +98,7 @@ export const projectBySlug = {
     caption: "A keypad-controlled locker powered by a single 9 V battery.",
     date: "2026-02",
     dateLabel: "Feb 2026",
+    endDate: { date: "2026-05", label: "May 2026" },
     image: smartLockerSmall,
     image2x: smartLockerLarge,
     imageAlt: "Breadboard prototype with a keypad, servo, and 9 V battery",
